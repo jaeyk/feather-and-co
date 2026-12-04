@@ -219,6 +219,11 @@ export default function App() {
           </h1>
         </div>
         <BushtitCreator profile={null} currentLevel={0} onSave={handleSaveProfile} />
+        <footer className="max-w-4xl mx-auto w-full mt-8 text-center">
+          <p className="inline-block bg-white/90 border-2 border-stone-800 rounded-full px-5 py-2 text-sm font-extrabold text-stone-700 shadow-[2px_2px_0px_#292524]">
+            Created by Jae Yeon Kim (father) and Jane Kim (daughter)
+          </p>
+        </footer>
       </div>
     );
   }
@@ -558,6 +563,12 @@ export default function App() {
           </div>
         </section>
       </main>
+
+      <footer className="max-w-6xl mx-auto px-4 mt-10 text-center">
+        <p className="inline-block bg-white/90 border-2 border-stone-800 rounded-full px-5 py-2 text-sm font-extrabold text-stone-700 shadow-[2px_2px_0px_#292524]">
+          Created by Jae Yeon Kim (father) and Jane Kim (daughter)
+        </p>
+      </footer>
 
       {/* Edit Bird Modal */}
       {showEditBird && (
