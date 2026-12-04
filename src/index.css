@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: 'Fredoka', ui-rounded, 'Hiragino Maru Gothic ProN', Quicksand, sans-serif;
+  --font-body: 'Nunito', ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    font-size: 17px;
+  }
+
+  body {
+    font-family: var(--font-body);
+    line-height: 1.55;
+    background-color: #fffbeb;
+    background-image:
+      radial-gradient(rgba(217, 119, 6, 0.08) 1.2px, transparent 1.2px),
+      radial-gradient(rgba(120, 113, 108, 0.05) 1.2px, #fffbeb 1.2px);
+    background-size: 24px 24px;
+    background-position: 0 0, 12px 12px;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Tactile Korean webtoon utility classes */
+.webtoon-card {
+  border: 2px solid #292524;
+  box-shadow: 4px 4px 0px #292524;
+}
+
+.webtoon-card-sm {
+  border: 2px solid #292524;
+  box-shadow: 2px 2px 0px #292524;
+}
+
+.webtoon-btn {
+  border: 2px solid #292524;
+  box-shadow: 3px 3px 0px #292524;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;
+}
+
+.webtoon-btn:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0px #292524;
+}
+
+.webtoon-btn:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px #292524;
+}
+
+.webtoon-halftone {
+  background-image: radial-gradient(rgba(41, 37, 36, 0.1) 1.5px, transparent 1.5px);
+  background-size: 10px 10px;
+}
+
+/* Floating bioluminescent Glow-Germ animation */
+@keyframes floatGerm {
+  0%, 100% {
+    transform: translateY(0px) translateX(0px) scale(1);
+    opacity: 0.9;
+  }
+  33% {
+    transform: translateY(-6px) translateX(4px) scale(1.1);
+    opacity: 1;
+  }
+  66% {
+    transform: translateY(-3px) translateX(-4px) scale(0.95);
+    opacity: 0.85;
+  }
+}
+
+@keyframes gentleBob {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes comicReveal {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0px) scale(1);
+  }
+}
+
+@keyframes shimmerBar {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+.animate-float-germ {
+  animation: floatGerm 3.2s ease-in-out infinite;
+}
+
+.animate-gentle-bob {
+  animation: gentleBob 2.6s ease-in-out infinite;
+}
+
+.animate-comic-reveal {
+  animation: comicReveal 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-shimmer-bar {
+  background-size: 200% 100%;
+  animation: shimmerBar 2.8s linear infinite;
+}
