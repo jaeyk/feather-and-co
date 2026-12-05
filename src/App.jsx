@@ -204,6 +204,7 @@ export default function App() {
     if (
       activeRoom !== 'times' &&
       activeRoom !== 'training' &&
+      activeRoom !== 'marbles' &&
       !currentLevelData.unlockedRooms.includes(activeRoom)
     ) {
       setActiveRoom('quarry');

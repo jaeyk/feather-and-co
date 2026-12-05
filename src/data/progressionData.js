@@ -619,20 +619,20 @@ export const ROOM_META = [
     accent: 'bg-yellow-200',
   },
   {
-    id: 'training',
-    tabLabel: '5. Training Zone',
-    shortLabel: 'Training',
-    requiredLevel: 0,
-    subtitle: 'Food Packs, Liquid Pouring & Warm-Ups!',
-    accent: 'bg-cyan-200',
-  },
-  {
     id: 'marbles',
-    tabLabel: '6. Mystery Marble Jar',
+    tabLabel: '5. Mystery Marble Jar',
     shortLabel: 'Marble Jar',
     requiredLevel: 0,
     subtitle: 'Estimate Hidden Marbles in 3 Tries!',
     accent: 'bg-purple-200',
+  },
+  {
+    id: 'training',
+    tabLabel: '6. Training Zone',
+    shortLabel: 'Training',
+    requiredLevel: 0,
+    subtitle: 'Food Packs, Liquid Pouring & Warm-Ups!',
+    accent: 'bg-cyan-200',
   },
 ];
 
