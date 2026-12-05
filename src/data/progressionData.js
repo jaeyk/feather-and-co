@@ -1154,6 +1154,143 @@ export const FRIENDS_AND_ENEMIES = [
   },
 ];
 
+export const DIVISION_QUESTS = [
+  {
+    id: 'div-mulberries',
+    title: 'Sharing Mulberries Equally (÷)',
+    customer: 'Toby the Moss-Bushtit',
+    story:
+      'Toby picks 24 Sun-Ripened Mulberries and shares them equally into 4 tiny leaf baskets for his Bushtit friends. How many mulberries go in each basket?',
+    answer: 6,
+    unit: 'Mulberries',
+    rewardXp: 15,
+    rewardCoins: 15,
+    rewardItem: 'Berry-Share Basket',
+    socraticSteps: [
+      {
+        speaker: 'Black-Capped Chickadee',
+        prompt: 'We are splitting 24 mulberries equally into 4 baskets. What is 24 ÷ 4?',
+        hint: 'Count by 4s up to 24: 4, 8, 12, 16, 20, 24 — that is 6 mulberries per basket!',
+      },
+    ],
+  },
+  {
+    id: 'div-porch-coins',
+    title: 'Splitting Porch Coins (÷)',
+    customer: 'Black-Capped Chickadee',
+    story:
+      'Your Bushtit crew earns 18 Acorn Coins in the morning and 12 Acorn Coins in the afternoon. You share all the coins equally among 5 Bushtit friends. How many coins does each friend get?',
+    answer: 6,
+    unit: 'Acorn Coins',
+    rewardXp: 20,
+    rewardCoins: 18,
+    rewardItem: 'Fair-Share Coin Pouch',
+    socraticSteps: [
+      {
+        speaker: 'Anna’s Hummingbird',
+        prompt: 'First, how many Acorn Coins did the crew earn altogether?',
+        hint: 'Add 18 + 12 = 30 Acorn Coins.',
+      },
+      {
+        speaker: 'Black-Capped Chickadee',
+        prompt: 'Now share 30 Acorn Coins equally among 5 Bushtits! What is 30 ÷ 5?',
+        hint: 'Count by 5s to 30: 5, 10, 15, 20, 25, 30 — each friend gets 6 coins!',
+      },
+    ],
+  },
+  {
+    id: 'div-crystal-boxes',
+    title: 'Crystal Gift Boxes (÷)',
+    customer: 'Downy Woodpecker',
+    story:
+      'Downy mines 40 Honey-Amber Crystals. You keep 4 crystals for your window and pack the rest equally into 6 gift boxes for neighboring Bushtits. How many crystals go in each box?',
+    answer: 6,
+    unit: 'Crystals',
+    rewardXp: 20,
+    rewardCoins: 20,
+    rewardItem: 'Amber Gift Box',
+    socraticSteps: [
+      {
+        speaker: 'Downy Woodpecker',
+        prompt: 'First, subtract the 4 window crystals from 40. How many crystals are left to pack?',
+        hint: '40 − 4 = 36 crystals.',
+      },
+      {
+        speaker: 'Mr. Barnaby',
+        prompt: 'Now divide 36 crystals equally into 6 boxes. What is 36 ÷ 6?',
+        hint: 'Think: 6 × 6 = 36, so 6 crystals go in each box!',
+      },
+    ],
+  },
+  {
+    id: 'div-owl-lanterns',
+    title: 'Glow-Germ Owl Lanterns (÷)',
+    customer: 'Professor Pippin',
+    story:
+      'Professor Pippin brings 6 trays with 8 Glow-Germs on each tray. He splits all the Glow-Germs equally among 4 oak-branch lanterns. How many Glow-Germs light up each lantern?',
+    answer: 12,
+    unit: 'Glow-Germs',
+    rewardXp: 25,
+    rewardCoins: 24,
+    rewardItem: 'Lantern-Keeper Badge',
+    socraticSteps: [
+      {
+        speaker: 'Professor Pippin',
+        prompt: 'First, how many Glow-Germs are on 6 trays of 8?',
+        hint: 'Multiply 6 × 8 = 48 Glow-Germs.',
+      },
+      {
+        speaker: 'Professor Pippin',
+        prompt: 'Now divide 48 Glow-Germs equally into 4 lanterns! What is 48 ÷ 4?',
+        hint: 'Split 48 into 40 + 8: (40 ÷ 4 = 10) plus (8 ÷ 4 = 2) = 12 Glow-Germs per lantern!',
+      },
+    ],
+  },
+  {
+    id: 'div-royal-pendants',
+    title: 'Price of One Royal Pendant (÷)',
+    customer: 'Duchess Athena',
+    story:
+      'Duchess Athena pays 72 Acorn Coins for 8 matching Sunbeam Pendants that all cost the same amount. How many Acorn Coins does 1 Sunbeam Pendant cost?',
+    answer: 9,
+    unit: 'Acorn Coins',
+    rewardXp: 20,
+    rewardCoins: 22,
+    rewardItem: 'Sunbeam Price Tag',
+    socraticSteps: [
+      {
+        speaker: 'Duchess Athena',
+        prompt: '8 equal pendants cost 72 Acorn Coins total. Divide 72 by 8 to find the price of 1 pendant!',
+        hint: 'Think: 8 × 9 = 72, so 1 pendant costs 9 Acorn Coins!',
+      },
+    ],
+  },
+  {
+    id: 'div-picnic-tins',
+    title: 'Acorn Cookie Picnic Tins (÷)',
+    customer: 'Mina the Blossom-Bushtit',
+    story:
+      'Mina bakes 56 Acorn Cookies and packs them equally into 7 picnic tins. Then she adds 3 extra honey berries into each tin. How many treats are in each tin altogether?',
+    answer: 11,
+    unit: 'Treats',
+    rewardXp: 25,
+    rewardCoins: 25,
+    rewardItem: 'Picnic Baker Ribbon',
+    socraticSteps: [
+      {
+        speaker: 'Black-Capped Chickadee',
+        prompt: 'First, share 56 cookies equally into 7 tins. What is 56 ÷ 7?',
+        hint: 'Think: 7 × 8 = 56, so 8 cookies go in each tin.',
+      },
+      {
+        speaker: 'Anna’s Hummingbird',
+        prompt: 'Now add the 3 extra honey berries on top of those 8 cookies!',
+        hint: 'Add 8 + 3 = 11 treats in each tin!',
+      },
+    ],
+  },
+];
+
 export function getLevelForXp(xp) {
   let current = 0;
   for (let i = 0; i < STUDIO_LEVELS.length; i += 1) {

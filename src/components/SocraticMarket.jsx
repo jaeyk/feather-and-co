@@ -9,10 +9,11 @@ import {
   CheckCircle2,
   ArrowLeftRight,
   Lock,
+  Divide,
 } from 'lucide-react';
 import { AllyAvatar } from './BirdAvatars';
 import { BushtitAvatar } from './BushtitCreator';
-import { BUSHTIT_TRADERS } from '../data/progressionData';
+import { BUSHTIT_TRADERS, DIVISION_QUESTS } from '../data/progressionData';
 import { soundEngine } from '../utils/soundEngine';
 
 export default function SocraticMarket({
@@ -24,8 +25,9 @@ export default function SocraticMarket({
   onComplete,
   onBushtitTrade,
 }) {
-  const quest = levelData.marketQuest;
+  const chapterQuest = levelData.marketQuest;
   const [marketTab, setMarketTab] = useState('orders');
+  const [divisionIndex, setDivisionIndex] = useState(null);
   const [answerInput, setAnswerInput] = useState('');
   const [revealedSteps, setRevealedSteps] = useState(0);
   const [revealedHints, setRevealedHints] = useState({});
@@ -33,6 +35,7 @@ export default function SocraticMarket({
   const [tradeFeedback, setTradeFeedback] = useState(null);
 
   useEffect(() => {
+    setDivisionIndex(null);
     setAnswerInput('');
     setRevealedSteps(0);
     setRevealedHints({});
@@ -40,7 +43,32 @@ export default function SocraticMarket({
     setTradeFeedback(null);
   }, [levelData.level]);
 
-  if (!quest) return null;
+  if (!chapterQuest) return null;
+
+  const isDivisionMode = divisionIndex !== null;
+  const quest = isDivisionMode
+    ? DIVISION_QUESTS[divisionIndex % DIVISION_QUESTS.length]
+    : chapterQuest;
+
+  const resetOrderView = () => {
+    setAnswerInput('');
+    setRevealedSteps(0);
+    setRevealedHints({});
+    setFeedback(null);
+  };
+
+  const handleOpenDivisionOrder = () => {
+    soundEngine.playHint();
+    setMarketTab('orders');
+    setDivisionIndex((prev) => (prev === null ? 0 : (prev + 1) % DIVISION_QUESTS.length));
+    resetOrderView();
+  };
+
+  const handleBackToChapterOrder = () => {
+    soundEngine.playClick();
+    setDivisionIndex(null);
+    resetOrderView();
+  };
 
   const totalSteps = quest.socraticSteps.length;
   const isNightMarket = levelData.level >= 4;
@@ -76,12 +104,14 @@ export default function SocraticMarket({
     if (numericValue === quest.answer) {
       soundEngine.playCoin();
       soundEngine.playSuccess();
-      const isBonus = completedThisLevel;
+      const isBonus = !isDivisionMode && completedThisLevel;
       setFeedback({
         type: 'success',
-        text: isBonus
-          ? `KA-CHING! Bonus order complete! +15 Acorn Coins!`
-          : `KA-CHING! ${quest.answer} Acorn Coins is right! You earned ${quest.rewardItem}! (+${quest.rewardXp} XP, +${quest.rewardCoins} Coins)`,
+        text: isDivisionMode
+          ? `KA-CHING! Great dividing! ${quest.answer} ${quest.unit} is right! (+${quest.rewardXp} XP, +${quest.rewardCoins} Coins)`
+          : isBonus
+            ? `KA-CHING! Bonus order complete! +15 Acorn Coins!`
+            : `KA-CHING! ${quest.answer} ${quest.unit} is right! You earned ${quest.rewardItem}! (+${quest.rewardXp} XP, +${quest.rewardCoins} Coins)`,
       });
       onComplete({
         xp: isBonus ? 0 : quest.rewardXp,
@@ -154,14 +184,30 @@ export default function SocraticMarket({
           onClick={() => {
             soundEngine.playClick();
             setMarketTab('orders');
+            setDivisionIndex(null);
+            resetOrderView();
           }}
           className={`webtoon-btn rounded-2xl px-5 py-3 font-display font-bold text-lg inline-flex items-center gap-2 cursor-pointer ${
-            marketTab === 'orders' ? 'bg-rose-300 text-stone-900' : 'bg-white text-stone-700'
+            marketTab === 'orders' && !isDivisionMode
+              ? 'bg-rose-300 text-stone-900'
+              : 'bg-white text-stone-700'
           }`}
         >
           <Store className="w-5 h-5" />
           Shop Orders
           {completedThisLevel && <CheckCircle2 className="w-5 h-5 text-emerald-800" />}
+        </button>
+        <button
+          type="button"
+          onClick={handleOpenDivisionOrder}
+          className={`webtoon-btn rounded-2xl px-5 py-3 font-display font-bold text-lg inline-flex items-center gap-2 cursor-pointer ${
+            marketTab === 'orders' && isDivisionMode
+              ? 'bg-sky-300 text-stone-900'
+              : 'bg-white text-stone-700'
+          }`}
+        >
+          <Divide className="w-5 h-5" />
+          {isDivisionMode ? 'Next Division (÷)' : 'Division Orders (÷)'}
         </button>
         <button
           type="button"
@@ -192,9 +238,20 @@ export default function SocraticMarket({
               <h3 className="font-display text-2xl font-bold text-stone-900">
                 {quest.title}
               </h3>
-              <span className="bg-white border-2 border-stone-800 rounded-full px-3.5 py-1 text-sm font-extrabold text-amber-800">
-                +{quest.rewardCoins} Coins • +{quest.rewardXp} XP
-              </span>
+              <div className="flex items-center gap-2">
+                {isDivisionMode && (
+                  <button
+                    type="button"
+                    onClick={handleBackToChapterOrder}
+                    className="webtoon-btn bg-white hover:bg-stone-100 rounded-full px-3 py-1 text-xs font-extrabold text-stone-800 cursor-pointer"
+                  >
+                    Chapter Order
+                  </button>
+                )}
+                <span className="bg-white border-2 border-stone-800 rounded-full px-3.5 py-1 text-sm font-extrabold text-amber-800">
+                  +{quest.rewardCoins} Coins • +{quest.rewardXp} XP
+                </span>
+              </div>
             </div>
 
             <div className="p-5 sm:p-6 space-y-5">
