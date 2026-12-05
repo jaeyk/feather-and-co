@@ -18,6 +18,8 @@ const COZY_NAMES = [
 
 const SKIN_FORM_NAMES = {
   rainbow: ['Rainbow', 'Prism-Wing Rainbow', 'Supreme Rainbow Aurora'],
+  christmas: ['Christmas', 'Holly-Light Christmas', 'Santa’s Aurora Legend'],
+  reindeer: ['Reindeer', 'Sleigh-Dash Reindeer', 'Northern-Lights Blitzen'],
   corrupted: ['Corrupted', 'Void-Wing Corrupted', 'Corrupted Overlord'],
   angel: ['Angel', 'Radiant Angel', 'Seraphim Arch-Angel'],
   devil: ['Devil', 'Inferno Devil', 'Shadow-Flame Lord'],
@@ -76,6 +78,24 @@ export function BushtitAvatar({
       belly: '#FFFBEB',
       cheek: '#FACC15',
       bg: '#E0F2FE',
+    },
+    christmas: {
+      cap: '#DC2626',
+      back: '#16A34A',
+      wing: '#DC2626',
+      tail: '#EF4444',
+      belly: '#FFFFFF',
+      cheek: '#FDA4AF',
+      bg: '#DCFCE7',
+    },
+    reindeer: {
+      cap: '#92400E',
+      back: '#B45309',
+      wing: '#78350F',
+      tail: '#92400E',
+      belly: '#FEF3C7',
+      cheek: '#FB7185',
+      bg: '#FEF3C7',
     },
     'classic-grey': {
       cap: '#8B7D72',      // signature warm brownish-grey bushtit crown
@@ -616,8 +636,80 @@ export function BushtitAvatar({
             </g>
           )}
 
-          {/* 12. RAINBOW & CLASSIC SKINS -> SWIRLING WIND GUSTS & PRISMATIC / FEATHER WINGS */}
-          {!['devil', 'corrupted', 'zombie', 'technology', 'forest', 'sunflower', 'royal', 'adopted', 'skeleton', 'enchanted', 'angel'].includes(skinId) && (
+          {/* 12. CHRISTMAS -> EVERGREEN HOLLY-WREATH & TWINKLE-LIGHT WINGS! */}
+          {skinId === 'christmas' && (
+            <g>
+              <path
+                d={
+                  formTier === 3
+                    ? 'M52 68 C22 30 12 48 22 64 C16 72 24 80 34 78 C28 86 38 90 48 80 Z'
+                    : 'M52 68 C28 42 18 54 26 68 C24 76 34 82 48 78 Z'
+                }
+                fill="#16A34A"
+                stroke="#292524"
+                strokeWidth="2.6"
+              />
+              <path
+                d={
+                  formTier === 3
+                    ? 'M94 66 C124 28 136 46 126 64 C134 72 124 80 114 78 C120 86 110 90 98 80 Z'
+                    : 'M94 66 C118 40 128 52 120 66 C122 76 112 82 98 78 Z'
+                }
+                fill="#15803D"
+                stroke="#292524"
+                strokeWidth="2.6"
+              />
+              {/* Glowing Christmas Fairy Lights along the wings */}
+              <circle cx="30" cy="58" r="3.4" fill="#EF4444" stroke="#292524" strokeWidth="1.2" />
+              <circle cx="38" cy="68" r="3.2" fill="#FACC15" stroke="#292524" strokeWidth="1.2" />
+              <circle cx="118" cy="56" r="3.4" fill="#FACC15" stroke="#292524" strokeWidth="1.2" />
+              <circle cx="110" cy="68" r="3.2" fill="#EF4444" stroke="#292524" strokeWidth="1.2" />
+              {formTier === 3 && (
+                /* Snowfall Ribbon & Golden Christmas Star Halo */
+                <path
+                  d="M20 90 Q74 118 130 90"
+                  fill="none"
+                  stroke="#EF4444"
+                  strokeWidth="4"
+                  strokeDasharray="10 6"
+                  strokeLinecap="round"
+                />
+              )}
+            </g>
+          )}
+
+          {/* 13. REINDEER -> FROSTED SLEIGH-DASH SKY WINGS & NORTHERN LIGHTS AURORA! */}
+          {skinId === 'reindeer' && (
+            <g>
+              <path
+                d={
+                  formTier === 3
+                    ? 'M52 68 C18 32 10 52 24 66 C16 74 26 84 36 80 C30 88 40 90 48 80 Z'
+                    : 'M52 68 C26 42 18 56 28 68 C24 76 34 82 48 78 Z'
+                }
+                fill={formTier === 3 ? '#34D399' : '#FEF3C7'}
+                stroke="#292524"
+                strokeWidth="2.6"
+              />
+              <path
+                d={
+                  formTier === 3
+                    ? 'M94 66 C128 30 138 50 124 66 C132 74 122 84 112 80 C118 88 108 90 98 80 Z'
+                    : 'M94 66 C120 40 128 54 118 66 C122 76 112 82 98 78 Z'
+                }
+                fill={formTier === 3 ? '#38BDF8' : '#FDE68A'}
+                stroke="#292524"
+                strokeWidth="2.6"
+              />
+              {/* Festive Gold Sleigh Harness Ribbons */}
+              <path d="M44 74 Q28 70 20 56 M102 72 Q118 68 126 54" fill="none" stroke="#EF4444" strokeWidth="2.6" strokeLinecap="round" />
+              <circle cx="24" cy="60" r="3.4" fill="#FACC15" stroke="#292524" strokeWidth="1.3" />
+              <circle cx="122" cy="58" r="3.4" fill="#FACC15" stroke="#292524" strokeWidth="1.3" />
+            </g>
+          )}
+
+          {/* 14. RAINBOW & CLASSIC SKINS -> SWIRLING WIND GUSTS & PRISMATIC / FEATHER WINGS */}
+          {!['devil', 'corrupted', 'zombie', 'technology', 'forest', 'sunflower', 'royal', 'adopted', 'skeleton', 'enchanted', 'angel', 'christmas', 'reindeer'].includes(skinId) && (
             <g>
               <path
                 d={
@@ -1122,6 +1214,75 @@ export function BushtitAvatar({
             stroke="#292524"
             strokeWidth="1.8"
           />
+        </g>
+      )}
+
+      {/* Christmas: Cozy Santa Hat, Candy-Cane Wing & Tail Stripes, Holly Berry Chest & Falling Snowflakes! */}
+      {skinId === 'christmas' && (
+        <g>
+          {/* Santa Hat perched on crown */}
+          <path
+            d="M44 42 C50 20 76 16 92 32 C84 36 74 40 44 42 Z"
+            fill="#DC2626"
+            stroke="#292524"
+            strokeWidth="2.4"
+            strokeLinejoin="round"
+          />
+          <rect
+            x="41"
+            y="38"
+            width="46"
+            height="9"
+            rx="4.5"
+            fill="#FFFFFF"
+            stroke="#292524"
+            strokeWidth="2.2"
+          />
+          <circle cx="94" cy="31" r="6" fill="#FFFFFF" stroke="#292524" strokeWidth="2.2" />
+          {/* Candy-cane white stripes on red wing */}
+          <path d="M74 68 L84 84 M85 68 L94 82" stroke="#FFFFFF" strokeWidth="3" strokeLinecap="round" />
+          {/* Holly leaves & bright red berry on white belly */}
+          <ellipse cx="52" cy="82" rx="5.5" ry="2.8" transform="rotate(-22 52 82)" fill="#16A34A" stroke="#292524" strokeWidth="1.5" />
+          <ellipse cx="62" cy="82" rx="5.5" ry="2.8" transform="rotate(22 62 82)" fill="#16A34A" stroke="#292524" strokeWidth="1.5" />
+          <circle cx="57" cy="82" r="3" fill="#EF4444" stroke="#292524" strokeWidth="1.4" />
+          {/* Twinkling snowflakes */}
+          <circle cx="30" cy="40" r="3" fill="#FFFFFF" stroke="#38BDF8" strokeWidth="1.2" />
+          <circle cx="110" cy="44" r="3.4" fill="#FFFFFF" stroke="#38BDF8" strokeWidth="1.2" />
+          <circle cx="102" cy="96" r="2.6" fill="#FFFFFF" stroke="#38BDF8" strokeWidth="1.2" />
+        </g>
+      )}
+
+      {/* Reindeer: Majestic Antlers, Glowing Red Rudolph Nose, Cute Ears & Jingle-Bell Collar! */}
+      {skinId === 'reindeer' && (
+        <g>
+          {/* Left & Right Reindeer Antlers (glow golden-aurora in Form 3!) */}
+          <path
+            d="M54 36 C48 22 40 16 34 14 M46 25 L36 24 M49 20 L48 11"
+            fill="none"
+            stroke={formTier === 3 ? '#FACC15' : '#78350F'}
+            strokeWidth="4.2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M78 38 C86 24 96 18 104 16 M89 27 L99 26 M86 22 L89 12"
+            fill="none"
+            stroke={formTier === 3 ? '#FACC15' : '#78350F'}
+            strokeWidth="4.2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          {/* Cute Reindeer Ears */}
+          <ellipse cx="44" cy="41" rx="6" ry="3.2" transform="rotate(-30 44 41)" fill="#B45309" stroke="#292524" strokeWidth="2" />
+          <ellipse cx="86" cy="42" rx="6" ry="3.2" transform="rotate(25 86 42)" fill="#B45309" stroke="#292524" strokeWidth="2" />
+          {/* Glowing Ruby-Red Rudolph Nose on Tip of Bill! */}
+          <circle cx="30" cy="60" r="6.2" fill="#EF4444" stroke="#292524" strokeWidth="2" />
+          <circle cx="28.3" cy="58.2" r="2" fill="#FFFFFF" />
+          {/* Festive Red Sleigh Collar with Gold Jingle Bell */}
+          <path d="M41 71 Q60 80 84 72" fill="none" stroke="#DC2626" strokeWidth="6" strokeLinecap="round" />
+          <path d="M41 71 Q60 80 84 72" fill="none" stroke="#292524" strokeWidth="1.6" strokeLinecap="round" />
+          <circle cx="56" cy="80" r="5.5" fill="#FACC15" stroke="#292524" strokeWidth="2" />
+          <line x1="53" y1="81" x2="59" y2="81" stroke="#292524" strokeWidth="1.6" strokeLinecap="round" />
         </g>
       )}
 

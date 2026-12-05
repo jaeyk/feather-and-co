@@ -106,6 +106,7 @@ function loadSavedState() {
 export default function App() {
   const [gameState, setGameState] = useState(loadSavedState);
   const [activeRoom, setActiveRoom] = useState('quarry');
+  const [timesMode, setTimesMode] = useState('reindeer');
   const [selectedLevel, setSelectedLevel] = useState(null);
   const [showEditBird, setShowEditBird] = useState(false);
   const [cutsceneModal, setCutsceneModal] = useState({
@@ -780,6 +781,44 @@ export default function App() {
 
       {/* Main Workspace — Straight into the interactive rooms! */}
       <main className="max-w-6xl mx-auto px-4 pt-5 space-y-6">
+        {/* Festive Christmas Countdown Event Banner (Until Christmas!) */}
+        <div className="rounded-2xl border-2 border-stone-900 bg-gradient-to-r from-red-200 via-white to-emerald-200 px-4 py-3 shadow-[4px_4px_0px_#292524] flex flex-col sm:flex-row items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5 text-center sm:text-left">
+            <span className="text-2xl" aria-hidden="true">🎄</span>
+            <div>
+              <p className="font-display font-bold text-base sm:text-lg text-stone-900 leading-tight">
+                Christmas Event (Until Dec 25!): Reindeer Times Tables + Christmas &amp; Reindeer Bushtit Skins!
+              </p>
+              <p className="text-xs sm:text-sm font-bold text-stone-700">
+                Count the reindeer, multiply, and write your answer with &ldquo;reindeer&rdquo;!
+              </p>
+            </div>
+          </div>
+          <div className="flex flex-wrap items-center justify-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={() => {
+                soundEngine.playClick();
+                setTimesMode('reindeer');
+                setActiveRoom('times');
+              }}
+              className="webtoon-btn bg-red-400 hover:bg-red-300 text-stone-900 font-display font-bold text-sm px-4 py-2 rounded-xl cursor-pointer"
+            >
+              🦌 Play Reindeer ×!
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                soundEngine.playClick();
+                setShowEditBird(true);
+              }}
+              className="webtoon-btn bg-emerald-300 hover:bg-emerald-200 text-stone-900 font-display font-bold text-sm px-4 py-2 rounded-xl cursor-pointer"
+            >
+              🎅 Try Holiday Skins
+            </button>
+          </div>
+        </div>
+
         {/* Room Navigation Tabs */}
         <nav
           className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"
@@ -884,7 +923,9 @@ export default function App() {
               profile={gameState.profile}
               energy={gameState.bushtitEnergy ?? 40}
               masteredFacts={gameState.masteredFacts}
+              initialMode={timesMode}
               onFactSolved={handleTimesTableSolved}
+              onReindeerSolved={handleDrillSolved}
             />
           )}
 

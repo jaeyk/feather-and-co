@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import {
   Sparkles,
   Lightbulb,
@@ -8,9 +8,11 @@ import {
   CheckCircle2,
   Coins,
   RotateCcw,
+  Snowflake,
 } from 'lucide-react';
 import { AllyAvatar } from './BirdAvatars';
 import { BushtitAvatar } from './BushtitCreator';
+import ReindeerTimesTables from './ReindeerTimesTables';
 import { soundEngine } from '../utils/soundEngine';
 
 function getBushtitSizeRank(growthCount) {
@@ -43,9 +45,16 @@ export default function TimesTableDojo({
   energy = 40,
   masteredFacts = {},
   onFactSolved,
+  onReindeerSolved,
+  initialMode = 'reindeer',
 }) {
+  const [activityMode, setActivityMode] = useState(initialMode);
   const [selectedTable, setSelectedTable] = useState(12);
   const [multiplier, setMultiplier] = useState(1);
+
+  useEffect(() => {
+    setActivityMode(initialMode);
+  }, [initialMode]);
   const [isShuffle, setIsShuffle] = useState(false);
   const [answerInput, setAnswerInput] = useState('');
   const [showTrick, setShowTrick] = useState(false);
@@ -170,7 +179,49 @@ export default function TimesTableDojo({
   const splitB = selectedTable - splitA;
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+    <div className="space-y-5">
+      {/* Mode Switcher: Christmas Reindeer Times Tables Event vs 12x Growing Bushtit Dojo */}
+      <div className="flex flex-wrap gap-3">
+        <button
+          type="button"
+          onClick={() => {
+            soundEngine.playClick();
+            setActivityMode('reindeer');
+          }}
+          className={`webtoon-btn rounded-2xl px-5 py-3 font-display font-bold text-lg inline-flex items-center gap-2 cursor-pointer ${
+            activityMode === 'reindeer'
+              ? 'bg-red-300 text-stone-900'
+              : 'bg-white text-stone-700 hover:bg-red-50'
+          }`}
+        >
+          <Snowflake className="w-5 h-5 text-red-700" />
+          🎄 Reindeer Times Tables (Christmas Event!)
+        </button>
+        <button
+          type="button"
+          onClick={() => {
+            soundEngine.playClick();
+            setActivityMode('dojo');
+          }}
+          className={`webtoon-btn rounded-2xl px-5 py-3 font-display font-bold text-lg inline-flex items-center gap-2 cursor-pointer ${
+            activityMode === 'dojo'
+              ? 'bg-amber-300 text-stone-900'
+              : 'bg-white text-stone-700 hover:bg-amber-50'
+          }`}
+        >
+          <Sparkles className="w-5 h-5 text-amber-800" />
+          12× Growing Bushtit Dojo
+        </button>
+      </div>
+
+      {activityMode === 'reindeer' ? (
+        <ReindeerTimesTables
+          profile={profile}
+          energy={energy}
+          onSolved={onReindeerSolved}
+        />
+      ) : (
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
       {/* Left: Main Interactive Times Table Practice Card */}
       <div className="lg:col-span-7 webtoon-card bg-white rounded-3xl overflow-hidden">
         {/* Table Picker Header */}
@@ -449,6 +500,8 @@ export default function TimesTableDojo({
         </button>
         </div>
       </div>
+    </div>
+      )}
     </div>
   );
 }
