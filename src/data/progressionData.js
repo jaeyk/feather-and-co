@@ -93,6 +93,14 @@ export const ROOM_META = [
     subtitle: 'Craft Commissions & Coin Ledgers',
     accent: 'bg-rose-200',
   },
+  {
+    id: 'times',
+    tabLabel: '4. Times Tables (12×)',
+    shortLabel: '12× Dojo',
+    requiredLevel: 0,
+    subtitle: 'Practice 12×1, 12×2, 12×3 & More!',
+    accent: 'bg-yellow-200',
+  },
 ];
 
 export const STUDIO_LEVELS = [

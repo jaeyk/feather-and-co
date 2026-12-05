@@ -29,6 +29,7 @@ import PaintJar from './components/PaintJar';
 import SocraticMarket from './components/SocraticMarket';
 import WebtoonCutsceneModal from './components/WebtoonCutsceneModal';
 import NeighborhoodMap from './components/NeighborhoodMap';
+import TimesTableDojo from './components/TimesTableDojo';
 
 const STORAGE_KEY = 'feather_and_co_studio_v1';
 
@@ -40,6 +41,7 @@ const DEFAULT_STATE = {
   craftedJewelry: [],
   producePantry: ['Planter Micro-Clover'],
   completedChallenges: {},
+  masteredFacts: {},
   tradeCount: 0,
   seenCutsceneLevel: -1,
 };
@@ -59,6 +61,10 @@ function loadSavedState() {
       completedChallenges:
         parsed.completedChallenges && typeof parsed.completedChallenges === 'object'
           ? parsed.completedChallenges
+          : {},
+      masteredFacts:
+        parsed.masteredFacts && typeof parsed.masteredFacts === 'object'
+          ? parsed.masteredFacts
           : {},
     };
   } catch {
@@ -131,7 +137,7 @@ export default function App() {
   }, [gameState.profile, gameState.level, gameState.seenCutsceneLevel]);
 
   useEffect(() => {
-    if (!currentLevelData.unlockedRooms.includes(activeRoom)) {
+    if (activeRoom !== 'times' && !currentLevelData.unlockedRooms.includes(activeRoom)) {
       setActiveRoom('quarry');
     }
   }, [currentLevelData, activeRoom]);
@@ -218,6 +224,29 @@ export default function App() {
         craftedJewelry: nextJewelry,
         producePantry: nextProduce,
         tradeCount: prev.tradeCount + 1,
+      };
+    });
+  };
+
+  const handleTimesTableSolved = ({ factKey, xp = 10, coins = 5, item = null }) => {
+    setGameState((prev) => {
+      const nextXp = prev.xp + xp;
+      const computedLevel = getLevelForXp(nextXp);
+      const nextJewelry =
+        item && !prev.craftedJewelry.includes(item)
+          ? [item, ...prev.craftedJewelry]
+          : prev.craftedJewelry;
+
+      return {
+        ...prev,
+        xp: nextXp,
+        level: computedLevel,
+        coins: prev.coins + coins,
+        craftedJewelry: nextJewelry,
+        masteredFacts: {
+          ...prev.masteredFacts,
+          [factKey]: true,
+        },
       };
     });
   };
@@ -431,15 +460,19 @@ export default function App() {
       <main className="max-w-6xl mx-auto px-4 pt-5 space-y-6">
         {/* Room Navigation Tabs */}
         <nav
-          className="grid grid-cols-1 sm:grid-cols-3 gap-3"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"
           aria-label="Studio Rooms"
         >
           {ROOM_META.map((room) => {
-            const isUnlocked = currentLevelData.unlockedRooms.includes(room.id);
+            const isUnlocked =
+              room.id === 'times' || currentLevelData.unlockedRooms.includes(room.id);
             const isActive = activeRoom === room.id;
-            const isClearedThisLevel = Boolean(
-              gameState.completedChallenges[`${gameState.level}-${room.id}`]
-            );
+            const isClearedThisLevel =
+              room.id === 'times'
+                ? [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].every(
+                    (m) => Boolean(gameState.masteredFacts?.[`12x${m}`])
+                  )
+                : Boolean(gameState.completedChallenges[`${gameState.level}-${room.id}`]);
 
             return (
               <button
@@ -510,6 +543,13 @@ export default function App() {
               )}
               onComplete={(reward) => handleRoomReward('market', reward)}
               onBushtitTrade={handleBushtitTrade}
+            />
+          )}
+
+          {activeRoom === 'times' && (
+            <TimesTableDojo
+              masteredFacts={gameState.masteredFacts}
+              onFactSolved={handleTimesTableSolved}
             />
           )}
         </section>
