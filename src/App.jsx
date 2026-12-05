@@ -15,6 +15,8 @@ import {
   Music,
   Volume2,
   VolumeX,
+  ShoppingBag,
+  NotebookPen,
 } from 'lucide-react';
 import { soundEngine } from './utils/soundEngine';
 import {
@@ -33,7 +35,10 @@ import WebtoonCutsceneModal from './components/WebtoonCutsceneModal';
 import NeighborhoodMap from './components/NeighborhoodMap';
 import TimesTableDojo from './components/TimesTableDojo';
 import TrainingZone from './components/TrainingZone';
-import CelebrationTraderModal from './components/CelebrationTraderModal';
+import CelebrationTraderModal, {
+  NestItemArt,
+  LAVA_LAMP_THEMES,
+} from './components/CelebrationTraderModal';
 
 const STORAGE_KEY = 'feather_and_co_studio_v1';
 
@@ -50,6 +55,9 @@ const DEFAULT_STATE = {
   freeFoodLeft: 12,
   unlockedAccessories: [],
   unlockedAbilities: [],
+  unlockedNestItems: [],
+  futureNotes: '',
+  lavaLampTheme: 0,
   skipsLeft: 0,
   skipsEarnedTotal: 0,
   foundBestFriend: false,
@@ -75,6 +83,10 @@ function loadSavedState() {
       unlockedAbilities: Array.isArray(parsed.unlockedAbilities)
         ? parsed.unlockedAbilities
         : [],
+      unlockedNestItems: Array.isArray(parsed.unlockedNestItems)
+        ? parsed.unlockedNestItems
+        : [],
+      futureNotes: typeof parsed.futureNotes === 'string' ? parsed.futureNotes : '',
       completedChallenges:
         parsed.completedChallenges && typeof parsed.completedChallenges === 'object'
           ? parsed.completedChallenges
@@ -104,6 +116,7 @@ export default function App() {
   const [justSaved, setJustSaved] = useState(false);
   const [showResetConfirm, setShowResetConfirm] = useState(false);
   const [showTraderModal, setShowTraderModal] = useState(false);
+  const [blanketTucked, setBlanketTucked] = useState(false);
   const [musicOn, setMusicOn] = useState(() => soundEngine.musicEnabled);
   const [sfxOn, setSfxOn] = useState(() => soundEngine.sfxEnabled);
 
@@ -313,6 +326,18 @@ export default function App() {
           coins: nextCoins,
           unlockedAccessories: nextAccessories,
           profile: prev.profile ? { ...prev.profile, gear: offer.itemId } : prev.profile,
+        };
+      }
+
+      if (offer.kind === 'nest-item') {
+        const nextNest = prev.unlockedNestItems.includes(offer.itemId)
+          ? prev.unlockedNestItems
+          : [...prev.unlockedNestItems, offer.itemId];
+        return {
+          ...prev,
+          freeFoodLeft: nextFood,
+          coins: nextCoins,
+          unlockedNestItems: nextNest,
         };
       }
 
@@ -635,6 +660,35 @@ export default function App() {
               type="button"
               onClick={() => {
                 soundEngine.playClick();
+                setShowTraderModal(true);
+              }}
+              title="Visit Pipwick's Celebration Trader Wagon"
+              className="webtoon-btn bg-fuchsia-200 hover:bg-fuchsia-100 rounded-xl px-3.5 py-2.5 text-sm font-extrabold text-stone-900 inline-flex items-center gap-1.5 cursor-pointer"
+            >
+              <ShoppingBag className="w-4 h-4" />
+              <span>Trader</span>
+            </button>
+
+            {gameState.unlockedNestItems.includes('future-notepad') && (
+              <button
+                type="button"
+                onClick={() => {
+                  soundEngine.playHint();
+                  setShowcaseTab('collection');
+                  window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+                }}
+                title="Open your Future-Self Tip Notepad"
+                className="webtoon-btn bg-yellow-200 hover:bg-yellow-100 rounded-xl px-3 py-2.5 text-sm font-extrabold text-stone-900 inline-flex items-center gap-1.5 cursor-pointer"
+              >
+                <NotebookPen className="w-4 h-4" />
+                <span>My Notes</span>
+              </button>
+            )}
+
+            <button
+              type="button"
+              onClick={() => {
+                soundEngine.playClick();
                 setCutsceneModal({
                   open: true,
                   level: gameState.level,
@@ -861,42 +915,171 @@ export default function App() {
 
           <div className="p-5">
             {showcaseTab === 'collection' && (
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div className="bg-amber-50 border-2 border-stone-800 rounded-2xl p-4">
-                  <h4 className="font-display font-bold text-lg text-stone-900 flex items-center gap-2 mb-2.5">
-                    <Gem className="w-5 h-5 text-amber-700" /> Jewels
-                  </h4>
-                  {gameState.craftedJewelry.length === 0 ? (
-                    <p className="text-base font-bold text-stone-600">
-                      Mine a crystal in the Quarry!
-                    </p>
-                  ) : (
+              <div className="space-y-5">
+                {/* Interactive Cozy Nest Items from Pipwick's Celebration Wagon */}
+                {gameState.unlockedNestItems.length > 0 && (
+                  <div className="bg-gradient-to-br from-fuchsia-50 via-amber-50 to-sky-50 border-2 border-stone-800 rounded-2xl p-4 space-y-4">
+                    <h4 className="font-display font-bold text-xl text-stone-900">
+                      Cozy Nest Special Items
+                    </h4>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      {/* 1. Interactive Glowing Lava Lamp */}
+                      {gameState.unlockedNestItems.includes('lava-lamp') && (
+                        <div className="bg-white border-2 border-stone-800 rounded-2xl p-4 shadow-[3px_3px_0px_#292524] flex items-center gap-4">
+                          <NestItemArt
+                            itemId="lava-lamp"
+                            lavaThemeIndex={gameState.lavaLampTheme || 0}
+                            size={72}
+                          />
+                          <div className="flex-1">
+                            <p className="font-display font-bold text-lg text-stone-900">
+                              Glowing Lava Lamp
+                            </p>
+                            <p className="text-sm font-bold text-purple-800">
+                              Color:{' '}
+                              {
+                                LAVA_LAMP_THEMES[
+                                  (gameState.lavaLampTheme || 0) % LAVA_LAMP_THEMES.length
+                                ].name
+                              }
+                            </p>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                soundEngine.playPour(true, ((gameState.lavaLampTheme || 0) % 4) + 3);
+                                setGameState((prev) => ({
+                                  ...prev,
+                                  lavaLampTheme: ((prev.lavaLampTheme || 0) + 1) % LAVA_LAMP_THEMES.length,
+                                }));
+                              }}
+                              className="webtoon-btn mt-2 bg-fuchsia-200 hover:bg-fuchsia-100 rounded-xl px-3.5 py-1.5 text-sm font-extrabold text-stone-900 cursor-pointer"
+                            >
+                              Switch Glow Color!
+                            </button>
+                          </div>
+                        </div>
+                      )}
+
+                      {/* 2. Interactive Patchwork Star Blanket */}
+                      {gameState.unlockedNestItems.includes('cozy-blanket') && (
+                        <div className="bg-white border-2 border-stone-800 rounded-2xl p-4 shadow-[3px_3px_0px_#292524] flex items-center gap-4">
+                          <NestItemArt itemId="cozy-blanket" size={72} />
+                          <div className="flex-1">
+                            <p className="font-display font-bold text-lg text-stone-900">
+                              Patchwork Star Blanket
+                            </p>
+                            <p className="text-sm font-bold text-stone-600">
+                              {blanketTucked
+                                ? `Zzz... ${gameState.profile.name} is snuggly & cozy!`
+                                : 'Super soft starlight quilt for naps!'}
+                            </p>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                soundEngine.playHint();
+                                soundEngine.playChirp();
+                                setBlanketTucked((v) => !v);
+                              }}
+                              className="webtoon-btn mt-2 bg-sky-200 hover:bg-sky-100 rounded-xl px-3.5 py-1.5 text-sm font-extrabold text-stone-900 cursor-pointer"
+                            >
+                              {blanketTucked ? 'Wake Up Bushtit!' : 'Tuck Bushtit In!'}
+                            </button>
+                          </div>
+                        </div>
+                      )}
+
+                      {/* 3. Interactive Crystal Wind Chime */}
+                      {gameState.unlockedNestItems.includes('wind-chime') && (
+                        <div className="bg-white border-2 border-stone-800 rounded-2xl p-4 shadow-[3px_3px_0px_#292524] flex items-center gap-4">
+                          <NestItemArt itemId="wind-chime" size={72} />
+                          <div className="flex-1">
+                            <p className="font-display font-bold text-lg text-stone-900">
+                              Crystal Wind Chime
+                            </p>
+                            <p className="text-sm font-bold text-stone-600">
+                              Play sparkly courtyard quartz bells!
+                            </p>
+                            <button
+                              type="button"
+                              onClick={() => soundEngine.playSuccess()}
+                              className="webtoon-btn mt-2 bg-teal-200 hover:bg-teal-100 rounded-xl px-3.5 py-1.5 text-sm font-extrabold text-stone-900 cursor-pointer"
+                            >
+                              Ring Chimes! 🎵
+                            </button>
+                          </div>
+                        </div>
+                      )}
+
+                      {/* 4. Interactive Future-Self Tip Notepad */}
+                      {gameState.unlockedNestItems.includes('future-notepad') && (
+                        <div className="md:col-span-2 bg-yellow-50 border-2 border-stone-800 rounded-2xl p-4 shadow-[3px_3px_0px_#292524] space-y-2.5">
+                          <div className="flex items-center gap-3">
+                            <NestItemArt itemId="future-notepad" size={48} />
+                            <div>
+                              <p className="font-display font-bold text-lg text-stone-900">
+                                Tips for My Future Self (Auto-Saved!)
+                              </p>
+                              <p className="text-xs font-bold text-stone-600">
+                                Write down math tricks, 12× reminders, or secret notes for next time you play!
+                              </p>
+                            </div>
+                          </div>
+                          <textarea
+                            rows={3}
+                            value={gameState.futureNotes || ''}
+                            onChange={(e) =>
+                              setGameState((prev) => ({
+                                ...prev,
+                                futureNotes: e.target.value,
+                              }))
+                            }
+                            placeholder="Example: 12 × 6 = 72! Remember to split 12 into 10 + 2..."
+                            className="w-full bg-white rounded-xl border-2 border-stone-800 p-3 text-base font-bold text-stone-900 focus:outline-none focus:ring-2 focus:ring-amber-400"
+                          />
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                )}
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div className="bg-amber-50 border-2 border-stone-800 rounded-2xl p-4">
+                    <h4 className="font-display font-bold text-lg text-stone-900 flex items-center gap-2 mb-2.5">
+                      <Gem className="w-5 h-5 text-amber-700" /> Jewels
+                    </h4>
+                    {gameState.craftedJewelry.length === 0 ? (
+                      <p className="text-base font-bold text-stone-600">
+                        Mine a crystal in the Quarry!
+                      </p>
+                    ) : (
+                      <div className="flex flex-wrap gap-2">
+                        {gameState.craftedJewelry.map((jewel) => (
+                          <span
+                            key={jewel}
+                            className="bg-white border-2 border-stone-800 rounded-xl px-3.5 py-1.5 text-sm font-extrabold text-stone-900 shadow-[2px_2px_0px_#292524]"
+                          >
+                            ✦ {jewel}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="bg-emerald-50 border-2 border-stone-800 rounded-2xl p-4">
+                    <h4 className="font-display font-bold text-lg text-stone-900 flex items-center gap-2 mb-2.5">
+                      <Sprout className="w-5 h-5 text-emerald-700" /> Produce
+                    </h4>
                     <div className="flex flex-wrap gap-2">
-                      {gameState.craftedJewelry.map((jewel) => (
+                      {gameState.producePantry.map((produce) => (
                         <span
-                          key={jewel}
+                          key={produce}
                           className="bg-white border-2 border-stone-800 rounded-xl px-3.5 py-1.5 text-sm font-extrabold text-stone-900 shadow-[2px_2px_0px_#292524]"
                         >
-                          ✦ {jewel}
+                          ✿ {produce}
                         </span>
                       ))}
                     </div>
-                  )}
-                </div>
-
-                <div className="bg-emerald-50 border-2 border-stone-800 rounded-2xl p-4">
-                  <h4 className="font-display font-bold text-lg text-stone-900 flex items-center gap-2 mb-2.5">
-                    <Sprout className="w-5 h-5 text-emerald-700" /> Produce
-                  </h4>
-                  <div className="flex flex-wrap gap-2">
-                    {gameState.producePantry.map((produce) => (
-                      <span
-                        key={produce}
-                        className="bg-white border-2 border-stone-800 rounded-xl px-3.5 py-1.5 text-sm font-extrabold text-stone-900 shadow-[2px_2px_0px_#292524]"
-                      >
-                        ✿ {produce}
-                      </span>
-                    ))}
                   </div>
                 </div>
               </div>
@@ -1053,6 +1236,7 @@ export default function App() {
           coins={gameState.coins}
           unlockedAccessories={gameState.unlockedAccessories}
           unlockedAbilities={gameState.unlockedAbilities}
+          unlockedNestItems={gameState.unlockedNestItems}
           skipsLeft={gameState.skipsLeft ?? 0}
           skipsEarnedTotal={gameState.skipsEarnedTotal ?? 0}
           onTradeOffer={handleTraderOffer}

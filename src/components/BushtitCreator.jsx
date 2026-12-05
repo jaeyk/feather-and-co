@@ -855,6 +855,45 @@ export function BushtitAvatar({
           <circle cx="64" cy="74" r="4" fill="#FACC15" stroke="#292524" strokeWidth="2" />
         </g>
       )}
+
+      {/* Trader Accessory 5: Wizard Star Hat */}
+      {gearId === 'wizard-hat' && (
+        <g transform="rotate(7 65 36)">
+          <ellipse cx="64" cy="38" rx="28" ry="6.5" fill="#4338CA" stroke="#292524" strokeWidth="2.6" />
+          <path
+            d="M46 37 L63 4 L82 37 Z"
+            fill="#4F46E5"
+            stroke="#292524"
+            strokeWidth="2.6"
+            strokeLinejoin="round"
+          />
+          <path d="M49 34 Q64 37 79 34" fill="none" stroke="#FACC15" strokeWidth="3.5" strokeLinecap="round" />
+          <circle cx="63" cy="21" r="3" fill="#FEF08A" />
+          <circle cx="57" cy="28" r="2" fill="#5EEAD4" />
+        </g>
+      )}
+
+      {/* Trader Accessory 6: Cozy Music Headphones */}
+      {gearId === 'headphones' && (
+        <g>
+          <path
+            d="M43 48 C46 28 82 28 85 50"
+            fill="none"
+            stroke="#0D9488"
+            strokeWidth="4.8"
+            strokeLinecap="round"
+          />
+          <path
+            d="M43 48 C46 28 82 28 85 50"
+            fill="none"
+            stroke="#292524"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+          />
+          <rect x="61" y="47" width="13" height="19" rx="6" fill="#2DD4BF" stroke="#292524" strokeWidth="2.4" />
+          <rect x="64" y="51" width="6" height="11" rx="3" fill="#FEF08A" />
+        </g>
+      )}
     </svg>
   );
 }

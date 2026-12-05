@@ -419,9 +419,8 @@ export default function TrainingZone({
             soundEngine.playClick();
             setSubTab('pour');
           }}
-          className={`webtoon-btn rounded-2xl px-5 py-3 font-display font-bold text-lg inline-flex items-center gap-2 cursor-pointer ${
-            subTab === 'pour' ? 'bg-cyan-300 text-stone-900' : 'bg-white text-stone-700'
-          }`}
+          className={`webtoon-btn rounded-2xl px-5 py-3 font-display font-bold text-lg inline-flex items-center gap-2 cursor-pointer ${subTab === 'pour' ? 'bg-cyan-300 text-stone-900' : 'bg-white text-stone-700'
+            }`}
         >
           <Droplets className="w-5 h-5" />
           Liquid Pouring
@@ -432,9 +431,8 @@ export default function TrainingZone({
             soundEngine.playClick();
             setSubTab('food');
           }}
-          className={`webtoon-btn rounded-2xl px-5 py-3 font-display font-bold text-lg inline-flex items-center gap-2 cursor-pointer ${
-            subTab === 'food' ? 'bg-amber-300 text-stone-900' : 'bg-white text-stone-700'
-          }`}
+          className={`webtoon-btn rounded-2xl px-5 py-3 font-display font-bold text-lg inline-flex items-center gap-2 cursor-pointer ${subTab === 'food' ? 'bg-amber-300 text-stone-900' : 'bg-white text-stone-700'
+            }`}
         >
           <Utensils className="w-5 h-5" />
           Food Packs
@@ -445,9 +443,8 @@ export default function TrainingZone({
             soundEngine.playClick();
             setSubTab('drill');
           }}
-          className={`webtoon-btn rounded-2xl px-5 py-3 font-display font-bold text-lg inline-flex items-center gap-2 cursor-pointer ${
-            subTab === 'drill' ? 'bg-emerald-300 text-stone-900' : 'bg-white text-stone-700'
-          }`}
+          className={`webtoon-btn rounded-2xl px-5 py-3 font-display font-bold text-lg inline-flex items-center gap-2 cursor-pointer ${subTab === 'drill' ? 'bg-emerald-300 text-stone-900' : 'bg-white text-stone-700'
+            }`}
         >
           <Dumbbell className="w-5 h-5" />
           Quick Training
@@ -476,9 +473,8 @@ export default function TrainingZone({
                     key={liq.id}
                     type="button"
                     onClick={() => handlePourLiquid(liq)}
-                    className={`webtoon-btn rounded-2xl p-4 flex items-center justify-between gap-3 cursor-pointer ${liq.bg} ${
-                      isActivePour ? '-rotate-3 scale-[1.02]' : ''
-                    }`}
+                    className={`webtoon-btn rounded-2xl p-4 flex items-center justify-between gap-3 cursor-pointer ${liq.bg} ${isActivePour ? '-rotate-3 scale-[1.02]' : ''
+                      }`}
                   >
                     <div className="flex items-center gap-3">
                       {/* Cute Pitcher Bottle SVG */}
@@ -486,9 +482,8 @@ export default function TrainingZone({
                         width="44"
                         height="44"
                         viewBox="0 0 48 48"
-                        className={`shrink-0 transition-transform duration-200 ${
-                          isActivePour ? 'rotate-45' : ''
-                        }`}
+                        className={`shrink-0 transition-transform duration-200 ${isActivePour ? 'rotate-45' : ''
+                          }`}
                       >
                         <rect
                           x="18"
@@ -525,11 +520,10 @@ export default function TrainingZone({
 
             {pourMessage && (
               <div
-                className={`rounded-2xl border-2 border-stone-800 p-4 text-base font-bold flex items-start gap-2.5 shadow-[3px_3px_0px_#292524] ${
-                  pourMessage.type === 'success'
+                className={`rounded-2xl border-2 border-stone-800 p-4 text-base font-bold flex items-start gap-2.5 shadow-[3px_3px_0px_#292524] ${pourMessage.type === 'success'
                     ? 'bg-emerald-200 text-stone-900'
                     : 'bg-amber-100 text-stone-800'
-                }`}
+                  }`}
               >
                 <Sparkles className="w-5 h-5 shrink-0 mt-0.5 text-stone-900" />
                 <span>{pourMessage.text}</span>
@@ -648,9 +642,8 @@ export default function TrainingZone({
 
             {foodMessage && (
               <div
-                className={`w-full rounded-2xl border-2 border-stone-800 p-3.5 text-base font-bold shadow-[3px_3px_0px_#292524] ${
-                  foodMessage.type === 'success' ? 'bg-emerald-200' : 'bg-amber-100'
-                }`}
+                className={`w-full rounded-2xl border-2 border-stone-800 p-3.5 text-base font-bold shadow-[3px_3px_0px_#292524] ${foodMessage.type === 'success' ? 'bg-emerald-200' : 'bg-amber-100'
+                  }`}
               >
                 {foodMessage.text}
               </div>
@@ -677,9 +670,8 @@ export default function TrainingZone({
                     key={pack.id}
                     type="button"
                     onClick={() => handleFeed(pack)}
-                    className={`webtoon-btn text-left rounded-2xl p-4 space-y-2 cursor-pointer ${
-                      isOut ? 'bg-stone-200 opacity-75' : pack.color
-                    }`}
+                    className={`webtoon-btn text-left rounded-2xl p-4 space-y-2 cursor-pointer ${isOut ? 'bg-stone-200 opacity-75' : pack.color
+                      }`}
                   >
                     <div className="flex items-start justify-between gap-2">
                       <FoodPackArt id={pack.id} />
@@ -758,9 +750,8 @@ export default function TrainingZone({
                   key={m.id}
                   type="button"
                   onClick={() => handleSwitchDrillMode(m.id)}
-                  className={`webtoon-btn rounded-xl px-3.5 py-1.5 font-display font-bold text-sm cursor-pointer ${
-                    drillMode === m.id ? 'bg-emerald-300 text-stone-900' : 'bg-white text-stone-700'
-                  }`}
+                  className={`webtoon-btn rounded-xl px-3.5 py-1.5 font-display font-bold text-sm cursor-pointer ${drillMode === m.id ? 'bg-emerald-300 text-stone-900' : 'bg-white text-stone-700'
+                    }`}
                 >
                   {m.label}
                 </button>
@@ -793,9 +784,8 @@ export default function TrainingZone({
 
           {drillFeedback && (
             <div
-              className={`rounded-2xl border-2 border-stone-800 p-4 text-base font-bold flex items-start gap-2.5 shadow-[3px_3px_0px_#292524] ${
-                drillFeedback.type === 'success' ? 'bg-emerald-200' : 'bg-amber-100'
-              }`}
+              className={`rounded-2xl border-2 border-stone-800 p-4 text-base font-bold flex items-start gap-2.5 shadow-[3px_3px_0px_#292524] ${drillFeedback.type === 'success' ? 'bg-emerald-200' : 'bg-amber-100'
+                }`}
             >
               <Sparkles className="w-5 h-5 shrink-0 mt-0.5 text-stone-900" />
               <span>{drillFeedback.text}</span>
