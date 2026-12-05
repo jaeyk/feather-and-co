@@ -1,0 +1,637 @@
+import React, { useState } from 'react';
+import {
+  Utensils,
+  Droplets,
+  Dumbbell,
+  Sparkles,
+  Heart,
+  Coins,
+  RotateCcw,
+  Zap,
+} from 'lucide-react';
+import { BushtitAvatar } from './BushtitCreator';
+import { soundEngine } from '../utils/soundEngine';
+
+const FOOD_PACKS = [
+  {
+    id: 'crumbs',
+    name: 'Planter Crumbs Pack',
+    emoji: '🌾',
+    cost: 0,
+    energy: 15,
+    xp: 5,
+    color: 'bg-stone-100',
+    reaction: 'Peck-peck! Free cozy crumbs!',
+  },
+  {
+    id: 'berry-pack',
+    name: 'Berry Trail Pack',
+    emoji: '🫐',
+    cost: 5,
+    energy: 25,
+    xp: 12,
+    color: 'bg-rose-100',
+    reaction: 'Yum!! Sweet courtyard berries!',
+  },
+  {
+    id: 'sunflower-pack',
+    name: 'Sunflower Crunch Pack',
+    emoji: '🌻',
+    cost: 10,
+    energy: 40,
+    xp: 22,
+    color: 'bg-yellow-100',
+    reaction: 'CRUNCH! Golden meadow power!',
+  },
+  {
+    id: 'honey-bento',
+    name: 'Honey-Nectar Bento',
+    emoji: '🍯',
+    cost: 15,
+    energy: 60,
+    xp: 35,
+    color: 'bg-amber-100',
+    reaction: 'So sweet! Ready to fly!',
+  },
+  {
+    id: 'enchanted-feast',
+    name: 'Enchanted Glow-Feast',
+    emoji: '✨',
+    cost: 25,
+    energy: 100,
+    xp: 55,
+    color: 'bg-fuchsia-100',
+    reaction: 'WHOA!! Max Enchanted Energy!',
+  },
+];
+
+const LIQUIDS = [
+  { id: 'strawberry', name: 'Strawberry Dew', color: '#FB7185', bg: 'bg-rose-200' },
+  { id: 'honey', name: 'Honey Nectar', color: '#FBBF24', bg: 'bg-amber-200' },
+  { id: 'mint', name: 'Mint Brook', color: '#34D399', bg: 'bg-emerald-200' },
+  { id: 'blueberry', name: 'Sky Blueberry', color: '#38BDF8', bg: 'bg-sky-200' },
+  { id: 'enchanted', name: 'Enchanted Grape', color: '#C084FC', bg: 'bg-purple-200' },
+];
+
+const MAX_JAR_PARTS = 8;
+
+function makeDrill(mode) {
+  const actualMode =
+    mode === 'mix'
+      ? ['add', 'mul', 'div'][Math.floor(Math.random() * 3)]
+      : mode;
+
+  if (actualMode === 'add') {
+    const isSub = Math.random() < 0.45;
+    if (isSub) {
+      const a = 25 + Math.floor(Math.random() * 55);
+      const b = 7 + Math.floor(Math.random() * 20);
+      return { prompt: `${a} − ${b}`, answer: a - b, tip: `Count back ${b} from ${a}!` };
+    }
+    const a = 14 + Math.floor(Math.random() * 45);
+    const b = 8 + Math.floor(Math.random() * 32);
+    return { prompt: `${a} + ${b}`, answer: a + b, tip: `Add the tens first, then the ones!` };
+  }
+
+  if (actualMode === 'div') {
+    const divisor = [3, 4, 5, 6, 7, 8, 9, 12][Math.floor(Math.random() * 8)];
+    const quotient = 2 + Math.floor(Math.random() * 10);
+    const dividend = divisor * quotient;
+    return {
+      prompt: `${dividend} ÷ ${divisor}`,
+      answer: quotient,
+      tip: `Think: ${divisor} × ? = ${dividend}`,
+    };
+  }
+
+  // Multiplication (extra chance of 12x!)
+  const a = Math.random() < 0.45 ? 12 : 4 + Math.floor(Math.random() * 9);
+  const b = 2 + Math.floor(Math.random() * 11);
+  return {
+    prompt: `${a} × ${b}`,
+    answer: a * b,
+    tip: a === 12 ? `10 + 2 trick: (10 × ${b}) + (2 × ${b})` : `Skip-count by ${a}s ${b} times!`,
+  };
+}
+
+export default function TrainingZone({
+  profile,
+  coins = 0,
+  energy = 60,
+  onFeedPack,
+  onServeDrink,
+  onDrillSolved,
+}) {
+  const [subTab, setSubTab] = useState('pour');
+
+  // Food Packs state
+  const [foodMessage, setFoodMessage] = useState(null);
+  const [birdMood, setBirdMood] = useState('happy');
+
+  // Liquid Pouring state
+  const [jarLayers, setJarLayers] = useState([]);
+  const [pouringLiquid, setPouringLiquid] = useState(null);
+  const [pourMessage, setPourMessage] = useState(null);
+
+  // Quick Training Drill state
+  const [drillMode, setDrillMode] = useState('mix');
+  const [drill, setDrill] = useState(() => makeDrill('mix'));
+  const [drillInput, setDrillInput] = useState('');
+  const [drillFeedback, setDrillFeedback] = useState(null);
+  const [repsDone, setRepsDone] = useState(0);
+
+  const triggerExcitedBird = () => {
+    setBirdMood('excited');
+    window.setTimeout(() => setBirdMood('happy'), 1800);
+  };
+
+  // --- Food Pack Handler ---
+  const handleFeed = (pack) => {
+    if (coins < pack.cost) {
+      soundEngine.playGentleOops();
+      setFoodMessage({
+        type: 'coach',
+        text: `You need ${pack.cost} Acorn Coins for ${pack.name} (you have ${coins}). Try Planter Crumbs for free!`,
+      });
+      return;
+    }
+
+    soundEngine.playChirp();
+    soundEngine.playSuccess();
+    triggerExcitedBird();
+    onFeedPack(pack);
+    setFoodMessage({
+      type: 'success',
+      text: `${pack.emoji} ${pack.reaction} (+${pack.energy}% Energy, +${pack.xp} XP!)`,
+    });
+  };
+
+  // --- Liquid Pouring Handlers ---
+  const handlePourLiquid = (liquid) => {
+    if (jarLayers.length >= MAX_JAR_PARTS) {
+      soundEngine.playGentleOops();
+      setPourMessage({
+        type: 'coach',
+        text: 'Your glass jar is brim-full (8/8)! Serve it to your Bushtit or Empty the jar!',
+      });
+      return;
+    }
+
+    const nextCount = jarLayers.length + 1;
+    soundEngine.playPour(true, nextCount);
+    setPouringLiquid(liquid);
+    setPourMessage(null);
+    setJarLayers((prev) => [...prev, liquid]);
+
+    window.setTimeout(() => {
+      setPouringLiquid((curr) => (curr?.id === liquid.id ? null : curr));
+    }, 420);
+  };
+
+  const handleEmptyJar = () => {
+    soundEngine.playClick();
+    setJarLayers([]);
+    setPourMessage(null);
+  };
+
+  const handleServeJar = () => {
+    if (jarLayers.length === 0) {
+      soundEngine.playGentleOops();
+      setPourMessage({ type: 'coach', text: 'Tap a bottle to pour some glowing liquid first!' });
+      return;
+    }
+
+    const uniqueColors = new Set(jarLayers.map((l) => l.id)).size;
+    const isFull = jarLayers.length === MAX_JAR_PARTS;
+    const bonusXp = isFull ? 20 : 10;
+    const bonusCoins = isFull ? 10 : 5;
+
+    soundEngine.playChirp();
+    soundEngine.playSuccess();
+    triggerExcitedBird();
+
+    onServeDrink({
+      xp: bonusXp,
+      coins: bonusCoins,
+      energy: isFull ? 30 : 15,
+      drinkName: `${uniqueColors}-Color Glow Smoothie`,
+    });
+
+    setPourMessage({
+      type: 'success',
+      text: `SLURP-CHIRP! ${profile?.name || 'Your Bushtit'} loved your ${jarLayers.length}/8 (${uniqueColors}-color) smoothie! (+${bonusXp} XP, +${bonusCoins} Coins!)`,
+    });
+    setJarLayers([]);
+  };
+
+  // --- Quick Training Handlers ---
+  const handleSwitchDrillMode = (nextMode) => {
+    soundEngine.playClick();
+    setDrillMode(nextMode);
+    setDrill(makeDrill(nextMode));
+    setDrillInput('');
+    setDrillFeedback(null);
+  };
+
+  const handleDrillSubmit = (e) => {
+    e.preventDefault();
+    const num = Number(drillInput.trim());
+    if (!drillInput.trim() || Number.isNaN(num)) {
+      soundEngine.playGentleOops();
+      setDrillFeedback({ type: 'coach', text: 'Type a number first!' });
+      return;
+    }
+
+    if (num === drill.answer) {
+      soundEngine.playCoin();
+      soundEngine.playChirp();
+      triggerExcitedBird();
+      const nextReps = repsDone + 1;
+      setRepsDone(nextReps);
+      onDrillSolved({ xp: 10, coins: 5 });
+      setDrillFeedback({
+        type: 'success',
+        text: `AWESOME! ${drill.prompt} = ${drill.answer}! (+10 XP, +5 Coins • Training Reps: ${nextReps})`,
+      });
+      setDrill(makeDrill(drillMode));
+      setDrillInput('');
+      return;
+    }
+
+    soundEngine.playGentleOops();
+    setDrillFeedback({
+      type: 'coach',
+      text: `Close! Hint: ${drill.tip}`,
+    });
+  };
+
+  // Group consecutive jar layers for smooth rendering
+  const fillFractionLabel =
+    jarLayers.length === 0
+      ? 'Empty (0/8)'
+      : jarLayers.length === 4
+        ? '4/8 (Half Full — 1/2!)'
+        : jarLayers.length === 2
+          ? '2/8 (Quarter Full — 1/4!)'
+          : jarLayers.length === 6
+            ? '6/8 (Three-Quarters — 3/4!)'
+            : jarLayers.length === 8
+              ? '8/8 (Full Jar — 1 Whole!)'
+              : `${jarLayers.length}/8 Full`;
+
+  return (
+    <div className="space-y-5">
+      {/* Sub-Tabs for the 3 Training Zone Activities */}
+      <div className="flex flex-wrap gap-3">
+        <button
+          type="button"
+          onClick={() => {
+            soundEngine.playClick();
+            setSubTab('pour');
+          }}
+          className={`webtoon-btn rounded-2xl px-5 py-3 font-display font-bold text-lg inline-flex items-center gap-2 cursor-pointer ${
+            subTab === 'pour' ? 'bg-cyan-300 text-stone-900' : 'bg-white text-stone-700'
+          }`}
+        >
+          <Droplets className="w-5 h-5" />
+          Liquid Pouring
+        </button>
+        <button
+          type="button"
+          onClick={() => {
+            soundEngine.playClick();
+            setSubTab('food');
+          }}
+          className={`webtoon-btn rounded-2xl px-5 py-3 font-display font-bold text-lg inline-flex items-center gap-2 cursor-pointer ${
+            subTab === 'food' ? 'bg-amber-300 text-stone-900' : 'bg-white text-stone-700'
+          }`}
+        >
+          <Utensils className="w-5 h-5" />
+          Food Packs
+        </button>
+        <button
+          type="button"
+          onClick={() => {
+            soundEngine.playClick();
+            setSubTab('drill');
+          }}
+          className={`webtoon-btn rounded-2xl px-5 py-3 font-display font-bold text-lg inline-flex items-center gap-2 cursor-pointer ${
+            subTab === 'drill' ? 'bg-emerald-300 text-stone-900' : 'bg-white text-stone-700'
+          }`}
+        >
+          <Dumbbell className="w-5 h-5" />
+          Quick Training
+        </button>
+      </div>
+
+      {/* === 1. LIQUID POURING STATION === */}
+      {subTab === 'pour' && (
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          {/* Left: 5 Glowing Pitcher Bottles */}
+          <div className="lg:col-span-7 webtoon-card bg-white rounded-3xl p-5 sm:p-6 space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h3 className="font-display text-2xl font-bold text-stone-900">
+                Liquid Pouring Station
+              </h3>
+              <span className="bg-cyan-100 border-2 border-stone-800 rounded-full px-3.5 py-1 text-sm font-extrabold">
+                Tap a Bottle to Pour!
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {LIQUIDS.map((liq) => {
+                const isActivePour = pouringLiquid?.id === liq.id;
+                return (
+                  <button
+                    key={liq.id}
+                    type="button"
+                    onClick={() => handlePourLiquid(liq)}
+                    className={`webtoon-btn rounded-2xl p-4 flex items-center justify-between gap-3 cursor-pointer ${liq.bg} ${
+                      isActivePour ? '-rotate-3 scale-[1.02]' : ''
+                    }`}
+                  >
+                    <div className="flex items-center gap-3">
+                      {/* Cute Pitcher Bottle SVG */}
+                      <svg
+                        width="44"
+                        height="44"
+                        viewBox="0 0 48 48"
+                        className={`shrink-0 transition-transform duration-200 ${
+                          isActivePour ? 'rotate-45' : ''
+                        }`}
+                      >
+                        <rect
+                          x="18"
+                          y="4"
+                          width="12"
+                          height="8"
+                          rx="3"
+                          fill="#FFFFFF"
+                          stroke="#292524"
+                          strokeWidth="2.5"
+                        />
+                        <path
+                          d="M16 12 L32 12 L38 24 L38 40 C38 43 35 45 32 45 L16 45 C13 45 10 43 10 40 L10 24 Z"
+                          fill={liq.color}
+                          stroke="#292524"
+                          strokeWidth="2.6"
+                          strokeLinejoin="round"
+                        />
+                        <circle cx="20" cy="30" r="3" fill="#FFFFFF" opacity="0.65" />
+                        <circle cx="28" cy="36" r="2" fill="#FFFFFF" opacity="0.65" />
+                      </svg>
+                      <div className="text-left">
+                        <p className="font-display font-bold text-lg text-stone-900 leading-tight">
+                          {liq.name}
+                        </p>
+                        <p className="text-sm font-extrabold text-stone-700">+1/8 Pour</p>
+                      </div>
+                    </div>
+                    <Droplets className="w-6 h-6 text-stone-900 shrink-0" />
+                  </button>
+                );
+              })}
+            </div>
+
+            {pourMessage && (
+              <div
+                className={`rounded-2xl border-2 border-stone-800 p-4 text-base font-bold flex items-start gap-2.5 shadow-[3px_3px_0px_#292524] ${
+                  pourMessage.type === 'success'
+                    ? 'bg-emerald-200 text-stone-900'
+                    : 'bg-amber-100 text-stone-800'
+                }`}
+              >
+                <Sparkles className="w-5 h-5 shrink-0 mt-0.5 text-stone-900" />
+                <span>{pourMessage.text}</span>
+              </div>
+            )}
+          </div>
+
+          {/* Right: Animated Pouring Glass Jar + Your Bushtit */}
+          <div className="lg:col-span-5 webtoon-card bg-gradient-to-b from-sky-50 via-amber-50 to-emerald-50 rounded-3xl p-5 flex flex-col items-center space-y-4">
+            <div className="w-full flex items-center justify-between gap-2">
+              <span className="font-display font-bold text-lg text-stone-900">
+                {fillFractionLabel}
+              </span>
+              <button
+                type="button"
+                onClick={handleEmptyJar}
+                className="webtoon-btn bg-white hover:bg-stone-100 rounded-xl px-3.5 py-1.5 text-sm font-extrabold text-stone-800 inline-flex items-center gap-1 cursor-pointer"
+              >
+                <RotateCcw className="w-4 h-4" /> Empty
+              </button>
+            </div>
+
+            {/* Glass Jar with Live Pouring Stream */}
+            <div className="relative pt-10 pb-2 flex flex-col items-center">
+              {/* Animated Pouring Stream when a bottle is clicked! */}
+              {pouringLiquid && (
+                <div
+                  style={{ backgroundColor: pouringLiquid.color }}
+                  className="absolute top-0 w-4 h-28 rounded-full border-2 border-stone-800 animate-pulse z-20"
+                />
+              )}
+
+              <div className="relative w-48 h-64 bg-white/85 rounded-b-[2.4rem] rounded-t-xl border-[3px] border-stone-800 shadow-[5px_5px_0px_#292524] overflow-hidden flex flex-col-reverse">
+                {jarLayers.map((liq, idx) => (
+                  <div
+                    key={`${liq.id}-${idx}`}
+                    style={{
+                      height: `${100 / MAX_JAR_PARTS}%`,
+                      backgroundColor: liq.color,
+                    }}
+                    className="w-full transition-all duration-200 border-t border-stone-800/30 flex items-center justify-center"
+                  >
+                    <span className="w-2.5 h-2.5 rounded-full bg-white/60 animate-float-germ" />
+                  </div>
+                ))}
+
+                {/* 8 Tick Marks */}
+                <div className="pointer-events-none absolute inset-0 flex flex-col justify-between z-10">
+                  {Array.from({ length: MAX_JAR_PARTS }).map((_, i) => (
+                    <div
+                      key={i}
+                      className="flex-1 border-b border-dashed border-stone-800/30 relative"
+                    >
+                      <span className="absolute left-1 bottom-0.5 text-xs font-extrabold text-stone-700/70">
+                        {MAX_JAR_PARTS - i}/8
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onClick={handleServeJar}
+              className="webtoon-btn w-full bg-emerald-400 hover:bg-emerald-300 text-stone-900 font-display font-bold text-xl py-3.5 px-6 rounded-2xl flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <Sparkles className="w-6 h-6" />
+              Serve to {profile?.name || 'My Bushtit'}!
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* === 2. FOOD PACKS STATION === */}
+      {subTab === 'food' && (
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          {/* Left: Live Bushtit Energy Card */}
+          <div className="lg:col-span-5 webtoon-card bg-gradient-to-b from-amber-100 via-yellow-50 to-orange-100 rounded-3xl p-6 flex flex-col items-center text-center space-y-4">
+            <div className="animate-gentle-bob">
+              <BushtitAvatar
+                plumageId={profile?.plumage || 'classic-grey'}
+                gearId={profile?.gear || 'none'}
+                size={170}
+                mood={birdMood}
+              />
+            </div>
+
+            <div className="w-full bg-white border-2 border-stone-800 rounded-2xl p-4 shadow-[3px_3px_0px_#292524] space-y-2">
+              <div className="flex items-center justify-between text-base font-extrabold text-stone-900">
+                <span className="inline-flex items-center gap-1.5">
+                  <Heart className="w-5 h-5 text-rose-500 fill-rose-500" />
+                  {profile?.name || 'Bushtit'}’s Energy
+                </span>
+                <span>{energy}%</span>
+              </div>
+              <div className="w-full h-4 bg-stone-200 rounded-full border-2 border-stone-800 overflow-hidden">
+                <div
+                  style={{ width: `${Math.min(100, energy)}%` }}
+                  className="h-full bg-gradient-to-r from-rose-400 via-amber-400 to-emerald-400 transition-all duration-500"
+                />
+              </div>
+            </div>
+
+            {foodMessage && (
+              <div
+                className={`w-full rounded-2xl border-2 border-stone-800 p-3.5 text-base font-bold shadow-[3px_3px_0px_#292524] ${
+                  foodMessage.type === 'success' ? 'bg-emerald-200' : 'bg-amber-100'
+                }`}
+              >
+                {foodMessage.text}
+              </div>
+            )}
+          </div>
+
+          {/* Right: Tasty Food Packs Shelf */}
+          <div className="lg:col-span-7 webtoon-card bg-white rounded-3xl p-5 sm:p-6 space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h3 className="font-display text-2xl font-bold text-stone-900">
+                Bushtit Food Packs
+              </h3>
+              <span className="bg-amber-200 border-2 border-stone-800 rounded-full px-3.5 py-1 text-sm font-extrabold inline-flex items-center gap-1">
+                <Coins className="w-4 h-4" /> {coins} Coins
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {FOOD_PACKS.map((pack) => (
+                <button
+                  key={pack.id}
+                  type="button"
+                  onClick={() => handleFeed(pack)}
+                  className={`webtoon-btn text-left rounded-2xl p-4 space-y-2 cursor-pointer ${pack.color}`}
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-3xl">{pack.emoji}</span>
+                    <span className="bg-white border-2 border-stone-800 rounded-full px-3 py-0.5 text-sm font-extrabold text-stone-900">
+                      {pack.cost === 0 ? 'FREE' : `${pack.cost} Coins`}
+                    </span>
+                  </div>
+                  <p className="font-display text-lg font-bold text-stone-900 leading-tight">
+                    {pack.name}
+                  </p>
+                  <div className="flex flex-wrap gap-1.5 text-xs font-extrabold">
+                    <span className="bg-white border border-stone-800 rounded-lg px-2 py-0.5 text-rose-700">
+                      +{pack.energy}% Energy
+                    </span>
+                    <span className="bg-white border border-stone-800 rounded-lg px-2 py-0.5 text-emerald-800">
+                      +{pack.xp} XP
+                    </span>
+                  </div>
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* === 3. QUICK TRAINING DRILLS === */}
+      {subTab === 'drill' && (
+        <div className="webtoon-card bg-white rounded-3xl p-5 sm:p-6 max-w-3xl mx-auto space-y-5">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-2.5">
+              <span className="bg-emerald-200 border-2 border-stone-800 rounded-xl p-2 shadow-[2px_2px_0px_#292524]">
+                <Zap className="w-5 h-5 text-stone-900" />
+              </span>
+              <div>
+                <h3 className="font-display text-2xl font-bold text-stone-900">
+                  Quick Math Training
+                </h3>
+                <p className="text-sm font-extrabold text-emerald-800">
+                  Training Reps: {repsDone} • +10 XP &amp; +5 Coins each!
+                </p>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap gap-2">
+              {[
+                { id: 'mix', label: 'Mix' },
+                { id: 'add', label: '+ / −' },
+                { id: 'mul', label: 'Times (×)' },
+                { id: 'div', label: 'Divide (÷)' },
+              ].map((m) => (
+                <button
+                  key={m.id}
+                  type="button"
+                  onClick={() => handleSwitchDrillMode(m.id)}
+                  className={`webtoon-btn rounded-xl px-3.5 py-1.5 font-display font-bold text-sm cursor-pointer ${
+                    drillMode === m.id ? 'bg-emerald-300 text-stone-900' : 'bg-white text-stone-700'
+                  }`}
+                >
+                  {m.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="bg-emerald-50 border-[3px] border-stone-800 rounded-3xl p-6 text-center shadow-[4px_4px_0px_#292524]">
+            <p className="font-display text-5xl sm:text-6xl font-bold text-stone-900">
+              {drill.prompt} = <span className="text-emerald-600">?</span>
+            </p>
+          </div>
+
+          <form onSubmit={handleDrillSubmit} className="flex flex-col sm:flex-row gap-3">
+            <input
+              type="number"
+              inputMode="numeric"
+              value={drillInput}
+              onChange={(e) => setDrillInput(e.target.value)}
+              placeholder="Type answer..."
+              className="flex-1 bg-white rounded-2xl border-2 border-stone-800 px-5 py-3.5 font-display text-2xl font-bold text-stone-900 shadow-[3px_3px_0px_#292524] focus:outline-none focus:ring-2 focus:ring-emerald-400"
+            />
+            <button
+              type="submit"
+              className="webtoon-btn bg-emerald-400 hover:bg-emerald-300 text-stone-900 font-display font-bold text-xl px-8 py-3.5 rounded-2xl cursor-pointer"
+            >
+              Check!
+            </button>
+          </form>
+
+          {drillFeedback && (
+            <div
+              className={`rounded-2xl border-2 border-stone-800 p-4 text-base font-bold flex items-start gap-2.5 shadow-[3px_3px_0px_#292524] ${
+                drillFeedback.type === 'success' ? 'bg-emerald-200' : 'bg-amber-100'
+              }`}
+            >
+              <Sparkles className="w-5 h-5 shrink-0 mt-0.5 text-stone-900" />
+              <span>{drillFeedback.text}</span>
+            </div>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}

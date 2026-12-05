@@ -30,6 +30,7 @@ import SocraticMarket from './components/SocraticMarket';
 import WebtoonCutsceneModal from './components/WebtoonCutsceneModal';
 import NeighborhoodMap from './components/NeighborhoodMap';
 import TimesTableDojo from './components/TimesTableDojo';
+import TrainingZone from './components/TrainingZone';
 
 const STORAGE_KEY = 'feather_and_co_studio_v1';
 
@@ -42,6 +43,7 @@ const DEFAULT_STATE = {
   producePantry: ['Planter Micro-Clover'],
   completedChallenges: {},
   masteredFacts: {},
+  bushtitEnergy: 60,
   tradeCount: 0,
   seenCutsceneLevel: -1,
 };
@@ -137,7 +139,11 @@ export default function App() {
   }, [gameState.profile, gameState.level, gameState.seenCutsceneLevel]);
 
   useEffect(() => {
-    if (activeRoom !== 'times' && !currentLevelData.unlockedRooms.includes(activeRoom)) {
+    if (
+      activeRoom !== 'times' &&
+      activeRoom !== 'training' &&
+      !currentLevelData.unlockedRooms.includes(activeRoom)
+    ) {
       setActiveRoom('quarry');
     }
   }, [currentLevelData, activeRoom]);
@@ -247,6 +253,56 @@ export default function App() {
           ...prev.masteredFacts,
           [factKey]: true,
         },
+      };
+    });
+  };
+
+  const handleFeedPack = (pack) => {
+    setGameState((prev) => {
+      const nextXp = prev.xp + pack.xp;
+      const computedLevel = getLevelForXp(nextXp);
+      const nextProduce = !prev.producePantry.includes(pack.name)
+        ? [pack.name, ...prev.producePantry]
+        : prev.producePantry;
+      return {
+        ...prev,
+        xp: nextXp,
+        level: computedLevel,
+        coins: Math.max(0, prev.coins - pack.cost),
+        bushtitEnergy: Math.min(100, (prev.bushtitEnergy || 60) + pack.energy),
+        producePantry: nextProduce,
+      };
+    });
+  };
+
+  const handleServeDrink = ({ xp, coins, energy, drinkName }) => {
+    setGameState((prev) => {
+      const nextXp = prev.xp + xp;
+      const computedLevel = getLevelForXp(nextXp);
+      const nextProduce =
+        drinkName && !prev.producePantry.includes(drinkName)
+          ? [drinkName, ...prev.producePantry]
+          : prev.producePantry;
+      return {
+        ...prev,
+        xp: nextXp,
+        level: computedLevel,
+        coins: prev.coins + coins,
+        bushtitEnergy: Math.min(100, (prev.bushtitEnergy || 60) + energy),
+        producePantry: nextProduce,
+      };
+    });
+  };
+
+  const handleDrillSolved = ({ xp, coins }) => {
+    setGameState((prev) => {
+      const nextXp = prev.xp + xp;
+      const computedLevel = getLevelForXp(nextXp);
+      return {
+        ...prev,
+        xp: nextXp,
+        level: computedLevel,
+        coins: prev.coins + coins,
       };
     });
   };
@@ -460,19 +516,23 @@ export default function App() {
       <main className="max-w-6xl mx-auto px-4 pt-5 space-y-6">
         {/* Room Navigation Tabs */}
         <nav
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3"
           aria-label="Studio Rooms"
         >
           {ROOM_META.map((room) => {
             const isUnlocked =
-              room.id === 'times' || currentLevelData.unlockedRooms.includes(room.id);
+              room.id === 'times' ||
+              room.id === 'training' ||
+              currentLevelData.unlockedRooms.includes(room.id);
             const isActive = activeRoom === room.id;
             const isClearedThisLevel =
               room.id === 'times'
                 ? [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].every(
                     (m) => Boolean(gameState.masteredFacts?.[`12x${m}`])
                   )
-                : Boolean(gameState.completedChallenges[`${gameState.level}-${room.id}`]);
+                : room.id === 'training'
+                  ? false
+                  : Boolean(gameState.completedChallenges[`${gameState.level}-${room.id}`]);
 
             return (
               <button
@@ -550,6 +610,17 @@ export default function App() {
             <TimesTableDojo
               masteredFacts={gameState.masteredFacts}
               onFactSolved={handleTimesTableSolved}
+            />
+          )}
+
+          {activeRoom === 'training' && (
+            <TrainingZone
+              profile={gameState.profile}
+              coins={gameState.coins}
+              energy={gameState.bushtitEnergy ?? 60}
+              onFeedPack={handleFeedPack}
+              onServeDrink={handleServeDrink}
+              onDrillSolved={handleDrillSolved}
             />
           )}
         </section>

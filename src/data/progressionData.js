@@ -181,6 +181,14 @@ export const ROOM_META = [
     subtitle: 'Practice 12×1, 12×2, 12×3 & More!',
     accent: 'bg-yellow-200',
   },
+  {
+    id: 'training',
+    tabLabel: '5. Training Zone',
+    shortLabel: 'Training',
+    requiredLevel: 0,
+    subtitle: 'Food Packs, Liquid Pouring & Warm-Ups!',
+    accent: 'bg-cyan-200',
+  },
 ];
 
 export const STUDIO_LEVELS = [
