@@ -10,6 +10,7 @@ import {
   Zap,
 } from 'lucide-react';
 import { BushtitAvatar, getBushtitEvolution } from './BushtitCreator';
+import { getSkinStagePower } from '../data/progressionData';
 import { soundEngine } from '../utils/soundEngine';
 
 const FOOD_PACKS = [
@@ -481,6 +482,7 @@ export default function TrainingZone({
   };
 
   const currentEvo = getBushtitEvolution(energy, profile?.plumage || 'classic-grey');
+  const stagePower = getSkinStagePower(profile?.plumage || 'classic-grey', energy);
   const maxEvolutionEnergy = 200;
   const energyBarPercent = Math.min(100, Math.round((energy / maxEvolutionEnergy) * 100));
 
@@ -506,6 +508,7 @@ export default function TrainingZone({
 
     const nextEnergy = Math.min(300, energy + pack.energy);
     const nextEvo = getBushtitEvolution(nextEnergy, profile?.plumage || 'classic-grey');
+    const nextStagePower = getSkinStagePower(profile?.plumage || 'classic-grey', nextEnergy);
     const didEvolve = nextEvo.tier > currentEvo.tier;
 
     if (didEvolve || pack.id === 'enchanted-feast') {
@@ -522,7 +525,7 @@ export default function TrainingZone({
     setFoodMessage({
       type: 'success',
       text: didEvolve
-        ? `⚡ EVOLVED TO ${nextEvo.formLabel.toUpperCase()}: ${nextEvo.title}!! Powerful new wings unlocked! (+${pack.energy}⚡, +${pack.xp} XP)`
+        ? `⚡ EVOLVED TO ${nextEvo.stageLabel.toUpperCase()} (${nextEvo.stageRank.toUpperCase()}): ${nextEvo.title}!! Unlocked new ability: ${nextStagePower.active.name} (${nextStagePower.active.desc})`
         : `${pack.reaction} (+${pack.energy}⚡, +${pack.xp} XP)`,
     });
   };
@@ -578,6 +581,7 @@ export default function TrainingZone({
     const gainEnergy = isFull ? 25 : 15;
     const nextEnergy = Math.min(300, energy + gainEnergy);
     const nextEvo = getBushtitEvolution(nextEnergy, profile?.plumage || 'classic-grey');
+    const nextStagePower = getSkinStagePower(profile?.plumage || 'classic-grey', nextEnergy);
     const didEvolve = nextEvo.tier > currentEvo.tier;
 
     if (didEvolve) {
@@ -598,7 +602,7 @@ export default function TrainingZone({
     setPourMessage({
       type: 'success',
       text: didEvolve
-        ? `⚡ EVOLVED TO ${nextEvo.formLabel.toUpperCase()}: ${nextEvo.title}!! Your smoothie unlocked powerful new wings! (+${gainEnergy}⚡)`
+        ? `⚡ EVOLVED TO ${nextEvo.stageLabel.toUpperCase()} (${nextEvo.stageRank.toUpperCase()}): ${nextEvo.title}!! Unlocked new ability: ${nextStagePower.active.name}! (+${gainEnergy}⚡)`
         : `SLURP-CHIRP! ${profile?.name || 'Your Bushtit'} loved your ${jarLayers.length}/8 smoothie! (−${syrupCost} Coins, +${gainEnergy}⚡, +${bonusXp} XP!)`,
     });
     setJarLayers([]);
@@ -856,7 +860,7 @@ export default function TrainingZone({
           {/* Left: Live Bushtit Energy & Evolution Card */}
           <div className="lg:col-span-5 webtoon-card bg-gradient-to-b from-violet-100 via-amber-50 to-orange-100 rounded-3xl p-6 flex flex-col items-center text-center space-y-4">
             <span className="bg-fuchsia-200 border-2 border-stone-800 rounded-full px-4 py-1 text-sm font-extrabold text-stone-900 shadow-[2px_2px_0px_#292524]">
-              ⚡ {currentEvo.formLabel}: {currentEvo.title}
+              ⚡ {currentEvo.stageLabel} ({currentEvo.stageRank}): {currentEvo.title}
             </span>
 
             <div className="animate-gentle-bob">
@@ -886,11 +890,32 @@ export default function TrainingZone({
               </div>
               <p className="text-xs font-extrabold text-stone-600">
                 {currentEvo.tier === 1
-                  ? `Reach 100⚡ to evolve into Form 2 (Powerful Wings!)`
+                  ? `Reach 100⚡ to evolve into Stage 2 (Medium Stage!)`
                   : currentEvo.tier === 2
-                    ? `Reach 200⚡ to evolve into Form 3 (Ultimate Form!)`
-                    : `MAX ULTIMATE FORM UNLOCKED!!`}
+                    ? `Reach 200⚡ to evolve into Stage 3 (Full Stage!)`
+                    : `MAX FULL STAGE (STAGE 3) UNLOCKED!!`}
               </p>
+
+              {/* Active Stage Ability + Next Stage Unlock Preview */}
+              <div className="pt-2 border-t border-stone-200 text-left space-y-1.5">
+                <div className="bg-amber-100 border border-stone-800 rounded-xl px-3 py-2">
+                  <p className="text-[11px] font-extrabold uppercase tracking-wide text-purple-900">
+                    Active {stagePower.stageLabel} Ability: {stagePower.active.name}
+                  </p>
+                  <p className="text-xs font-bold text-stone-800">{stagePower.active.desc}</p>
+                </div>
+                {currentEvo.tier < 3 && (
+                  <div className="bg-stone-100 border border-dashed border-stone-600 rounded-xl px-3 py-1.5">
+                    <p className="text-[11px] font-extrabold uppercase tracking-wide text-stone-700">
+                      Next at {currentEvo.tier === 1 ? 'Stage 2 (100⚡)' : 'Stage 3 (200⚡)'}:{' '}
+                      {stagePower.stages[currentEvo.tier].name}
+                    </p>
+                    <p className="text-xs font-bold text-stone-600">
+                      {stagePower.stages[currentEvo.tier].desc}
+                    </p>
+                  </div>
+                )}
+              </div>
             </div>
 
             {foodMessage && (

@@ -1,6 +1,11 @@
 import React, { useState } from 'react';
 import { Sparkles, Lock, Check, Shuffle } from 'lucide-react';
-import { PLUMAGE_OPTIONS, GEAR_OPTIONS, EYE_COLOR_OPTIONS } from '../data/progressionData';
+import {
+  PLUMAGE_OPTIONS,
+  GEAR_OPTIONS,
+  EYE_COLOR_OPTIONS,
+  getSkinStagePower,
+} from '../data/progressionData';
 import { soundEngine } from '../utils/soundEngine';
 
 const COZY_NAMES = [
@@ -38,7 +43,9 @@ export function getBushtitEvolution(energy = 40, plumageId = 'classic-grey') {
   const names = SKIN_FORM_NAMES[plumageId] || ['Cozy', 'Sky-Soarer', 'Mythic Sky Legend'];
   return {
     tier,
-    formLabel: `Form ${tier}`,
+    stageLabel: `Stage ${tier}`,
+    formLabel: `Stage ${tier}`,
+    stageRank: tier === 3 ? 'Full Stage' : tier === 2 ? 'Medium Stage' : 'Starter Stage',
     title: names[tier - 1],
     nextEnergy: tier === 1 ? 100 : tier === 2 ? 200 : 300,
   };
@@ -1695,8 +1702,7 @@ export default function BushtitCreator({
   const [gear, setGear] = useState(profile?.gear || 'none');
   const [previewEnergy, setPreviewEnergy] = useState(currentEnergy);
   const previewEvo = getBushtitEvolution(previewEnergy, plumage);
-  const selectedPlumageObj =
-    PLUMAGE_OPTIONS.find((item) => item.id === plumage) || PLUMAGE_OPTIONS[0];
+  const previewStagePower = getSkinStagePower(plumage, previewEnergy);
 
   const handleRandomName = () => {
     const others = COZY_NAMES.filter((n) => n !== name);
@@ -1739,10 +1745,10 @@ export default function BushtitCreator({
       </div>
 
       <form onSubmit={handleSubmit} className="p-6 grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
-        {/* Big Visual Bushtit Preview + Form 1/2/3 Preview Switcher */}
+        {/* Big Visual Bushtit Preview + Stage 1/2/3 Preview Switcher */}
         <div className="md:col-span-5 flex flex-col items-center justify-center bg-gradient-to-b from-sky-100 via-amber-50 to-orange-100 rounded-2xl border-2 border-stone-800 shadow-[4px_4px_0px_#292524] p-5 webtoon-halftone">
           <span className="bg-violet-200 border-2 border-stone-800 rounded-full px-3 py-0.5 text-xs font-extrabold text-stone-900 shadow-[2px_2px_0px_#292524]">
-            {previewEvo.formLabel}: {previewEvo.title}
+            {previewEvo.stageLabel} ({previewEvo.stageRank}): {previewEvo.title}
           </span>
           <div className="my-2 animate-gentle-bob">
             <BushtitAvatar
@@ -1758,38 +1764,65 @@ export default function BushtitCreator({
               {name.trim() || 'Pip'}
             </p>
           </div>
-          {/* Unique Skin Feature Power Box */}
-          <div className="mt-2.5 w-full bg-amber-100/90 border-2 border-stone-800 rounded-xl px-3 py-2 text-center shadow-[2px_2px_0px_#292524]">
-            <p className="text-xs font-extrabold uppercase tracking-wide text-purple-900">
-              ✨ Feature: {selectedPlumageObj.powerName}
-            </p>
-            <p className="text-xs font-bold text-stone-800 mt-0.5">
-              {selectedPlumageObj.powerDesc}
-            </p>
-          </div>
-          {/* Preview Form 1 / 2 / 3 buttons */}
-          <div className="mt-3 flex gap-1.5">
+          {/* Preview Stage 1 / Stage 2 (Medium) / Stage 3 (Full) buttons */}
+          <div className="mt-3 flex flex-wrap justify-center gap-1.5">
             {[
-              { label: 'Form 1', val: 40 },
-              { label: 'Form 2', val: 120 },
-              { label: 'Form 3', val: 220 },
-            ].map((f) => (
+              { tier: 1, label: 'Stage 1', val: 40 },
+              { tier: 2, label: 'Stage 2 (Medium)', val: 120 },
+              { tier: 3, label: 'Stage 3 (Full)', val: 220 },
+            ].map((s) => (
               <button
-                key={f.label}
+                key={s.tier}
                 type="button"
                 onClick={() => {
                   soundEngine.playHint();
-                  setPreviewEnergy(f.val);
+                  setPreviewEnergy(s.val);
                 }}
                 className={`rounded-lg border-2 border-stone-800 px-2.5 py-1 text-xs font-extrabold cursor-pointer ${
-                  getBushtitEvolution(previewEnergy).formLabel === f.label
-                    ? 'bg-amber-300 text-stone-900'
+                  previewEvo.tier === s.tier
+                    ? 'bg-amber-300 text-stone-900 shadow-[2px_2px_0px_#292524]'
                     : 'bg-white text-stone-700 hover:bg-amber-100'
                 }`}
               >
-                {f.label}
+                {s.label}
               </button>
             ))}
+          </div>
+
+          {/* Live Stage 1 / Medium / Full Stage Abilities Showcase */}
+          <div className="mt-3 w-full space-y-1.5 text-left">
+            {previewStagePower.stages.map((st) => {
+              const isSelectedStage = st.stage === previewEvo.tier;
+              return (
+                <button
+                  key={st.stage}
+                  type="button"
+                  onClick={() => {
+                    soundEngine.playClick();
+                    setPreviewEnergy(st.stage === 3 ? 220 : st.stage === 2 ? 120 : 40);
+                  }}
+                  className={`w-full rounded-xl border-2 border-stone-800 px-3 py-1.5 text-left transition-all cursor-pointer ${
+                    isSelectedStage
+                      ? st.stage === 3
+                        ? 'bg-fuchsia-200 shadow-[2px_2px_0px_#292524]'
+                        : st.stage === 2
+                          ? 'bg-amber-200 shadow-[2px_2px_0px_#292524]'
+                          : 'bg-emerald-100 shadow-[2px_2px_0px_#292524]'
+                      : 'bg-white/85 hover:bg-white'
+                  }`}
+                >
+                  <p className="text-[11px] font-extrabold uppercase tracking-wide text-purple-950">
+                    {st.stage === 1
+                      ? '🌱 Stage 1'
+                      : st.stage === 2
+                        ? '⚡ Stage 2 (Medium)'
+                        : '👑 Stage 3 (Full)'}
+                    : {st.name}
+                  </p>
+                  <p className="text-xs font-bold text-stone-800 leading-snug">{st.desc}</p>
+                </button>
+              );
+            })}
           </div>
         </div>
 

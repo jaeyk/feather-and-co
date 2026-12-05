@@ -25,6 +25,7 @@ import {
   FRIENDS_AND_ENEMIES,
   REUNION_LEVEL_DATA,
   PLUMAGE_OPTIONS,
+  getSkinStagePower,
   getAllChallengeKeys,
   getLevelForXp,
 } from './data/progressionData';
@@ -240,13 +241,13 @@ export default function App() {
     }
   };
 
-  const getSkinPower = (profileObj) =>
-    PLUMAGE_OPTIONS.find((p) => p.id === profileObj?.plumage) || PLUMAGE_OPTIONS[0];
+  const getSkinPower = (profileObj, energyVal = 40) =>
+    getSkinStagePower(profileObj?.plumage, energyVal).active;
 
   const handleRoomReward = (roomKey, { xp = 0, coins = 0, item = null }) => {
     const challengeKey = `${activeLevelIndex}-${roomKey}`;
     setGameState((prev) => {
-      const skin = getSkinPower(prev.profile);
+      const skin = getSkinPower(prev.profile, prev.bushtitEnergy ?? 40);
       const hasCoinMagnet = prev.unlockedAbilities.includes('coin-magnet');
       const hasEnergySurge = prev.unlockedAbilities.includes('energy-surge');
       const bonusCoins = (hasCoinMagnet ? 5 : 0) + (skin.bonusCoins || 0);
@@ -409,7 +410,7 @@ export default function App() {
 
   const handleTimesTableSolved = ({ factKey, xp = 10, coins = 5, item = null }) => {
     setGameState((prev) => {
-      const skin = getSkinPower(prev.profile);
+      const skin = getSkinPower(prev.profile, prev.bushtitEnergy ?? 40);
       const bonusCoins = (prev.unlockedAbilities.includes('coin-magnet') ? 5 : 0) + (skin.bonusCoins || 0);
       const bonusEnergy = (prev.unlockedAbilities.includes('energy-surge') ? 10 : 0) + (skin.bonusEnergy || 0);
       const nextXp = prev.xp + xp + (skin.bonusXp || 0);
@@ -425,7 +426,7 @@ export default function App() {
         level: computedLevel,
         coins: Math.max(0, prev.coins + coins + bonusCoins),
         bushtitEnergy: Math.min(300, (prev.bushtitEnergy ?? 40) + bonusEnergy),
-        freeFoodLeft: Math.min(15, (prev.freeFoodLeft ?? 12) + 1),
+        freeFoodLeft: Math.min(15, (prev.freeFoodLeft ?? 12) + 1 + (skin.bonusFoodPack || 0)),
         craftedJewelry: nextJewelry,
         masteredFacts: {
           ...prev.masteredFacts,
@@ -453,7 +454,7 @@ export default function App() {
           : pack.refillCrumbs
             ? Math.min(15, currentFree + pack.refillCrumbs)
             : currentFree;
-      const skin = getSkinPower(prev.profile);
+      const skin = getSkinPower(prev.profile, prev.bushtitEnergy ?? 40);
       const extraEnergy =
         (prev.unlockedAbilities.includes('energy-surge') ? 10 : 0) +
         (skin.snackEnergyBonus || 0);
@@ -491,7 +492,7 @@ export default function App() {
 
   const handleDrillSolved = ({ xp, coins }) => {
     setGameState((prev) => {
-      const skin = getSkinPower(prev.profile);
+      const skin = getSkinPower(prev.profile, prev.bushtitEnergy ?? 40);
       const bonusCoins = (prev.unlockedAbilities.includes('coin-magnet') ? 5 : 0) + (skin.bonusCoins || 0);
       const nextXp = prev.xp + xp + (skin.bonusXp || 0);
       const computedLevel = getLevelForXp(nextXp);
@@ -501,14 +502,14 @@ export default function App() {
         level: computedLevel,
         coins: Math.max(0, prev.coins + coins + bonusCoins),
         bushtitEnergy: Math.min(300, (prev.bushtitEnergy ?? 40) + 10 + (skin.bonusEnergy || 0)),
-        freeFoodLeft: Math.min(15, (prev.freeFoodLeft ?? 12) + 1),
+        freeFoodLeft: Math.min(15, (prev.freeFoodLeft ?? 12) + 1 + (skin.bonusFoodPack || 0)),
       };
     });
   };
 
   const handleMarbleJarComplete = ({ won, xp, coins, foodPackBonus = 0 }) => {
     setGameState((prev) => {
-      const skin = getSkinPower(prev.profile);
+      const skin = getSkinPower(prev.profile, prev.bushtitEnergy ?? 40);
       const bonusCoins = won
         ? (prev.unlockedAbilities.includes('coin-magnet') ? 5 : 0) + (skin.bonusCoins || 0)
         : 0;
@@ -523,7 +524,10 @@ export default function App() {
           300,
           (prev.bushtitEnergy ?? 40) + (won ? 12 + (skin.bonusEnergy || 0) : 4)
         ),
-        freeFoodLeft: Math.min(15, (prev.freeFoodLeft ?? 12) + foodPackBonus),
+        freeFoodLeft: Math.min(
+          15,
+          (prev.freeFoodLeft ?? 12) + foodPackBonus + (won ? skin.bonusFoodPack || 0 : 0)
+        ),
       };
     });
   };
@@ -624,8 +628,12 @@ export default function App() {
                   {gameState.level === 0 ? 'Training' : `Lv.${gameState.level}`} •{' '}
                   {highestLevelData.badge}
                 </span>
-                <span className="bg-fuchsia-200 border-2 border-stone-800 rounded-full px-2.5 py-0.5 text-xs font-extrabold text-stone-900 shadow-[2px_2px_0px_#292524]">
-                  ⚡ {getBushtitEvolution(gameState.bushtitEnergy ?? 40, gameState.profile.plumage).formLabel} ({gameState.bushtitEnergy ?? 40}⚡)
+                <span
+                  title={getSkinPower(gameState.profile, gameState.bushtitEnergy ?? 40).desc}
+                  className="bg-fuchsia-200 border-2 border-stone-800 rounded-full px-2.5 py-0.5 text-xs font-extrabold text-stone-900 shadow-[2px_2px_0px_#292524]"
+                >
+                  ⚡ {getBushtitEvolution(gameState.bushtitEnergy ?? 40, gameState.profile.plumage).stageLabel} ({gameState.bushtitEnergy ?? 40}⚡) •{' '}
+                  {getSkinPower(gameState.profile, gameState.bushtitEnergy ?? 40).name}
                 </span>
               </div>
               <p className="text-sm font-bold text-stone-600 mt-1 truncate">
