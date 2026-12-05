@@ -608,6 +608,7 @@ export default function App() {
 
           {activeRoom === 'times' && (
             <TimesTableDojo
+              profile={gameState.profile}
               masteredFacts={gameState.masteredFacts}
               onFactSolved={handleTimesTableSolved}
             />

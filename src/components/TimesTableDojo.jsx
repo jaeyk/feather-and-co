@@ -10,7 +10,22 @@ import {
   RotateCcw,
 } from 'lucide-react';
 import { AllyAvatar } from './BirdAvatars';
+import { BushtitAvatar } from './BushtitCreator';
 import { soundEngine } from '../utils/soundEngine';
+
+function getBushtitSizeRank(growthCount) {
+  if (growthCount <= 0) return { label: 'Tiny Sprout (4 in)', badgeBg: 'bg-stone-100' };
+  if (growthCount <= 2) return { label: 'Chubby Chick (7 in)', badgeBg: 'bg-amber-100' };
+  if (growthCount <= 4) return { label: 'Puffy Bushtit (1 ft)', badgeBg: 'bg-yellow-200' };
+  if (growthCount <= 6) return { label: 'Fluffy Giant (3 ft)', badgeBg: 'bg-lime-200' };
+  if (growthCount <= 8) return { label: 'Mega Bushtit! (6 ft)', badgeBg: 'bg-teal-200' };
+  if (growthCount <= 10) return { label: 'Super-Sized! (12 ft)', badgeBg: 'bg-sky-200' };
+  if (growthCount === 11) return { label: 'Colossal Bushtit! (20 ft)', badgeBg: 'bg-purple-200' };
+  return {
+    label: `GIGANTIC BUSHTIT!! (${20 + (growthCount - 11) * 5} ft)`,
+    badgeBg: 'bg-fuchsia-300',
+  };
+}
 
 const TABLE_CHOICES = [
   { id: 12, label: '12× (Focus!)', accent: 'bg-amber-300' },
@@ -24,6 +39,7 @@ const TABLE_CHOICES = [
 const MULTIPLIERS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
 
 export default function TimesTableDojo({
+  profile,
   masteredFacts = {},
   onFactSolved,
 }) {
@@ -34,9 +50,15 @@ export default function TimesTableDojo({
   const [showTrick, setShowTrick] = useState(false);
   const [feedback, setFeedback] = useState(null);
   const [streak, setStreak] = useState(0);
+  const [growthCount, setGrowthCount] = useState(0);
+  const [justGrew, setJustGrew] = useState(false);
 
   const factKey = `${selectedTable}x${multiplier}`;
   const correctAnswer = selectedTable * multiplier;
+
+  // Starts tiny (74px) and grows larger with every correct answer up to a hilarious 250px giant!
+  const bushtitPixelSize = Math.min(250, 74 + growthCount * 14);
+  const sizeRank = getBushtitSizeRank(growthCount);
 
   const masteredInCurrentTable = useMemo(
     () => MULTIPLIERS.filter((m) => Boolean(masteredFacts[`${selectedTable}x${m}`])).length,
@@ -106,6 +128,9 @@ export default function TimesTableDojo({
 
       const nextStreak = streak + 1;
       setStreak(nextStreak);
+      setGrowthCount((g) => g + 1);
+      setJustGrew(true);
+      window.setTimeout(() => setJustGrew(false), 1200);
 
       onFactSolved({
         factKey,
@@ -307,8 +332,61 @@ export default function TimesTableDojo({
         </div>
       </div>
 
-      {/* Right: 12-Stamp Mastery Board (12x1 through 12x12) */}
-      <div className="lg:col-span-5 webtoon-card bg-amber-50 rounded-3xl p-5 space-y-4">
+      {/* Right: Growing Bushtit Stage + 12-Stamp Mastery Board */}
+      <div className="lg:col-span-5 space-y-5">
+        {/* Live Growing Bushtit Card */}
+        <div className="webtoon-card bg-gradient-to-b from-sky-100 via-amber-50 to-emerald-100 rounded-3xl p-5 flex flex-col items-center text-center overflow-hidden">
+          <div className="w-full flex items-center justify-between gap-2 mb-2">
+            <span
+              className={`${sizeRank.badgeBg} border-2 border-stone-800 rounded-full px-3 py-0.5 text-sm font-extrabold text-stone-900 shadow-[2px_2px_0px_#292524]`}
+            >
+              {sizeRank.label}
+            </span>
+            {growthCount > 0 && (
+              <button
+                type="button"
+                onClick={() => {
+                  soundEngine.playClick();
+                  setGrowthCount(0);
+                }}
+                className="text-xs font-extrabold text-stone-600 hover:text-stone-900 underline cursor-pointer"
+              >
+                Shrink to Tiny
+              </button>
+            )}
+          </div>
+
+          <div className="min-h-[150px] flex items-center justify-center py-2 relative">
+            {justGrew && (
+              <span className="absolute -top-1 right-0 z-10 bg-yellow-300 border-2 border-stone-900 rounded-xl px-2.5 py-0.5 font-display font-bold text-sm text-stone-900 rotate-6 shadow-[2px_2px_0px_#292524] animate-bounce">
+                BIGGER!!
+              </span>
+            )}
+            <div
+              className={`transition-all duration-500 ease-out ${
+                justGrew ? 'scale-110' : 'scale-100'
+              }`}
+            >
+              <BushtitAvatar
+                plumageId={profile?.plumage || 'classic-grey'}
+                gearId={profile?.gear || 'none'}
+                size={bushtitPixelSize}
+                mood={justGrew ? 'excited' : 'happy'}
+              />
+            </div>
+          </div>
+
+          <p className="text-sm font-extrabold text-stone-700 mt-1">
+            {growthCount === 0
+              ? `Answer right to make ${profile?.name || 'your Bushtit'} grow!`
+              : `${profile?.name || 'Your Bushtit'} grew ${growthCount} ${
+                  growthCount === 1 ? 'time' : 'times'
+                }! Keep going!`}
+          </p>
+        </div>
+
+        {/* 12-Stamp Mastery Board */}
+        <div className="webtoon-card bg-amber-50 rounded-3xl p-5 space-y-4">
         <div className="flex items-center justify-between gap-2">
           <div>
             <h4 className="font-display text-xl font-bold text-stone-900">
@@ -366,6 +444,7 @@ export default function TimesTableDojo({
         >
           <RotateCcw className="w-4 h-4" /> Jump Back to {selectedTable} × 1
         </button>
+        </div>
       </div>
     </div>
   );
