@@ -13,6 +13,7 @@ import {
 import { AllyAvatar } from './BirdAvatars';
 import { BushtitAvatar } from './BushtitCreator';
 import { BUSHTIT_TRADERS } from '../data/progressionData';
+import { soundEngine } from '../utils/soundEngine';
 
 export default function SocraticMarket({
   levelData,
@@ -45,10 +46,14 @@ export default function SocraticMarket({
   const isNightMarket = levelData.level >= 4;
 
   const handleRevealNextStep = () => {
-    if (revealedSteps < totalSteps) setRevealedSteps((prev) => prev + 1);
+    if (revealedSteps < totalSteps) {
+      soundEngine.playHint();
+      setRevealedSteps((prev) => prev + 1);
+    }
   };
 
   const toggleStepHint = (idx) => {
+    soundEngine.playClick();
     setRevealedHints((prev) => ({ ...prev, [idx]: !prev[idx] }));
   };
 
@@ -56,17 +61,21 @@ export default function SocraticMarket({
     e.preventDefault();
     const cleaned = answerInput.trim();
     if (!cleaned) {
+      soundEngine.playGentleOops();
       setFeedback({ type: 'coach', text: 'Type your Acorn Coin answer first!' });
       return;
     }
 
     const numericValue = Number(cleaned);
     if (Number.isNaN(numericValue)) {
+      soundEngine.playGentleOops();
       setFeedback({ type: 'coach', text: 'Type a number like 7 or 42.' });
       return;
     }
 
     if (numericValue === quest.answer) {
+      soundEngine.playCoin();
+      soundEngine.playSuccess();
       const isBonus = completedThisLevel;
       setFeedback({
         type: 'success',
@@ -82,6 +91,7 @@ export default function SocraticMarket({
       return;
     }
 
+    soundEngine.playGentleOops();
     setFeedback({
       type: 'coach',
       text:
@@ -93,6 +103,7 @@ export default function SocraticMarket({
 
   const handleTradeWithBushtit = (trader, mode) => {
     if (mode === 'coins' && coins < trader.coinCost) {
+      soundEngine.playGentleOops();
       setTradeFeedback({
         type: 'coach',
         text: `You need ${trader.coinCost} Acorn Coins (you have ${coins}).`,
@@ -100,6 +111,7 @@ export default function SocraticMarket({
       return;
     }
     if (mode === 'jewel' && craftedJewelry.length === 0) {
+      soundEngine.playGentleOops();
       setTradeFeedback({
         type: 'coach',
         text: 'Craft a jewel in the Quarry or Lab first to swap jewels!',
@@ -107,6 +119,7 @@ export default function SocraticMarket({
       return;
     }
     if (mode === 'produce' && producePantry.length === 0) {
+      soundEngine.playGentleOops();
       setTradeFeedback({
         type: 'coach',
         text: 'Earn produce from the Quarry, Lab, or Toby first!',
@@ -114,6 +127,8 @@ export default function SocraticMarket({
       return;
     }
 
+    soundEngine.playChirp();
+    soundEngine.playCoin();
     const netCoins = mode === 'coins' ? trader.coinProfit - trader.coinCost : trader.coinProfit;
     onBushtitTrade({
       trader,
@@ -136,7 +151,10 @@ export default function SocraticMarket({
       <div className="flex flex-wrap gap-3">
         <button
           type="button"
-          onClick={() => setMarketTab('orders')}
+          onClick={() => {
+            soundEngine.playClick();
+            setMarketTab('orders');
+          }}
           className={`webtoon-btn rounded-2xl px-5 py-3 font-display font-bold text-lg inline-flex items-center gap-2 cursor-pointer ${
             marketTab === 'orders' ? 'bg-rose-300 text-stone-900' : 'bg-white text-stone-700'
           }`}
@@ -147,7 +165,10 @@ export default function SocraticMarket({
         </button>
         <button
           type="button"
-          onClick={() => setMarketTab('trade')}
+          onClick={() => {
+            soundEngine.playClick();
+            setMarketTab('trade');
+          }}
           className={`webtoon-btn rounded-2xl px-5 py-3 font-display font-bold text-lg inline-flex items-center gap-2 cursor-pointer ${
             marketTab === 'trade' ? 'bg-emerald-300 text-stone-900' : 'bg-white text-stone-700'
           }`}

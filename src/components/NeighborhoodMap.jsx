@@ -3,6 +3,7 @@ import { Lock, Compass, BookOpen, Heart } from 'lucide-react';
 import { STUDIO_LEVELS, FRIENDS_AND_ENEMIES } from '../data/progressionData';
 import { BushtitAvatar } from './BushtitCreator';
 import { AllyAvatar } from './BirdAvatars';
+import { soundEngine } from '../utils/soundEngine';
 
 const MAP_NODES = [
   {
@@ -297,7 +298,12 @@ export default function NeighborhoodMap({
               <g
                 key={node.level}
                 transform={`translate(${node.x}, ${node.y})`}
-                onClick={() => unlocked && onSelectStoryLevel?.(node.level)}
+                onClick={() => {
+                  if (unlocked) {
+                    soundEngine.playClick();
+                    onSelectStoryLevel?.(node.level);
+                  }
+                }}
                 className={unlocked ? 'cursor-pointer' : 'cursor-default'}
               >
                 {isCurrent && (

@@ -9,6 +9,7 @@ import {
   CheckCircle2,
 } from 'lucide-react';
 import { AllyAvatar } from './BirdAvatars';
+import { soundEngine } from '../utils/soundEngine';
 
 function GlowGermSprite({ name, delay = '0s', left = '50%', top = '50%' }) {
   return (
@@ -80,17 +81,20 @@ export default function PaintJar({
       const nextVal = current + delta;
       if (nextVal < 0) return prev;
       if (delta > 0 && totalTicks >= beakerTicks) {
+        soundEngine.playGentleOops();
         setFeedback({
           type: 'coach',
           text: `Jar is full (${beakerTicks}/${beakerTicks})! Tap − to pour a drop out.`,
         });
         return prev;
       }
+      soundEngine.playPour(delta > 0, totalTicks + delta);
       return { ...prev, [ingredientId]: nextVal };
     });
   };
 
   const handleEmptyJar = () => {
+    soundEngine.playClick();
     const empty = {};
     recipe.ingredients.forEach((ing) => {
       empty[ing.id] = 0;
@@ -101,6 +105,7 @@ export default function PaintJar({
 
   const handleBrew = () => {
     if (totalTicks < beakerTicks) {
+      soundEngine.playGentleOops();
       const remaining = beakerTicks - totalTicks;
       setFeedback({
         type: 'coach',
@@ -114,6 +119,7 @@ export default function PaintJar({
     );
 
     if (mismatch) {
+      soundEngine.playGentleOops();
       const moreOrLess = (pours[mismatch.id] || 0) < mismatch.targetTicks ? 'more' : 'less';
       setFeedback({
         type: 'coach',
@@ -122,6 +128,7 @@ export default function PaintJar({
       return;
     }
 
+    soundEngine.playSuccess();
     const isBonus = completedThisLevel;
     setFeedback({
       type: 'success',
@@ -173,7 +180,10 @@ export default function PaintJar({
           <div>
             <button
               type="button"
-              onClick={() => setShowFractionRuler((v) => !v)}
+              onClick={() => {
+                soundEngine.playHint();
+                setShowFractionRuler((v) => !v);
+              }}
               className="text-base font-extrabold text-indigo-800 hover:text-indigo-950 inline-flex items-center gap-1.5 underline decoration-2 underline-offset-2 cursor-pointer"
             >
               <Lightbulb className="w-5 h-5" />

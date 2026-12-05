@@ -12,7 +12,11 @@ import {
   RotateCcw,
   Save,
   Check,
+  Music,
+  Volume2,
+  VolumeX,
 } from 'lucide-react';
+import { soundEngine } from './utils/soundEngine';
 import {
   STUDIO_LEVELS,
   ROOM_META,
@@ -74,6 +78,36 @@ export default function App() {
   const [showcaseTab, setShowcaseTab] = useState('roadmap');
   const [justSaved, setJustSaved] = useState(false);
   const [showResetConfirm, setShowResetConfirm] = useState(false);
+  const [musicOn, setMusicOn] = useState(() => soundEngine.musicEnabled);
+  const [sfxOn, setSfxOn] = useState(() => soundEngine.sfxEnabled);
+
+  // Unlock Web Audio and begin cozy background music on first tap or keypress
+  useEffect(() => {
+    const unlockOnce = () => {
+      soundEngine.unlock();
+      window.removeEventListener('pointerdown', unlockOnce);
+      window.removeEventListener('keydown', unlockOnce);
+    };
+    window.addEventListener('pointerdown', unlockOnce, { passive: true });
+    window.addEventListener('keydown', unlockOnce);
+    return () => {
+      window.removeEventListener('pointerdown', unlockOnce);
+      window.removeEventListener('keydown', unlockOnce);
+    };
+  }, []);
+
+  const toggleMusic = () => {
+    const next = !musicOn;
+    setMusicOn(next);
+    soundEngine.setMusicEnabled(next);
+    if (next) soundEngine.playClick();
+  };
+
+  const toggleSfx = () => {
+    const next = !sfxOn;
+    setSfxOn(next);
+    soundEngine.setSfxEnabled(next);
+  };
 
   useEffect(() => {
     try {
@@ -191,6 +225,7 @@ export default function App() {
   const handleManualSave = () => {
     try {
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(gameState));
+      soundEngine.playSuccess();
       setJustSaved(true);
       window.setTimeout(() => setJustSaved(false), 2000);
     } catch {
@@ -199,6 +234,7 @@ export default function App() {
   };
 
   const handleConfirmReset = () => {
+    soundEngine.playClick();
     window.localStorage.removeItem(STORAGE_KEY);
     setGameState(DEFAULT_STATE);
     setActiveRoom('quarry');
@@ -211,6 +247,28 @@ export default function App() {
     return (
       <div className="min-h-screen py-8 px-4 sm:px-6 flex flex-col justify-center">
         <div className="max-w-4xl mx-auto w-full mb-5 text-center">
+          <div className="flex justify-center gap-2 mb-3">
+            <button
+              type="button"
+              onClick={toggleMusic}
+              className={`webtoon-btn rounded-xl px-3.5 py-2 text-sm font-extrabold inline-flex items-center gap-1.5 cursor-pointer ${
+                musicOn ? 'bg-violet-200 text-stone-900' : 'bg-stone-200 text-stone-600'
+              }`}
+            >
+              <Music className="w-4 h-4" />
+              <span>{musicOn ? 'Music On' : 'Music Off'}</span>
+            </button>
+            <button
+              type="button"
+              onClick={toggleSfx}
+              className={`webtoon-btn rounded-xl px-3.5 py-2 text-sm font-extrabold inline-flex items-center gap-1.5 cursor-pointer ${
+                sfxOn ? 'bg-amber-200 text-stone-900' : 'bg-stone-200 text-stone-600'
+              }`}
+            >
+              {sfxOn ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4" />}
+              <span>{sfxOn ? 'Sound On' : 'Sound Off'}</span>
+            </button>
+          </div>
           <span className="inline-block bg-amber-200 border-2 border-stone-800 rounded-full px-4 py-1 text-sm font-extrabold shadow-[2px_2px_0px_#292524] mb-2">
             Become the Top Bushtit!
           </span>
@@ -292,13 +350,38 @@ export default function App() {
 
             <button
               type="button"
-              onClick={() =>
+              onClick={toggleMusic}
+              title={musicOn ? 'Turn background music off' : 'Turn background music on'}
+              className={`webtoon-btn rounded-xl px-3 py-2.5 text-sm font-extrabold inline-flex items-center gap-1.5 cursor-pointer ${
+                musicOn ? 'bg-violet-200 hover:bg-violet-100 text-stone-900' : 'bg-stone-200 text-stone-600'
+              }`}
+            >
+              <Music className="w-4 h-4" />
+              <span>{musicOn ? 'Music' : 'Muted'}</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={toggleSfx}
+              title={sfxOn ? 'Turn sound effects off' : 'Turn sound effects on'}
+              className={`webtoon-btn rounded-xl px-3 py-2.5 text-sm font-extrabold inline-flex items-center gap-1.5 cursor-pointer ${
+                sfxOn ? 'bg-amber-100 hover:bg-amber-200 text-stone-900' : 'bg-stone-200 text-stone-600'
+              }`}
+            >
+              {sfxOn ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4" />}
+              <span>{sfxOn ? 'SFX' : 'Off'}</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                soundEngine.playClick();
                 setCutsceneModal({
                   open: true,
                   level: gameState.level,
                   isLevelUp: false,
-                })
-              }
+                });
+              }}
               title="Read this level's story again"
               className="webtoon-btn bg-sky-200 hover:bg-sky-100 rounded-xl px-3.5 py-2.5 text-sm font-extrabold text-stone-900 inline-flex items-center gap-1.5 cursor-pointer"
             >
@@ -308,7 +391,10 @@ export default function App() {
 
             <button
               type="button"
-              onClick={() => setShowEditBird(true)}
+              onClick={() => {
+                soundEngine.playClick();
+                setShowEditBird(true);
+              }}
               className="webtoon-btn bg-white hover:bg-amber-100 rounded-xl px-3.5 py-2.5 text-sm font-extrabold text-stone-900 inline-flex items-center gap-1.5 cursor-pointer"
             >
               <Pencil className="w-4 h-4" />
@@ -328,7 +414,10 @@ export default function App() {
 
             <button
               type="button"
-              onClick={() => setShowResetConfirm(true)}
+              onClick={() => {
+                soundEngine.playClick();
+                setShowResetConfirm(true);
+              }}
               className="webtoon-btn bg-rose-100 hover:bg-rose-200 rounded-xl px-3.5 py-2.5 text-sm font-extrabold text-stone-900 inline-flex items-center gap-1.5 cursor-pointer"
             >
               <RotateCcw className="w-4 h-4" />
@@ -357,7 +446,12 @@ export default function App() {
                 key={room.id}
                 type="button"
                 disabled={!isUnlocked}
-                onClick={() => isUnlocked && setActiveRoom(room.id)}
+                onClick={() => {
+                  if (isUnlocked) {
+                    soundEngine.playClick();
+                    setActiveRoom(room.id);
+                  }
+                }}
                 className={`text-left rounded-2xl border-2 border-stone-800 p-4 transition-all flex items-center justify-between gap-2 ${
                   !isUnlocked
                     ? 'bg-stone-200/90 text-stone-500 cursor-not-allowed'
@@ -426,7 +520,10 @@ export default function App() {
             <div className="flex flex-wrap gap-2">
               <button
                 type="button"
-                onClick={() => setShowcaseTab('roadmap')}
+                onClick={() => {
+                  soundEngine.playClick();
+                  setShowcaseTab('roadmap');
+                }}
                 className={`webtoon-btn rounded-xl px-4 py-2 text-sm font-extrabold inline-flex items-center gap-1.5 cursor-pointer ${
                   showcaseTab === 'roadmap' ? 'bg-teal-200' : 'bg-white'
                 }`}
@@ -435,7 +532,10 @@ export default function App() {
               </button>
               <button
                 type="button"
-                onClick={() => setShowcaseTab('collection')}
+                onClick={() => {
+                  soundEngine.playClick();
+                  setShowcaseTab('collection');
+                }}
                 className={`webtoon-btn rounded-xl px-4 py-2 text-sm font-extrabold inline-flex items-center gap-1.5 cursor-pointer ${
                   showcaseTab === 'collection' ? 'bg-amber-300' : 'bg-white'
                 }`}
@@ -444,7 +544,10 @@ export default function App() {
               </button>
               <button
                 type="button"
-                onClick={() => setShowcaseTab('cast')}
+                onClick={() => {
+                  soundEngine.playClick();
+                  setShowcaseTab('cast');
+                }}
                 className={`webtoon-btn rounded-xl px-4 py-2 text-sm font-extrabold inline-flex items-center gap-1.5 cursor-pointer ${
                   showcaseTab === 'cast' ? 'bg-rose-200' : 'bg-white'
                 }`}

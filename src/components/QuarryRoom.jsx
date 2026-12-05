@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { Pickaxe, RotateCcw, Lightbulb, Sparkles, CheckCircle2, Shuffle } from 'lucide-react';
 import { AllyAvatar } from './BirdAvatars';
+import { soundEngine } from '../utils/soundEngine';
 
 const GRID_SIZE = 6;
 
@@ -51,6 +52,7 @@ export default function QuarryRoom({
     : challenge.hint;
 
   const handleNewBonusPuzzle = () => {
+    soundEngine.playHint();
     const pick = BONUS_SHAPES[Math.floor(Math.random() * BONUS_SHAPES.length)];
     setBonusShape(pick);
     setSelectedCells(new Set());
@@ -134,13 +136,19 @@ export default function QuarryRoom({
     const key = cellKey(r, c);
     setSelectedCells((prev) => {
       const next = new Set(prev);
-      if (next.has(key)) next.delete(key);
-      else next.add(key);
+      if (next.has(key)) {
+        next.delete(key);
+        soundEngine.playTileTap(false);
+      } else {
+        next.add(key);
+        soundEngine.playTileTap(true);
+      }
       return next;
     });
   };
 
   const handleClear = () => {
+    soundEngine.playClick();
     setSelectedCells(new Set());
     setFeedback(null);
     setJustMined(false);
@@ -148,11 +156,13 @@ export default function QuarryRoom({
 
   const handleMine = () => {
     if (metrics.area === 0) {
+      soundEngine.playGentleOops();
       setFeedback({ type: 'coach', text: 'Tap or drag tiles on the grid first!' });
       return;
     }
 
     if (!metrics.isSolidRect) {
+      soundEngine.playGentleOops();
       setFeedback({
         type: 'coach',
         text: 'Fill any gaps so your tiles make one solid rectangle!',
@@ -164,6 +174,7 @@ export default function QuarryRoom({
     const perimMatch = metrics.perimeter === activeTargetPerimeter;
 
     if (areaMatch && perimMatch) {
+      soundEngine.playSuccess();
       setJustMined(true);
       const isBonus = completedThisLevel || Boolean(bonusShape);
       setFeedback({
@@ -180,6 +191,7 @@ export default function QuarryRoom({
       return;
     }
 
+    soundEngine.playGentleOops();
     if (areaMatch && !perimMatch) {
       setFeedback({
         type: 'coach',
@@ -277,7 +289,10 @@ export default function QuarryRoom({
           <div className="flex flex-wrap items-center justify-between gap-2">
             <button
               type="button"
-              onClick={() => setShowHint((v) => !v)}
+              onClick={() => {
+                soundEngine.playHint();
+                setShowHint((v) => !v);
+              }}
               className="text-base font-extrabold text-amber-800 hover:text-amber-950 inline-flex items-center gap-1.5 underline decoration-2 underline-offset-2 cursor-pointer"
             >
               <Lightbulb className="w-5 h-5" />

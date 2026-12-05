@@ -1,7 +1,19 @@
-import React from 'react';
-import { Sparkles, BookOpen, ArrowRight } from 'lucide-react';
+import React, { useEffect } from 'react';
+import { Sparkles, BookOpen, ArrowRight, PartyPopper, Volume2 } from 'lucide-react';
 import { BushtitAvatar } from './BushtitCreator';
 import { AllyAvatar } from './BirdAvatars';
+import { soundEngine } from '../utils/soundEngine';
+
+const CONFETTI_PIECES = [
+  { left: '6%', color: '#FACC15', delay: '0s' },
+  { left: '16%', color: '#FB7185', delay: '0.35s' },
+  { left: '28%', color: '#34D399', delay: '0.7s' },
+  { left: '42%', color: '#38BDF8', delay: '0.15s' },
+  { left: '56%', color: '#C084FC', delay: '0.55s' },
+  { left: '68%', color: '#F59E0B', delay: '0.25s' },
+  { left: '80%', color: '#F472B6', delay: '0.85s' },
+  { left: '91%', color: '#4ADE80', delay: '0.45s' },
+];
 
 function PanelArtwork({ scene, speaker, profile }) {
   const showExplorer =
@@ -135,6 +147,15 @@ export default function WebtoonCutsceneModal({
   isLevelUp = false,
   onClose,
 }) {
+  useEffect(() => {
+    if (!levelData) return;
+    if (isLevelUp) {
+      soundEngine.playLevelUpCeremony();
+    } else {
+      soundEngine.playHint();
+    }
+  }, [levelData, isLevelUp]);
+
   if (!levelData) return null;
 
   return (
@@ -145,28 +166,73 @@ export default function WebtoonCutsceneModal({
       aria-label={`${levelData.title} Webtoon Episode`}
     >
       <div className="my-auto w-full max-w-2xl bg-amber-50 rounded-3xl border-[3px] border-stone-900 shadow-[8px_8px_0px_#292524] overflow-hidden max-h-[92vh] flex flex-col">
-        <div className="bg-amber-300 border-b-[3px] border-stone-900 px-5 py-4 flex items-center justify-between gap-3 shrink-0">
-          <div className="flex items-center gap-3">
+        <div
+          className={`relative overflow-hidden border-b-[3px] border-stone-900 px-5 py-4 flex items-center justify-between gap-3 shrink-0 ${
+            isLevelUp
+              ? 'bg-gradient-to-r from-amber-300 via-yellow-200 to-rose-200'
+              : 'bg-amber-300'
+          }`}
+        >
+          {isLevelUp &&
+            CONFETTI_PIECES.map((piece, idx) => (
+              <span
+                key={idx}
+                style={{
+                  left: piece.left,
+                  backgroundColor: piece.color,
+                  animationDelay: piece.delay,
+                }}
+                className="pointer-events-none absolute top-0 w-3 h-3 rounded-sm border border-stone-900 animate-confetti"
+              />
+            ))}
+
+          <div className="relative z-10 flex items-center gap-3">
             <span className="bg-white border-2 border-stone-900 rounded-xl p-2 shadow-[2px_2px_0px_#292524]">
               {isLevelUp ? (
-                <Sparkles className="w-6 h-6 text-amber-600" />
+                <PartyPopper className="w-6 h-6 text-rose-600" />
               ) : (
                 <BookOpen className="w-6 h-6 text-stone-900" />
               )}
             </span>
             <div>
               <p className="text-sm font-extrabold uppercase tracking-wider text-stone-800">
-                {isLevelUp ? 'LEVEL UP STORY!' : 'CHAPTER STORY'}
+                {isLevelUp ? 'LEVEL UP CEREMONY!' : 'CHAPTER STORY'}
               </p>
               <h2 className="font-display text-2xl sm:text-3xl font-bold text-stone-900 leading-tight">
                 {levelData.badge}
               </h2>
             </div>
           </div>
+
+          {isLevelUp && (
+            <button
+              type="button"
+              onClick={() => soundEngine.playLevelUpCeremony()}
+              className="relative z-10 webtoon-btn bg-white hover:bg-amber-100 rounded-xl px-3 py-2 text-sm font-extrabold text-stone-900 inline-flex items-center gap-1.5 cursor-pointer shrink-0"
+            >
+              <Volume2 className="w-4 h-4 text-amber-700" />
+              Fanfare!
+            </button>
+          )}
         </div>
 
         {/* 3-Panel Vertical Webtoon Strip */}
         <div className="overflow-y-auto p-4 sm:p-6 space-y-5 bg-stone-100">
+          {isLevelUp && (
+            <div className="animate-comic-reveal bg-gradient-to-r from-emerald-200 via-amber-100 to-sky-200 border-[3px] border-stone-900 rounded-2xl p-4 shadow-[4px_4px_0px_#292524] flex flex-wrap items-center justify-between gap-3">
+              <div className="flex items-center gap-2.5">
+                <Sparkles className="w-6 h-6 text-amber-700 shrink-0" />
+                <div>
+                  <p className="font-display text-lg font-bold text-stone-900">
+                    New Map Spot Unlocked: {levelData.location}!
+                  </p>
+                  <p className="text-sm font-extrabold text-stone-700">
+                    New Friend: {levelData.allyName} • Gear: {levelData.starterGear}
+                  </p>
+                </div>
+              </div>
+            </div>
+          )}
           {levelData.comicPanels.map((panel, index) => (
             <article
               key={panel.panelNumber}
@@ -209,7 +275,10 @@ export default function WebtoonCutsceneModal({
         <div className="bg-amber-50 border-t-[3px] border-stone-900 px-5 py-4 flex justify-end shrink-0">
           <button
             type="button"
-            onClick={onClose}
+            onClick={() => {
+              soundEngine.playClick();
+              onClose();
+            }}
             className="webtoon-btn w-full sm:w-auto bg-emerald-400 hover:bg-emerald-300 text-stone-900 font-display font-bold text-xl px-8 py-3 rounded-2xl flex items-center justify-center gap-2 cursor-pointer"
           >
             Let’s Play! <ArrowRight className="w-6 h-6" />

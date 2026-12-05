@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Sparkles, Lock, Check, Shuffle } from 'lucide-react';
 import { PLUMAGE_OPTIONS, GEAR_OPTIONS } from '../data/progressionData';
+import { soundEngine } from '../utils/soundEngine';
 
 const COZY_NAMES = [
   'Pip',
@@ -356,10 +357,13 @@ export default function BushtitCreator({
     const others = COZY_NAMES.filter((n) => n !== name);
     const next = others[Math.floor(Math.random() * others.length)] || 'Pip';
     setName(next);
+    soundEngine.playHint();
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    soundEngine.playSuccess();
+    soundEngine.playChirp();
     onSave({
       name: name.trim() || 'Pip',
       plumage,
@@ -444,7 +448,10 @@ export default function BushtitCreator({
                   <button
                     key={option.id}
                     type="button"
-                    onClick={() => setPlumage(option.id)}
+                    onClick={() => {
+                      setPlumage(option.id);
+                      soundEngine.playChirp();
+                    }}
                     className={`rounded-xl border-2 border-stone-800 p-3.5 transition-all flex items-center justify-between gap-2 cursor-pointer ${
                       isSelected
                         ? 'bg-amber-200 shadow-[3px_3px_0px_#292524] -translate-y-0.5'
@@ -480,7 +487,12 @@ export default function BushtitCreator({
                     key={item.id}
                     type="button"
                     disabled={!isUnlocked}
-                    onClick={() => isUnlocked && setGear(item.id)}
+                    onClick={() => {
+                      if (isUnlocked) {
+                        setGear(item.id);
+                        soundEngine.playClick();
+                      }
+                    }}
                     className={`rounded-xl border-2 border-stone-800 p-3.5 transition-all flex items-center justify-between gap-2 ${
                       !isUnlocked
                         ? 'bg-stone-200 text-stone-500 cursor-not-allowed'
