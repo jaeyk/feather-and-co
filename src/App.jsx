@@ -44,6 +44,7 @@ const DEFAULT_STATE = {
   completedChallenges: {},
   masteredFacts: {},
   bushtitEnergy: 40,
+  freeFoodLeft: 12,
   tradeCount: 0,
   seenCutsceneLevel: -1,
 };
@@ -194,6 +195,7 @@ export default function App() {
         xp: nextXp,
         level: computedLevel,
         coins: Math.max(0, prev.coins + coins),
+        freeFoodLeft: Math.min(15, (prev.freeFoodLeft ?? 12) + 1),
         craftedJewelry: nextJewelry,
         producePantry: nextProduce,
         completedChallenges: {
@@ -248,6 +250,7 @@ export default function App() {
         xp: nextXp,
         level: computedLevel,
         coins: Math.max(0, prev.coins + coins),
+        freeFoodLeft: Math.min(15, (prev.freeFoodLeft ?? 12) + 1),
         craftedJewelry: nextJewelry,
         masteredFacts: {
           ...prev.masteredFacts,
@@ -264,12 +267,17 @@ export default function App() {
       const nextProduce = !prev.producePantry.includes(pack.name)
         ? [pack.name, ...prev.producePantry]
         : prev.producePantry;
+      const nextFreeFood =
+        pack.cost === 0
+          ? Math.max(0, (prev.freeFoodLeft ?? 12) - 1)
+          : prev.freeFoodLeft ?? 12;
       return {
         ...prev,
         xp: nextXp,
         level: computedLevel,
         coins: Math.max(0, prev.coins - pack.cost),
         bushtitEnergy: Math.min(300, (prev.bushtitEnergy ?? 40) + pack.energy),
+        freeFoodLeft: nextFreeFood,
         producePantry: nextProduce,
       };
     });
@@ -304,6 +312,7 @@ export default function App() {
         level: computedLevel,
         coins: Math.max(0, prev.coins + coins),
         bushtitEnergy: Math.min(300, (prev.bushtitEnergy ?? 40) + 10),
+        freeFoodLeft: Math.min(15, (prev.freeFoodLeft ?? 12) + 1),
       };
     });
   };
@@ -625,6 +634,7 @@ export default function App() {
               profile={gameState.profile}
               coins={gameState.coins}
               energy={gameState.bushtitEnergy ?? 40}
+              freeFoodLeft={gameState.freeFoodLeft ?? 12}
               onFeedPack={handleFeedPack}
               onServeDrink={handleServeDrink}
               onDrillSolved={handleDrillSolved}

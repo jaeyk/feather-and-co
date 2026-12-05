@@ -14,6 +14,16 @@ import { soundEngine } from '../utils/soundEngine';
 
 const FOOD_PACKS = [
   {
+    id: 'crumbs',
+    name: 'Planter Crumbs Pack',
+    emoji: '🌾',
+    cost: 0,
+    energy: 10,
+    xp: 5,
+    color: 'bg-stone-100',
+    reaction: 'Peck-peck! Tasty starter crumbs!',
+  },
+  {
     id: 'berry-pack',
     name: 'Berry Trail Pack',
     emoji: '🫐',
@@ -108,6 +118,7 @@ export default function TrainingZone({
   profile,
   coins = 0,
   energy = 60,
+  freeFoodLeft = 12,
   onFeedPack,
   onServeDrink,
   onDrillSolved,
@@ -141,6 +152,15 @@ export default function TrainingZone({
 
   // --- Food Pack Handler ---
   const handleFeed = (pack) => {
+    if (pack.cost === 0 && freeFoodLeft <= 0) {
+      soundEngine.playGentleOops();
+      setFoodMessage({
+        type: 'coach',
+        text: 'You used all your Planter Crumbs! Solve any math problem in Times Tables, Quick Training, or the Quarry to earn +1 more!',
+      });
+      return;
+    }
+
     if (coins < pack.cost) {
       soundEngine.playGentleOops();
       setFoodMessage({
@@ -562,32 +582,46 @@ export default function TrainingZone({
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              {FOOD_PACKS.map((pack) => (
-                <button
-                  key={pack.id}
-                  type="button"
-                  onClick={() => handleFeed(pack)}
-                  className={`webtoon-btn text-left rounded-2xl p-4 space-y-2 cursor-pointer ${pack.color}`}
-                >
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-3xl">{pack.emoji}</span>
-                    <span className="bg-white border-2 border-stone-800 rounded-full px-3 py-0.5 text-sm font-extrabold text-stone-900">
-                      {pack.cost} Coins
-                    </span>
-                  </div>
-                  <p className="font-display text-lg font-bold text-stone-900 leading-tight">
-                    {pack.name}
-                  </p>
-                  <div className="flex flex-wrap gap-1.5 text-xs font-extrabold">
-                    <span className="bg-white border border-stone-800 rounded-lg px-2 py-0.5 text-rose-700">
-                      +{pack.energy}⚡ Energy
-                    </span>
-                    <span className="bg-white border border-stone-800 rounded-lg px-2 py-0.5 text-emerald-800">
-                      +{pack.xp} XP
-                    </span>
-                  </div>
-                </button>
-              ))}
+              {FOOD_PACKS.map((pack) => {
+                const isFreePack = pack.cost === 0;
+                const isOut = isFreePack && freeFoodLeft <= 0;
+                return (
+                  <button
+                    key={pack.id}
+                    type="button"
+                    onClick={() => handleFeed(pack)}
+                    className={`webtoon-btn text-left rounded-2xl p-4 space-y-2 cursor-pointer ${
+                      isOut ? 'bg-stone-200 opacity-75' : pack.color
+                    }`}
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-3xl">{pack.emoji}</span>
+                      <span
+                        className={`border-2 border-stone-800 rounded-full px-3 py-0.5 text-sm font-extrabold ${
+                          isOut
+                            ? 'bg-rose-200 text-rose-900'
+                            : isFreePack
+                              ? 'bg-emerald-200 text-stone-900'
+                              : 'bg-white text-stone-900'
+                        }`}
+                      >
+                        {isFreePack ? `${freeFoodLeft}/15 Left` : `${pack.cost} Coins`}
+                      </span>
+                    </div>
+                    <p className="font-display text-lg font-bold text-stone-900 leading-tight">
+                      {pack.name}
+                    </p>
+                    <div className="flex flex-wrap gap-1.5 text-xs font-extrabold">
+                      <span className="bg-white border border-stone-800 rounded-lg px-2 py-0.5 text-rose-700">
+                        +{pack.energy}⚡ Energy
+                      </span>
+                      <span className="bg-white border border-stone-800 rounded-lg px-2 py-0.5 text-emerald-800">
+                        +{pack.xp} XP
+                      </span>
+                    </div>
+                  </button>
+                );
+              })}
             </div>
           </div>
         </div>
