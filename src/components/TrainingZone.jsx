@@ -162,39 +162,148 @@ const MAX_JAR_PARTS = 8;
 function makeDrill(mode) {
   const actualMode =
     mode === 'mix'
-      ? ['add', 'mul', 'div'][Math.floor(Math.random() * 3)]
+      ? ['round', 'frac', 'mul2', 'div', 'add'][Math.floor(Math.random() * 5)]
       : mode;
 
-  if (actualMode === 'add') {
-    const isSub = Math.random() < 0.45;
-    if (isSub) {
-      const a = 25 + Math.floor(Math.random() * 55);
-      const b = 7 + Math.floor(Math.random() * 20);
-      return { prompt: `${a} − ${b}`, answer: a - b, tip: `Count back ${b} from ${a}!` };
+  // 1. Rounding (nearest 10 or nearest 100)
+  if (actualMode === 'round') {
+    const toHundred = Math.random() < 0.5;
+    if (toHundred) {
+      let n = 112 + Math.floor(Math.random() * 860);
+      if (n % 100 === 0) n += 37;
+      const tensDigit = Math.floor((n % 100) / 10);
+      const ans = Math.round(n / 100) * 100;
+      return {
+        tag: 'Rounding (Nearest 100)',
+        prompt: `Round ${n} to the nearest 100`,
+        answer: ans,
+        tip: `Look at the tens digit (${tensDigit}). Since ${tensDigit} is ${
+          tensDigit >= 5 ? '5 or more, round UP' : '4 or less, round DOWN'
+        } to ${ans}!`,
+      };
     }
-    const a = 14 + Math.floor(Math.random() * 45);
-    const b = 8 + Math.floor(Math.random() * 32);
-    return { prompt: `${a} + ${b}`, answer: a + b, tip: `Add the tens first, then the ones!` };
-  }
-
-  if (actualMode === 'div') {
-    const divisor = [3, 4, 5, 6, 7, 8, 9, 12][Math.floor(Math.random() * 8)];
-    const quotient = 2 + Math.floor(Math.random() * 10);
-    const dividend = divisor * quotient;
+    let n = 14 + Math.floor(Math.random() * 84);
+    if (n % 10 === 0) n += 6;
+    const onesDigit = n % 10;
+    const ans = Math.round(n / 10) * 10;
     return {
-      prompt: `${dividend} ÷ ${divisor}`,
-      answer: quotient,
-      tip: `Think: ${divisor} × ? = ${dividend}`,
+      tag: 'Rounding (Nearest 10)',
+      prompt: `Round ${n} to the nearest 10`,
+      answer: ans,
+      tip: `Look at the ones digit (${onesDigit}). Since ${onesDigit} is ${
+        onesDigit >= 5 ? '5 or more, round UP' : '4 or less, round DOWN'
+      } to ${ans}!`,
     };
   }
 
-  // Multiplication (extra chance of 12x!)
-  const a = Math.random() < 0.45 ? 12 : 4 + Math.floor(Math.random() * 9);
-  const b = 2 + Math.floor(Math.random() * 11);
+  // 2. Fractions (fraction of a number OR equivalent fraction missing numerator)
+  if (actualMode === 'frac') {
+    const isEquivalent = Math.random() < 0.45;
+    if (isEquivalent) {
+      const pairs = [
+        { num: 1, den: 2, targetDen: 8 },
+        { num: 1, den: 2, targetDen: 10 },
+        { num: 1, den: 2, targetDen: 12 },
+        { num: 1, den: 4, targetDen: 8 },
+        { num: 3, den: 4, targetDen: 8 },
+        { num: 3, den: 4, targetDen: 12 },
+        { num: 1, den: 3, targetDen: 12 },
+        { num: 2, den: 3, targetDen: 12 },
+        { num: 2, den: 3, targetDen: 9 },
+        { num: 2, den: 5, targetDen: 10 },
+        { num: 3, den: 5, targetDen: 10 },
+        { num: 4, den: 5, targetDen: 10 },
+      ];
+      const pick = pairs[Math.floor(Math.random() * pairs.length)];
+      const factor = pick.targetDen / pick.den;
+      const ans = pick.num * factor;
+      return {
+        tag: 'Equivalent Fractions',
+        prompt: `${pick.num}/${pick.den} = ?/${pick.targetDen}`,
+        answer: ans,
+        tip: `To turn ${pick.den} into ${pick.targetDen}, multiply by ${factor}. Do the same on top: ${pick.num} × ${factor} = ${ans}!`,
+      };
+    }
+
+    const den = [2, 3, 4, 5, 6, 8][Math.floor(Math.random() * 6)];
+    const num = 1 + Math.floor(Math.random() * (den - 1));
+    const unitVal = 2 + Math.floor(Math.random() * 9);
+    const total = den * unitVal;
+    const ans = num * unitVal;
+    return {
+      tag: 'Fraction of a Number',
+      prompt: `What is ${num}/${den} of ${total}?`,
+      answer: ans,
+      tip:
+        num === 1
+          ? `Divide ${total} by ${den}: ${total} ÷ ${den} = ${ans}!`
+          : `First find 1/${den} of ${total} (${total} ÷ ${den} = ${unitVal}), then multiply by ${num}: ${unitVal} × ${num} = ${ans}!`,
+    };
+  }
+
+  // 3. Two-Digit Multiplication (2-digit × 2-digit & 2-digit × 1-digit)
+  if (actualMode === 'mul2') {
+    const isTwoByTwo = Math.random() < 0.65;
+    if (isTwoByTwo) {
+      const a = 12 + Math.floor(Math.random() * 24);
+      const b = 11 + Math.floor(Math.random() * 14);
+      const tens = Math.floor(b / 10) * 10;
+      const ones = b % 10;
+      return {
+        tag: '2-Digit Multiplication',
+        prompt: `${a} × ${b}`,
+        answer: a * b,
+        tip: `Split ${b} into ${tens} + ${ones}: (${a} × ${tens} = ${a * tens}) + (${a} × ${ones} = ${a * ones}) = ${a * b}!`,
+      };
+    }
+    const a = 14 + Math.floor(Math.random() * 75);
+    const b = 3 + Math.floor(Math.random() * 7);
+    const tens = Math.floor(a / 10) * 10;
+    const ones = a % 10;
+    return {
+      tag: '2-Digit Multiplication',
+      prompt: `${a} × ${b}`,
+      answer: a * b,
+      tip: `Split ${a} into ${tens} + ${ones}: (${tens} × ${b} = ${tens * b}) + (${ones} × ${b} = ${ones * b}) = ${a * b}!`,
+    };
+  }
+
+  // 4. Division (clean 2-digit & 3-digit division including ÷12)
+  if (actualMode === 'div') {
+    const divisor = [3, 4, 5, 6, 7, 8, 9, 12][Math.floor(Math.random() * 8)];
+    const quotient = 4 + Math.floor(Math.random() * 16);
+    const dividend = divisor * quotient;
+    const tip =
+      quotient > 10
+        ? `Split ${dividend} into ${divisor * 10} + ${dividend - divisor * 10}: (${divisor * 10} ÷ ${divisor} = 10) + (${dividend - divisor * 10} ÷ ${divisor} = ${quotient - 10}) = ${quotient}!`
+        : `Think backwards: ${divisor} × ? = ${dividend} (Answer: ${quotient}!)`;
+    return {
+      tag: 'Division (÷)',
+      prompt: `${dividend} ÷ ${divisor}`,
+      answer: quotient,
+      tip,
+    };
+  }
+
+  // 5. Addition & Subtraction
+  const isSub = Math.random() < 0.45;
+  if (isSub) {
+    const a = 35 + Math.floor(Math.random() * 60);
+    const b = 8 + Math.floor(Math.random() * 25);
+    return {
+      tag: 'Subtraction',
+      prompt: `${a} − ${b}`,
+      answer: a - b,
+      tip: `Subtract the tens first, then the ones: ${a} − ${b} = ${a - b}!`,
+    };
+  }
+  const a = 18 + Math.floor(Math.random() * 55);
+  const b = 12 + Math.floor(Math.random() * 42);
   return {
-    prompt: `${a} × ${b}`,
-    answer: a * b,
-    tip: a === 12 ? `10 + 2 trick: (10 × ${b}) + (2 × ${b})` : `Skip-count by ${a}s ${b} times!`,
+    tag: 'Addition',
+    prompt: `${a} + ${b}`,
+    answer: a + b,
+    tip: `Add the tens first, then the ones: ${a} + ${b} = ${a + b}!`,
   };
 }
 
@@ -223,6 +332,7 @@ export default function TrainingZone({
   const [drill, setDrill] = useState(() => makeDrill('mix'));
   const [drillInput, setDrillInput] = useState('');
   const [drillFeedback, setDrillFeedback] = useState(null);
+  const [showDrillHint, setShowDrillHint] = useState(false);
   const [repsDone, setRepsDone] = useState(0);
 
   const triggerExcitedBird = () => {
@@ -361,6 +471,7 @@ export default function TrainingZone({
     setDrill(makeDrill(nextMode));
     setDrillInput('');
     setDrillFeedback(null);
+    setShowDrillHint(false);
   };
 
   const handleDrillSubmit = (e) => {
@@ -378,13 +489,14 @@ export default function TrainingZone({
       triggerExcitedBird();
       const nextReps = repsDone + 1;
       setRepsDone(nextReps);
-      onDrillSolved({ xp: 10, coins: 5 });
+      onDrillSolved({ xp: 15, coins: 8 });
       setDrillFeedback({
         type: 'success',
-        text: `AWESOME! ${drill.prompt} = ${drill.answer}! (+10 XP, +5 Coins • Training Reps: ${nextReps})`,
+        text: `AWESOME! ${drill.prompt} → ${drill.answer}! (+15 XP, +8 Coins, +1 Food Pack • Reps: ${nextReps})`,
       });
       setDrill(makeDrill(drillMode));
       setDrillInput('');
+      setShowDrillHint(false);
       return;
     }
 
@@ -734,17 +846,19 @@ export default function TrainingZone({
                   Quick Math Training
                 </h3>
                 <p className="text-sm font-extrabold text-emerald-800">
-                  Training Reps: {repsDone} • +10 XP &amp; +5 Coins each!
+                  Training Reps: {repsDone} • +15 XP, +8 Coins &amp; +1 Food Pack!
                 </p>
               </div>
             </div>
 
             <div className="flex flex-wrap gap-2">
               {[
-                { id: 'mix', label: 'Mix' },
+                { id: 'mix', label: 'All Mix' },
+                { id: 'round', label: 'Rounding' },
+                { id: 'frac', label: 'Fractions' },
+                { id: 'mul2', label: '2-Digit ×' },
+                { id: 'div', label: 'Division ÷' },
                 { id: 'add', label: '+ / −' },
-                { id: 'mul', label: 'Times (×)' },
-                { id: 'div', label: 'Divide (÷)' },
               ].map((m) => (
                 <button
                   key={m.id}
@@ -759,9 +873,12 @@ export default function TrainingZone({
             </div>
           </div>
 
-          <div className="bg-emerald-50 border-[3px] border-stone-800 rounded-3xl p-6 text-center shadow-[4px_4px_0px_#292524]">
-            <p className="font-display text-5xl sm:text-6xl font-bold text-stone-900">
-              {drill.prompt} = <span className="text-emerald-600">?</span>
+          <div className="bg-emerald-50 border-[3px] border-stone-800 rounded-3xl p-6 text-center shadow-[4px_4px_0px_#292524] space-y-2">
+            <span className="inline-block bg-white border-2 border-stone-800 rounded-full px-3.5 py-0.5 text-xs font-extrabold uppercase tracking-wider text-emerald-900">
+              {drill.tag}
+            </span>
+            <p className="font-display text-4xl sm:text-5xl font-bold text-stone-900">
+              {drill.prompt}
             </p>
           </div>
 
@@ -771,7 +888,7 @@ export default function TrainingZone({
               inputMode="numeric"
               value={drillInput}
               onChange={(e) => setDrillInput(e.target.value)}
-              placeholder="Type answer..."
+              placeholder="Type number..."
               className="flex-1 bg-white rounded-2xl border-2 border-stone-800 px-5 py-3.5 font-display text-2xl font-bold text-stone-900 shadow-[3px_3px_0px_#292524] focus:outline-none focus:ring-2 focus:ring-emerald-400"
             />
             <button
@@ -781,6 +898,24 @@ export default function TrainingZone({
               Check!
             </button>
           </form>
+
+          <div>
+            <button
+              type="button"
+              onClick={() => {
+                soundEngine.playHint();
+                setShowDrillHint((v) => !v);
+              }}
+              className="text-base font-extrabold text-amber-800 hover:text-amber-950 underline decoration-2 underline-offset-2 cursor-pointer"
+            >
+              {showDrillHint ? 'Hide Strategy Hint' : 'Need a Strategy Hint?'}
+            </button>
+            {showDrillHint && (
+              <div className="mt-2 bg-yellow-100 border-2 border-stone-800 rounded-2xl p-3.5 text-base font-bold text-stone-900">
+                {drill.tip}
+              </div>
+            )}
+          </div>
 
           {drillFeedback && (
             <div
