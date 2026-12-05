@@ -2393,6 +2393,221 @@ export const FRIENDS_AND_ENEMIES = [
 
 export const DIVISION_QUESTS = [
   {
+    id: 'alg-balance-scale',
+    skillTag: 'Algebra (x)',
+    title: 'Pippin’s Mystery Moonstone Scale (2x + 5 = 19)',
+    customer: 'Professor Pippin',
+    story:
+      'On Professor Pippin’s brass balance scale, the left pan holds 2 identical Mystery Moonstones (x grams each) plus a 5-gram pebble. The right pan balances perfectly at 19 grams! How many grams does 1 Mystery Moonstone (x) weigh?',
+    answer: 7,
+    unit: 'Grams',
+    rewardXp: 30,
+    rewardCoins: 28,
+    rewardItem: 'Alchemist Balance Seal',
+    socraticSteps: [
+      {
+        speaker: 'Professor Pippin',
+        prompt: 'Take the 5-gram pebble off BOTH sides so the scale stays balanced! What is 19 − 5?',
+        hint: '19 − 5 = 14 grams. So 2 Mystery Moonstones weigh 14 grams together!',
+      },
+      {
+        speaker: 'Black-Capped Chickadee',
+        prompt: 'If 2 identical Moonstones weigh 14 grams altogether, divide 14 by 2 to find x!',
+        hint: '14 ÷ 2 = 7 grams for 1 Mystery Moonstone!',
+      },
+    ],
+  },
+  {
+    id: 'geo-triangle-angles',
+    skillTag: 'Geometry (Angles)',
+    title: 'Athena’s Sunroom Triangle Window (180°)',
+    customer: 'Duchess Athena',
+    story:
+      'Amazing geometry secret: the 3 inside corners of EVERY triangle always add up to 180°! A triangular glass pane in the Sunroom has a 90° corner and a 35° corner. How many degrees is the third corner?',
+    answer: 55,
+    unit: 'Degrees',
+    rewardXp: 30,
+    rewardCoins: 28,
+    rewardItem: 'Sunbeam Prism Angle',
+    socraticSteps: [
+      {
+        speaker: 'Duchess Athena',
+        prompt: 'First, add the two corners we already know: 90° + 35°!',
+        hint: '90 + 35 = 125°.',
+      },
+      {
+        speaker: 'Professor Pippin',
+        prompt: 'Since all 3 corners of any triangle total 180°, subtract 125 from 180!',
+        hint: '180 − 125 = 55°!',
+      },
+    ],
+  },
+  {
+    id: 'geo-triangle-area',
+    skillTag: 'Geometry (Area)',
+    title: 'The Sail-Shaped Crystal Shard (Triangle Area)',
+    customer: 'Downy Woodpecker',
+    story:
+      'Downy slices a 6 × 8 rectangular crystal cleanly down the diagonal to make two matching right-triangle sails! What is the Area of ONE triangle sail?',
+    answer: 24,
+    unit: 'Square Tiles',
+    rewardXp: 28,
+    rewardCoins: 25,
+    rewardItem: 'Diagonal Sail Quartz',
+    socraticSteps: [
+      {
+        speaker: 'Downy Woodpecker',
+        prompt: 'First, what is the Area of the full 6 × 8 rectangle before slicing it?',
+        hint: 'Multiply 6 × 8 = 48 square tiles.',
+      },
+      {
+        speaker: 'Professor Pippin',
+        prompt: 'Slicing a rectangle corner-to-corner cuts its area right in HALF! What is 48 ÷ 2?',
+        hint: '48 ÷ 2 = 24 square tiles!',
+      },
+    ],
+  },
+  {
+    id: 'alg-enchanted-riddle',
+    skillTag: 'Algebra (3c − 6 = 24)',
+    title: 'Luma’s Enchanted Crystal Riddle',
+    customer: 'Professor Pippin',
+    story:
+      'In the Enchanted Forest, 3 identical Glow-Crystals (c coins each) minus a 6-coin owl tax equals 24 Acorn Coins (3c − 6 = 24). How many Acorn Coins is 1 Glow-Crystal (c) worth?',
+    answer: 10,
+    unit: 'Acorn Coins',
+    rewardXp: 30,
+    rewardCoins: 30,
+    rewardItem: 'Starlight Equation Gem',
+    socraticSteps: [
+      {
+        speaker: 'Anna’s Hummingbird',
+        prompt: 'Work backwards! Add the 6-coin tax back onto 24 to find what 3 crystals are worth.',
+        hint: '24 + 6 = 30 Acorn Coins for 3 Glow-Crystals.',
+      },
+      {
+        speaker: 'Professor Pippin',
+        prompt: 'Now if 3 identical Glow-Crystals are worth 30 coins, what is c (1 crystal)?',
+        hint: '30 ÷ 3 = 10 Acorn Coins!',
+      },
+    ],
+  },
+  {
+    id: 'pattern-fibonacci',
+    skillTag: 'Fibonacci Pattern',
+    title: 'Nature’s Sunflower Secret Code',
+    customer: 'Mina the Blossom-Bushtit',
+    story:
+      'Sunflowers and pinecones follow nature’s famous Fibonacci pattern! Each number is the sum of the two numbers right before it: 1, 1, 2, 3, 5, 8, 13, 21, ?. What is the next number?',
+    answer: 34,
+    unit: 'Next Number',
+    rewardXp: 28,
+    rewardCoins: 26,
+    rewardItem: 'Golden Spiral Seed',
+    socraticSteps: [
+      {
+        speaker: 'Professor Pippin',
+        prompt: 'Check how it works: 5 + 8 = 13, and 8 + 13 = 21. Which two numbers should you add next?',
+        hint: 'Add the last two numbers: 13 + 21 = 34!',
+      },
+    ],
+  },
+  {
+    id: 'geo-3d-volume',
+    skillTag: '3D Geometry (Volume)',
+    title: 'Pipwick’s 3D Crystal Cube Chest',
+    customer: 'Black-Capped Chickadee',
+    story:
+      'Pipwick packs tiny crystal cubes into a 3D treasure chest that is 4 cubes long, 3 cubes wide, and 2 layers tall. How many crystal cubes fit inside the whole chest?',
+    answer: 24,
+    unit: 'Cubes',
+    rewardXp: 28,
+    rewardCoins: 26,
+    rewardItem: '3D Crystal Cube',
+    socraticSteps: [
+      {
+        speaker: 'Downy Woodpecker',
+        prompt: 'First, how many crystal cubes fill the bottom layer (4 long × 3 wide)?',
+        hint: '4 × 3 = 12 cubes on the bottom layer.',
+      },
+      {
+        speaker: 'Black-Capped Chickadee',
+        prompt: 'Now stack 2 identical layers of 12 cubes! What is 12 × 2?',
+        hint: '12 × 2 = 24 crystal cubes in total!',
+      },
+    ],
+  },
+  {
+    id: 'geo-hexagon-fence',
+    skillTag: 'Geometry (Polygons)',
+    title: 'Mr. Barnaby’s Honeycomb Hexagon Garden',
+    customer: 'Mr. Barnaby',
+    story:
+      'A regular hexagon has 6 equal sides, just like a honeycomb! Mr. Barnaby builds a tiny hexagonal berry-garden fence using 54 twigs in total. How many twigs long is each side?',
+    answer: 9,
+    unit: 'Twigs',
+    rewardXp: 25,
+    rewardCoins: 24,
+    rewardItem: 'Honeycomb Hexagon Pin',
+    socraticSteps: [
+      {
+        speaker: 'Mr. Barnaby',
+        prompt: 'All 6 equal sides of the hexagon use 54 twigs together. Divide 54 by 6!',
+        hint: 'Think: 6 × 9 = 54, so each side is 9 twigs long!',
+      },
+    ],
+  },
+  {
+    id: 'comb-outfits',
+    skillTag: 'Combinatorics',
+    title: 'Bushtit Gala Outfit Combinations',
+    customer: 'Anna’s Hummingbird',
+    story:
+      'For the Solstice Gala, your Bushtit has 4 festive hats (Winter Hat, Earmuffs, Reindeer Headband, Wizard Hat) and 3 sparkly skins (Rainbow, Enchanted, Royal). How many different Hat + Skin outfits can you make?',
+    answer: 12,
+    unit: 'Outfits',
+    rewardXp: 25,
+    rewardCoins: 24,
+    rewardItem: 'Gala Stylist Star',
+    socraticSteps: [
+      {
+        speaker: 'Anna’s Hummingbird',
+        prompt: 'Each of the 4 hats can match with any of the 3 skins! Multiply 4 × 3.',
+        hint: '4 × 3 = 12 different outfits!',
+      },
+    ],
+  },
+  {
+    id: 'geo-coordinates',
+    skillTag: 'Map Coordinates',
+    title: 'Courtyard Coordinate Treasure Flight',
+    customer: 'Toby the Moss-Bushtit',
+    story:
+      'On the treasure map, your Bushtit starts at spot (2, 3). Fly 5 steps East (add 5 to x) and 4 steps North (add 4 to y) to land at (x, y). What is x + y at the treasure spot?',
+    answer: 14,
+    unit: 'x + y',
+    rewardXp: 28,
+    rewardCoins: 25,
+    rewardItem: 'Coordinate Compass',
+    socraticSteps: [
+      {
+        speaker: 'Anna’s Hummingbird',
+        prompt: 'Start at x = 2 and fly 5 steps East: what is your new x?',
+        hint: '2 + 5 = 7.',
+      },
+      {
+        speaker: 'Black-Capped Chickadee',
+        prompt: 'Start at y = 3 and fly 4 steps North: what is your new y?',
+        hint: '3 + 4 = 7.',
+      },
+      {
+        speaker: 'Professor Pippin',
+        prompt: 'Now add your treasure spot coordinates x + y together!',
+        hint: '7 + 7 = 14!',
+      },
+    ],
+  },
+  {
     id: 'side-round-berries',
     skillTag: 'Rounding',
     title: 'Toby’s Berry-Jar Estimate (Rounding)',

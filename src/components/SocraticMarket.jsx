@@ -210,7 +210,7 @@ export default function SocraticMarket({
           }`}
         >
           <Divide className="w-5 h-5" />
-          {isDivisionMode ? 'Next Side-Quest!' : 'Story Side-Quests (Rounding, ÷, 2-Digit ×)'}
+          {isDivisionMode ? 'Next Creative Quest!' : 'Creative Math Quests (Algebra, Geometry, ÷)'}
         </button>
         <button
           type="button"

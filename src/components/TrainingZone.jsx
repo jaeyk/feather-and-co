@@ -187,8 +187,123 @@ const MAX_JAR_PARTS = 8;
 function makeDrill(mode) {
   const actualMode =
     mode === 'mix'
-      ? ['round', 'frac', 'mul2', 'div', 'add'][Math.floor(Math.random() * 5)]
+      ? ['alg', 'geo', 'round', 'frac', 'mul2', 'div', 'add'][Math.floor(Math.random() * 7)]
       : mode;
+
+  // 0A. Algebra (Find x! 2-step equations, mystery division, & magic parentheses)
+  if (actualMode === 'alg') {
+    const kind = Math.floor(Math.random() * 4);
+    if (kind === 0) {
+      const a = [2, 3, 4, 5][Math.floor(Math.random() * 4)];
+      const x = 3 + Math.floor(Math.random() * 10);
+      const b = 3 + Math.floor(Math.random() * 13);
+      const c = a * x + b;
+      return {
+        tag: 'Algebra • Find x',
+        prompt: `${a}x + ${b} = ${c}   (x = ?)`,
+        answer: x,
+        tip: `Undo + ${b} first: ${c} − ${b} = ${a * x}. Now divide by ${a}: ${a * x} ÷ ${a} = ${x}!`,
+      };
+    }
+    if (kind === 1) {
+      const a = [2, 3, 4, 5][Math.floor(Math.random() * 4)];
+      const x = 4 + Math.floor(Math.random() * 9);
+      const maxB = Math.min(12, a * x - 4);
+      const b = 2 + Math.floor(Math.random() * Math.max(1, maxB - 1));
+      const c = a * x - b;
+      return {
+        tag: 'Algebra • Find x',
+        prompt: `${a}x − ${b} = ${c}   (x = ?)`,
+        answer: x,
+        tip: `Undo − ${b} by adding: ${c} + ${b} = ${a * x}. Now divide by ${a}: ${a * x} ÷ ${a} = ${x}!`,
+      };
+    }
+    if (kind === 2) {
+      const a = [3, 4, 5, 6, 7, 8, 9][Math.floor(Math.random() * 7)];
+      const b = 4 + Math.floor(Math.random() * 9);
+      const x = a * b;
+      return {
+        tag: 'Algebra • Mystery Number',
+        prompt: `x ÷ ${a} = ${b}   (x = ?)`,
+        answer: x,
+        tip: `Undo dividing by ${a} by multiplying! ${b} × ${a} = ${x}!`,
+      };
+    }
+    const a = [2, 3, 4][Math.floor(Math.random() * 3)];
+    const x = 2 + Math.floor(Math.random() * 9);
+    const b = 2 + Math.floor(Math.random() * 6);
+    const c = a * (x + b);
+    return {
+      tag: 'Algebra • Magic Parentheses',
+      prompt: `${a}(x + ${b}) = ${c}   (x = ?)`,
+      answer: x,
+      tip: `First divide both sides by ${a}: ${c} ÷ ${a} = ${x + b}. Now subtract ${b}: ${x + b} − ${b} = ${x}!`,
+    };
+  }
+
+  // 0B. Geometry (Triangle Angles, Triangle Area, 3D Volume, Regular Polygons)
+  if (actualMode === 'geo') {
+    const kind = Math.floor(Math.random() * 4);
+    if (kind === 0) {
+      const aChoices = [30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 80, 90];
+      const a = aChoices[Math.floor(Math.random() * aChoices.length)];
+      const bChoices = [25, 30, 35, 40, 45, 50, 55, 60].filter((v) => a + v <= 150);
+      const b = bChoices[Math.floor(Math.random() * bChoices.length)];
+      const ans = 180 - a - b;
+      return {
+        tag: 'Geometry • Triangle Angles',
+        prompt: `Triangle angles: ${a}°, ${b}°, and ?°`,
+        answer: ans,
+        tip: `Every triangle's 3 angles add up to 180°! ${a}° + ${b}° = ${a + b}°, and 180° − ${a + b}° = ${ans}°!`,
+      };
+    }
+    if (kind === 1) {
+      const base = [4, 6, 8, 10, 12][Math.floor(Math.random() * 5)];
+      const height = 3 + Math.floor(Math.random() * 7);
+      const rect = base * height;
+      const ans = rect / 2;
+      return {
+        tag: 'Geometry • Triangle Area',
+        prompt: `Triangle: base ${base}, height ${height} → Area?`,
+        answer: ans,
+        tip: `A triangle is HALF of a rectangle! Rectangle = ${base} × ${height} = ${rect}, and half of ${rect} is ${ans}!`,
+      };
+    }
+    if (kind === 2) {
+      const l = 3 + Math.floor(Math.random() * 4);
+      const w = 2 + Math.floor(Math.random() * 4);
+      const h = 2 + Math.floor(Math.random() * 3);
+      const ans = l * w * h;
+      return {
+        tag: 'Geometry • 3D Volume',
+        prompt: `3D Box: ${l} × ${w} × ${h} → Cubes inside?`,
+        answer: ans,
+        tip: `Bottom layer = ${l} × ${w} = ${l * w} cubes. Multiply by ${h} layers tall: ${l * w} × ${h} = ${ans} cubes!`,
+      };
+    }
+    const shapes = [
+      { name: 'Pentagon', sides: 5 },
+      { name: 'Hexagon', sides: 6 },
+      { name: 'Octagon', sides: 8 },
+    ];
+    const shape = shapes[Math.floor(Math.random() * shapes.length)];
+    const sideLen = 3 + Math.floor(Math.random() * 10);
+    const perimeter = shape.sides * sideLen;
+    if (Math.random() < 0.5) {
+      return {
+        tag: `Geometry • ${shape.name}`,
+        prompt: `${shape.name} (${shape.sides} equal sides) of ${sideLen} → Perimeter?`,
+        answer: perimeter,
+        tip: `A ${shape.name.toLowerCase()} has ${shape.sides} equal sides: ${shape.sides} × ${sideLen} = ${perimeter}!`,
+      };
+    }
+    return {
+      tag: `Geometry • ${shape.name}`,
+      prompt: `${shape.name} (${shape.sides} equal sides), perimeter ${perimeter} → 1 side?`,
+      answer: sideLen,
+      tip: `Split the perimeter ${perimeter} equally across ${shape.sides} sides: ${perimeter} ÷ ${shape.sides} = ${sideLen}!`,
+    };
+  }
 
   // 1. Rounding (nearest 10 or nearest 100)
   if (actualMode === 'round') {
@@ -878,6 +993,8 @@ export default function TrainingZone({
             <div className="flex flex-wrap gap-2">
               {[
                 { id: 'mix', label: 'All Mix' },
+                { id: 'alg', label: 'Algebra (x)' },
+                { id: 'geo', label: 'Geometry' },
                 { id: 'round', label: 'Rounding' },
                 { id: 'frac', label: 'Fractions' },
                 { id: 'mul2', label: '2-Digit ×' },
@@ -901,7 +1018,11 @@ export default function TrainingZone({
             <span className="inline-block bg-white border-2 border-stone-800 rounded-full px-3.5 py-0.5 text-xs font-extrabold uppercase tracking-wider text-emerald-900">
               {drill.tag}
             </span>
-            <p className="font-display text-4xl sm:text-5xl font-bold text-stone-900">
+            <p
+              className={`font-display font-bold text-stone-900 leading-snug ${
+                drill.prompt.length > 24 ? 'text-2xl sm:text-3xl' : 'text-4xl sm:text-5xl'
+              }`}
+            >
               {drill.prompt}
             </p>
           </div>
