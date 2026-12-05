@@ -687,9 +687,50 @@ export default function NeighborhoodMap({
           {/* === BIOME 2: OAK TREES & GARDEN BUSHES === */}
           <OakTree x={620} y={420} scale={1.05} />
           <OakTree x={785} y={415} scale={1.1} />
-          <OakTree x={910} y={440} scale={0.95} />
           <BerryBush x={600} y={490} scale={1.05} berryColor="#A855F7" />
-          <BerryBush x={775} y={498} scale={1.1} berryColor="#FB923C" />
+          <BerryBush x={755} y={498} scale={1} berryColor="#FB923C" />
+
+          {/* === DECORATIVE HUMAN VILLAGE (Fence + Half of a Cozy House — No Levels, Pure Decor!) === */}
+          <g aria-label="Human Village decoration">
+            {/* Cozy chimney smoke puffs */}
+            <circle cx="916" cy="408" r="6" fill="#FFFFFF" fillOpacity="0.85" stroke="#78716C" strokeWidth="1.5" />
+            <circle cx="928" cy="396" r="8" fill="#FFFFFF" fillOpacity="0.8" stroke="#78716C" strokeWidth="1.5" />
+
+            {/* Brick Chimney */}
+            <rect x="904" y="418" width="16" height="28" rx="2" fill="#B91C1C" stroke="#292524" strokeWidth="2.2" />
+
+            {/* Half of a Cozy Human House peeking from the right edge */}
+            <rect x="880" y="458" width="84" height="88" fill="#FFFBEB" stroke="#292524" strokeWidth="2.6" />
+            {/* Sloped Terracotta Roof (half-house cut off at edge) */}
+            <polygon points="866,462 932,422 968,422 968,462" fill="#EA580C" stroke="#292524" strokeWidth="2.6" strokeLinejoin="round" />
+            {/* Warm Glowing Human Window */}
+            <rect x="896" y="476" width="28" height="26" rx="3" fill="#FEF08A" stroke="#292524" strokeWidth="2.2" />
+            <line x1="910" y1="476" x2="910" y2="502" stroke="#292524" strokeWidth="2" />
+            <line x1="896" y1="489" x2="924" y2="489" stroke="#292524" strokeWidth="2" />
+            {/* Half Front Door on the far right */}
+            <rect x="938" y="492" width="24" height="54" rx="4" fill="#92400E" stroke="#292524" strokeWidth="2.4" />
+            <circle cx="946" cy="520" r="2.8" fill="#FACC15" stroke="#292524" strokeWidth="1.2" />
+
+            {/* White Wooden Picket Fence bordering the Human Village */}
+            <rect x="802" y="520" width="82" height="5" fill="#FFFFFF" stroke="#292524" strokeWidth="1.8" />
+            <rect x="802" y="536" width="82" height="5" fill="#FFFFFF" stroke="#292524" strokeWidth="1.8" />
+            {[806, 821, 836, 851, 866].map((fx) => (
+              <path
+                key={fx}
+                d={`M${fx} 548 L${fx} 512 L${fx + 5} 505 L${fx + 10} 512 L${fx + 10} 548 Z`}
+                fill="#FFFFFF"
+                stroke="#292524"
+                strokeWidth="2"
+                strokeLinejoin="round"
+              />
+            ))}
+
+            {/* Cute Little Decorative Sign */}
+            <rect x="814" y="541" width="96" height="17" rx="6" fill="#FEF3C7" stroke="#292524" strokeWidth="1.8" />
+            <text x="862" y="553" textAnchor="middle" fontSize="10" fontWeight="800" fill="#78350F">
+              Human Village
+            </text>
+          </g>
 
           {/* === BIOME 1: COURTYARD BERRY BUSHES & BACKYARD TREE === */}
           <OakTree x={45} y={428} scale={0.9} />

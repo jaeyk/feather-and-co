@@ -26,6 +26,9 @@ const SKIN_FORM_NAMES = {
   sunflower: ['Sunflower', 'Sunburst Bloom', 'Solar Titan'],
   forest: ['Forest', 'Moss-Wing Guardian', 'Ancient Grove Spirit'],
   zombie: ['Zombie', 'Franken-Bushtit', 'Mega Monster Bushtit'],
+  skeleton: ['Skeleton', 'Bone-Wing Skeleton', 'Phantom Bone King'],
+  adopted: ['Adopted', 'Beloved House-Bird', 'Golden-Collar Champion'],
+  technology: ['Technology', 'Cyber-Jet Bushtit', 'Quantum Mecha-Bushtit'],
 };
 
 export function getBushtitEvolution(energy = 40, plumageId = 'classic-grey') {
@@ -175,6 +178,33 @@ export function BushtitAvatar({
       cheek: '#FACC15',
       bg: '#FEE2E2',
     },
+    skeleton: {
+      cap: '#F8FAFC',
+      back: '#1E293B',
+      wing: '#0F172A',
+      tail: '#E2E8F0',
+      belly: '#0F172A',
+      cheek: '#CBD5E1',
+      bg: '#E2E8F0',
+    },
+    adopted: {
+      cap: '#A16207',
+      back: '#D6B98C',
+      wing: '#92400E',
+      tail: '#92400E',
+      belly: '#FFFBEB',
+      cheek: '#FDA4AF',
+      bg: '#FFE4E6',
+    },
+    technology: {
+      cap: '#64748B',
+      back: '#CBD5E1',
+      wing: '#0284C7',
+      tail: '#475569',
+      belly: '#E0F2FE',
+      cheek: '#22D3EE',
+      bg: '#CFFAFE',
+    },
   };
 
   const p = palettes[plumage.id] || palettes['classic-grey'];
@@ -290,6 +320,56 @@ export function BushtitAvatar({
                 d="M46 70 L28 52 M98 66 L120 48"
                 stroke={skinId === 'corrupted' ? '#22D3EE' : '#FACC15'}
                 strokeWidth={formTier === 3 ? '2.6' : '2'}
+                strokeLinecap="round"
+              />
+            </g>
+          ) : skinId === 'technology' ? (
+            /* Sleek Holographic Cyber Jet-Wings */
+            <g>
+              <polygon
+                points={formTier === 3 ? '52,66 16,38 22,58 14,68 48,80' : '52,66 24,46 28,62 48,78'}
+                fill="#0EA5E9"
+                fillOpacity="0.82"
+                stroke="#292524"
+                strokeWidth="2.4"
+                strokeLinejoin="round"
+              />
+              <polygon
+                points={formTier === 3 ? '94,64 134,36 128,56 136,68 98,78' : '94,64 126,44 122,62 98,76'}
+                fill="#22D3EE"
+                fillOpacity="0.82"
+                stroke="#292524"
+                strokeWidth="2.4"
+                strokeLinejoin="round"
+              />
+              <line x1="26" y1="54" x2="48" y2="70" stroke="#FEF08A" strokeWidth="2.2" strokeLinecap="round" />
+              <line x1="124" y1="52" x2="98" y2="68" stroke="#FEF08A" strokeWidth="2.2" strokeLinecap="round" />
+            </g>
+          ) : skinId === 'skeleton' ? (
+            /* Spooky-Cute Skeletal Bone Wings */
+            <g>
+              <path
+                d={formTier === 3 ? 'M50 68 L20 38 M48 73 L18 58 M48 78 L24 76' : 'M50 68 L26 48 M48 74 L26 64'}
+                stroke="#F8FAFC"
+                strokeWidth="5.5"
+                strokeLinecap="round"
+              />
+              <path
+                d={formTier === 3 ? 'M50 68 L20 38 M48 73 L18 58 M48 78 L24 76' : 'M50 68 L26 48 M48 74 L26 64'}
+                stroke="#292524"
+                strokeWidth="1.6"
+                strokeLinecap="round"
+              />
+              <path
+                d={formTier === 3 ? 'M96 66 L128 36 M98 72 L130 56 M98 78 L124 74' : 'M96 66 L122 46 M98 72 L122 62'}
+                stroke="#F8FAFC"
+                strokeWidth="5.5"
+                strokeLinecap="round"
+              />
+              <path
+                d={formTier === 3 ? 'M96 66 L128 36 M98 72 L130 56 M98 78 L124 74' : 'M96 66 L122 46 M98 72 L122 62'}
+                stroke="#292524"
+                strokeWidth="1.6"
                 strokeLinecap="round"
               />
             </g>
@@ -552,6 +632,17 @@ export function BushtitAvatar({
           <circle cx="52" cy="54" r="6.4" fill="#FEF08A" stroke="#292524" strokeWidth="2.2" />
           <circle cx="51" cy="55" r="2.2" fill="#292524" />
         </g>
+      ) : skinId === 'skeleton' ? (
+        <g>
+          <circle cx="52" cy="54" r="6.2" fill="#0F172A" stroke="#F8FAFC" strokeWidth="1.5" />
+          <circle cx="52" cy="54" r="2.2" fill="#38BDF8" />
+        </g>
+      ) : skinId === 'technology' ? (
+        <g>
+          <rect x="43" y="48" width="20" height="11" rx="5" fill="#0F172A" stroke="#292524" strokeWidth="2.2" />
+          <rect x="46" y="51" width="14" height="5" rx="2.5" fill="#22D3EE" />
+          <circle cx="50" cy="53.5" r="1.4" fill="#FFFFFF" />
+        </g>
       ) : (
         <g>
           <circle cx="52" cy="54" r="5.3" fill="#292524" />
@@ -756,6 +847,57 @@ export function BushtitAvatar({
               <circle cx="128" cy="84" r="4" fill="#22D3EE" stroke="#292524" strokeWidth="1.5" />
             </g>
           )}
+        </g>
+      )}
+
+      {/* Skeleton: Cute Ribcage Bones on Chest & Bone Wing Stripes */}
+      {skinId === 'skeleton' && (
+        <g>
+          <line x1="56" y1="68" x2="56" y2="91" stroke="#F8FAFC" strokeWidth="3" strokeLinecap="round" />
+          <path d="M47 72 Q56 76 64 72 M46 79 Q56 83 65 79 M48 86 Q56 89 63 86" fill="none" stroke="#F8FAFC" strokeWidth="2.8" strokeLinecap="round" />
+          <path d="M72 72 L92 78 M72 80 L89 84" stroke="#F8FAFC" strokeWidth="2.5" strokeLinecap="round" />
+        </g>
+      )}
+
+      {/* Adopted: Cozy Human Pet Collar with Shiny Golden Heart Tag & Love Heart! */}
+      {skinId === 'adopted' && (
+        <g>
+          <path
+            d="M41 70 Q60 79 84 71"
+            fill="none"
+            stroke="#EF4444"
+            strokeWidth="6.5"
+            strokeLinecap="round"
+          />
+          <path
+            d="M41 70 Q60 79 84 71"
+            fill="none"
+            stroke="#292524"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+          />
+          {/* Shiny Golden Heart Name-Tag Bell */}
+          <circle cx="56" cy="80" r="6" fill="#FACC15" stroke="#292524" strokeWidth="2" />
+          <circle cx="56" cy="80" r="2" fill="#FEF9C3" />
+          {/* Floating Human-Love Heart */}
+          <path
+            d="M92 38 C92 33 98 32 99 36 C100 32 106 33 106 38 C106 43 99 47 99 48 C99 47 92 43 92 38 Z"
+            fill="#FB7185"
+            stroke="#292524"
+            strokeWidth="1.8"
+          />
+        </g>
+      )}
+
+      {/* Technology: Blinking Cyber Antenna & Glowing Circuit Wing Lines */}
+      {skinId === 'technology' && (
+        <g>
+          <line x1="66" y1="34" x2="66" y2="17" stroke="#475569" strokeWidth="3.2" strokeLinecap="round" />
+          <circle cx="66" cy="15" r="5" fill="#22D3EE" stroke="#292524" strokeWidth="2" />
+          <circle cx="65" cy="14" r="1.8" fill="#FFFFFF" />
+          {/* Glowing circuit trace on folded wing */}
+          <path d="M70 72 L82 72 L87 79 L95 79" fill="none" stroke="#FEF08A" strokeWidth="2.2" strokeLinecap="round" />
+          <circle cx="95" cy="79" r="2.4" fill="#22D3EE" stroke="#292524" strokeWidth="1.2" />
         </g>
       )}
 
