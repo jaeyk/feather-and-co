@@ -17,6 +17,7 @@ const COZY_NAMES = [
 ];
 
 const SKIN_FORM_NAMES = {
+  rainbow: ['Rainbow', 'Prism-Wing Rainbow', 'Supreme Rainbow Aurora'],
   corrupted: ['Corrupted', 'Void-Wing Corrupted', 'Corrupted Overlord'],
   angel: ['Angel', 'Radiant Angel', 'Seraphim Arch-Angel'],
   devil: ['Devil', 'Inferno Devil', 'Shadow-Flame Lord'],
@@ -58,8 +59,17 @@ export function BushtitAvatar({
     PLUMAGE_OPTIONS.find((item) => item.id === plumageId) || PLUMAGE_OPTIONS[0];
   const formTier = energy >= 200 ? 3 : energy >= 100 ? 2 : 1;
 
-  // Authentic Bushtit natural palettes anchored to each plumage choice
+  // Authentic Bushtit natural & fantasy palettes anchored to each skin choice
   const palettes = {
+    rainbow: {
+      cap: '#F43F5E',
+      back: 'url(#bushtit-rainbow-grad)',
+      wing: 'url(#bushtit-rainbow-wing)',
+      tail: 'url(#bushtit-rainbow-grad)',
+      belly: '#FFFBEB',
+      cheek: '#FACC15',
+      bg: '#E0F2FE',
+    },
     'classic-grey': {
       cap: '#8B7D72',      // signature warm brownish-grey bushtit crown
       back: '#94A3B8',     // soft smoky ash-grey back
@@ -179,8 +189,40 @@ export function BushtitAvatar({
       role="img"
       aria-label={`Bushtit Explorer with ${plumage.name} plumage`}
     >
+      {/* Rainbow SVG Gradients */}
+      <defs>
+        <linearGradient id="bushtit-rainbow-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#FB7185" />
+          <stop offset="25%" stopColor="#FBBF24" />
+          <stop offset="50%" stopColor="#4ADE80" />
+          <stop offset="75%" stopColor="#38BDF8" />
+          <stop offset="100%" stopColor="#C084FC" />
+        </linearGradient>
+        <linearGradient id="bushtit-rainbow-wing" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stopColor="#38BDF8" />
+          <stop offset="50%" stopColor="#C084FC" />
+          <stop offset="100%" stopColor="#FB7185" />
+        </linearGradient>
+      </defs>
+
       {/* Cozy circular webtoon frame */}
       <circle cx="76" cy="76" r="62" fill={p.bg || '#FEF3C7'} stroke="#292524" strokeWidth="3.5" />
+
+      {/* Rainbow Bushtit: Glowing 5-Band Rainbow Arc & Fluffy Clouds behind bird! */}
+      {skinId === 'rainbow' && (
+        <g>
+          <path d="M26 92 A48 48 0 0 1 124 92" fill="none" stroke="#FB7185" strokeWidth="5.5" strokeLinecap="round" />
+          <path d="M31 92 A43 43 0 0 1 119 92" fill="none" stroke="#FBBF24" strokeWidth="5.5" strokeLinecap="round" />
+          <path d="M36 92 A38 38 0 0 1 114 92" fill="none" stroke="#4ADE80" strokeWidth="5.5" strokeLinecap="round" />
+          <path d="M41 92 A33 33 0 0 1 109 92" fill="none" stroke="#38BDF8" strokeWidth="5.5" strokeLinecap="round" />
+          <path d="M46 92 A28 28 0 0 1 104 92" fill="none" stroke="#C084FC" strokeWidth="5.5" strokeLinecap="round" />
+          {/* Fluffy clouds at rainbow ends */}
+          <circle cx="28" cy="96" r="8" fill="#FFFFFF" stroke="#292524" strokeWidth="1.8" />
+          <circle cx="36" cy="98" r="7" fill="#FFFFFF" stroke="#292524" strokeWidth="1.8" />
+          <circle cx="120" cy="96" r="8" fill="#FFFFFF" stroke="#292524" strokeWidth="1.8" />
+          <circle cx="112" cy="98" r="7" fill="#FFFFFF" stroke="#292524" strokeWidth="1.8" />
+        </g>
+      )}
       <circle
         cx="76"
         cy="76"
@@ -522,7 +564,52 @@ export function BushtitAvatar({
       {/* Soft blush cheek */}
       <ellipse cx="56" cy="63" rx="4.5" ry="2.8" fill={p.cheek} opacity="0.65" />
 
-      {/* === SPECIAL SKIN FLAIR ACCESSORIES === */}
+      {/* === SPECIAL SKIN FLAIR ACCESSORIES (Every single skin has its own visual feature!) === */}
+      {/* Rainbow: Prismatic Star Gleams */}
+      {skinId === 'rainbow' && (
+        <g>
+          <path d="M30 42 L32 36 L34 42 L40 44 L34 46 L32 52 L30 46 L24 44 Z" fill="#FEF08A" stroke="#292524" strokeWidth="1.3" />
+          <circle cx="96" cy="36" r="3.5" fill="#FB7185" stroke="#292524" strokeWidth="1.2" />
+          <circle cx="106" cy="46" r="3" fill="#38BDF8" stroke="#292524" strokeWidth="1.2" />
+        </g>
+      )}
+
+      {/* Classic Grey: Sparkling Morning Dewdrop Gem on Wing */}
+      {skinId === 'classic-grey' && (
+        <g transform="translate(82, 74)">
+          <path d="M0 -7 Q6 1 0 7 Q-6 1 0 -7 Z" fill="#38BDF8" stroke="#292524" strokeWidth="1.8" />
+          <circle cx="-1.5" cy="0" r="1.5" fill="#FFFFFF" />
+        </g>
+      )}
+
+      {/* Cinnamon Chest: Cozy Terracotta Heart Swirl on Belly */}
+      {skinId === 'cinnamon-chest' && (
+        <path
+          d="M55 82 C55 78 60 77 61 81 C62 77 67 78 67 82 C67 86 61 89 61 90 C61 89 55 86 55 82 Z"
+          fill="#EA580C"
+          stroke="#292524"
+          strokeWidth="1.6"
+        />
+      )}
+
+      {/* Twilight Lavender: Floating Crescent Moon above Head */}
+      {skinId === 'twilight-lavender' && (
+        <g transform="translate(92, 34)">
+          <circle cx="0" cy="0" r="8.5" fill="#FEF08A" stroke="#292524" strokeWidth="1.8" />
+          <circle cx="3.5" cy="-2" r="7" fill="#FEF3C7" />
+        </g>
+      )}
+
+      {/* Sunlit Oat: Golden Wheat Sprig tucked by Crown */}
+      {skinId === 'sunlit-oat' && (
+        <g transform="translate(82, 42) rotate(22)">
+          <line x1="0" y1="8" x2="0" y2="-10" stroke="#92400E" strokeWidth="2.2" strokeLinecap="round" />
+          <ellipse cx="-4" cy="-3" rx="3.5" ry="2" transform="rotate(-30 -4 -3)" fill="#FACC15" stroke="#292524" strokeWidth="1.3" />
+          <ellipse cx="4" cy="-5" rx="3.5" ry="2" transform="rotate(30 4 -5)" fill="#FACC15" stroke="#292524" strokeWidth="1.3" />
+          <ellipse cx="0" cy="-11" rx="2.5" ry="3.5" fill="#FDE047" stroke="#292524" strokeWidth="1.3" />
+        </g>
+      )}
+
       {/* Angel: Glowing Golden Halo */}
       {skinId === 'angel' && (
         <g>
@@ -912,6 +999,8 @@ export default function BushtitCreator({
   const [gear, setGear] = useState(profile?.gear || 'none');
   const [previewEnergy, setPreviewEnergy] = useState(currentEnergy);
   const previewEvo = getBushtitEvolution(previewEnergy, plumage);
+  const selectedPlumageObj =
+    PLUMAGE_OPTIONS.find((item) => item.id === plumage) || PLUMAGE_OPTIONS[0];
 
   const handleRandomName = () => {
     const others = COZY_NAMES.filter((n) => n !== name);
@@ -969,6 +1058,15 @@ export default function BushtitCreator({
           <div className="mt-1 bg-white rounded-2xl border-2 border-stone-800 px-5 py-1.5 text-center shadow-[2px_2px_0px_#292524]">
             <p className="font-display text-2xl font-bold text-stone-900">
               {name.trim() || 'Pip'}
+            </p>
+          </div>
+          {/* Unique Skin Feature Power Box */}
+          <div className="mt-2.5 w-full bg-amber-100/90 border-2 border-stone-800 rounded-xl px-3 py-2 text-center shadow-[2px_2px_0px_#292524]">
+            <p className="text-xs font-extrabold uppercase tracking-wide text-purple-900">
+              ✨ Feature: {selectedPlumageObj.powerName}
+            </p>
+            <p className="text-xs font-bold text-stone-800 mt-0.5">
+              {selectedPlumageObj.powerDesc}
             </p>
           </div>
           {/* Preview Form 1 / 2 / 3 buttons */}

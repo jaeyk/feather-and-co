@@ -24,6 +24,7 @@ import {
   ROOM_META,
   FRIENDS_AND_ENEMIES,
   REUNION_LEVEL_DATA,
+  PLUMAGE_OPTIONS,
   getAllChallengeKeys,
   getLevelForXp,
 } from './data/progressionData';
@@ -236,14 +237,20 @@ export default function App() {
     }
   };
 
+  const getSkinPower = (profileObj) =>
+    PLUMAGE_OPTIONS.find((p) => p.id === profileObj?.plumage) || PLUMAGE_OPTIONS[0];
+
   const handleRoomReward = (roomKey, { xp = 0, coins = 0, item = null }) => {
     const challengeKey = `${activeLevelIndex}-${roomKey}`;
     setGameState((prev) => {
+      const skin = getSkinPower(prev.profile);
       const hasCoinMagnet = prev.unlockedAbilities.includes('coin-magnet');
       const hasEnergySurge = prev.unlockedAbilities.includes('energy-surge');
-      const bonusCoins = hasCoinMagnet ? 5 : 0;
-      const bonusEnergy = hasEnergySurge ? 15 : 5;
-      const nextXp = prev.xp + xp;
+      const bonusCoins = (hasCoinMagnet ? 5 : 0) + (skin.bonusCoins || 0);
+      const bonusXp = skin.bonusXp || 0;
+      const bonusEnergy = (hasEnergySurge ? 15 : 5) + (skin.bonusEnergy || 0);
+      const foodGain = 1 + (skin.bonusFoodPack || 0);
+      const nextXp = prev.xp + xp + bonusXp;
       const computedLevel = getLevelForXp(nextXp);
       const nextJewelry =
         item && !prev.craftedJewelry.includes(item)
@@ -268,7 +275,7 @@ export default function App() {
         level: computedLevel,
         coins: Math.max(0, prev.coins + coins + bonusCoins),
         bushtitEnergy: Math.min(300, (prev.bushtitEnergy ?? 40) + bonusEnergy),
-        freeFoodLeft: Math.min(15, (prev.freeFoodLeft ?? 12) + 1),
+        freeFoodLeft: Math.min(15, (prev.freeFoodLeft ?? 12) + foodGain),
         craftedJewelry: nextJewelry,
         producePantry: nextProduce,
         completedChallenges: {
@@ -399,9 +406,10 @@ export default function App() {
 
   const handleTimesTableSolved = ({ factKey, xp = 10, coins = 5, item = null }) => {
     setGameState((prev) => {
-      const bonusCoins = prev.unlockedAbilities.includes('coin-magnet') ? 5 : 0;
-      const bonusEnergy = prev.unlockedAbilities.includes('energy-surge') ? 10 : 0;
-      const nextXp = prev.xp + xp;
+      const skin = getSkinPower(prev.profile);
+      const bonusCoins = (prev.unlockedAbilities.includes('coin-magnet') ? 5 : 0) + (skin.bonusCoins || 0);
+      const bonusEnergy = (prev.unlockedAbilities.includes('energy-surge') ? 10 : 0) + (skin.bonusEnergy || 0);
+      const nextXp = prev.xp + xp + (skin.bonusXp || 0);
       const computedLevel = getLevelForXp(nextXp);
       const nextJewelry =
         item && !prev.craftedJewelry.includes(item)
@@ -442,7 +450,10 @@ export default function App() {
           : pack.refillCrumbs
             ? Math.min(15, currentFree + pack.refillCrumbs)
             : currentFree;
-      const extraEnergy = prev.unlockedAbilities.includes('energy-surge') ? 10 : 0;
+      const skin = getSkinPower(prev.profile);
+      const extraEnergy =
+        (prev.unlockedAbilities.includes('energy-surge') ? 10 : 0) +
+        (skin.snackEnergyBonus || 0);
       return {
         ...prev,
         xp: nextXp,
@@ -477,14 +488,16 @@ export default function App() {
 
   const handleDrillSolved = ({ xp, coins }) => {
     setGameState((prev) => {
-      const nextXp = prev.xp + xp;
+      const skin = getSkinPower(prev.profile);
+      const bonusCoins = (prev.unlockedAbilities.includes('coin-magnet') ? 5 : 0) + (skin.bonusCoins || 0);
+      const nextXp = prev.xp + xp + (skin.bonusXp || 0);
       const computedLevel = getLevelForXp(nextXp);
       return {
         ...prev,
         xp: nextXp,
         level: computedLevel,
-        coins: Math.max(0, prev.coins + coins),
-        bushtitEnergy: Math.min(300, (prev.bushtitEnergy ?? 40) + 10),
+        coins: Math.max(0, prev.coins + coins + bonusCoins),
+        bushtitEnergy: Math.min(300, (prev.bushtitEnergy ?? 40) + 10 + (skin.bonusEnergy || 0)),
         freeFoodLeft: Math.min(15, (prev.freeFoodLeft ?? 12) + 1),
       };
     });
