@@ -40,6 +40,7 @@ const MULTIPLIERS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
 
 export default function TimesTableDojo({
   profile,
+  energy = 40,
   masteredFacts = {},
   onFactSolved,
 }) {
@@ -370,6 +371,7 @@ export default function TimesTableDojo({
               <BushtitAvatar
                 plumageId={profile?.plumage || 'classic-grey'}
                 gearId={profile?.gear || 'none'}
+                energy={energy}
                 size={bushtitPixelSize}
                 mood={justGrew ? 'excited' : 'happy'}
               />

@@ -16,22 +16,47 @@ const COZY_NAMES = [
   'Juniper',
 ];
 
+const SKIN_FORM_NAMES = {
+  corrupted: ['Corrupted', 'Void-Wing Corrupted', 'Corrupted Overlord'],
+  angel: ['Angel', 'Radiant Angel', 'Seraphim Arch-Angel'],
+  devil: ['Devil', 'Inferno Devil', 'Shadow-Flame Lord'],
+  enchanted: ['Enchanted', 'Starlight Fairy', 'Mythic Forest Spirit'],
+  royal: ['Royal', 'Royal Knight', 'Emperor Bushtit'],
+  sunflower: ['Sunflower', 'Sunburst Bloom', 'Solar Titan'],
+  forest: ['Forest', 'Moss-Wing Guardian', 'Ancient Grove Spirit'],
+  zombie: ['Zombie', 'Franken-Bushtit', 'Mega Monster Bushtit'],
+};
+
+export function getBushtitEvolution(energy = 40, plumageId = 'classic-grey') {
+  const tier = energy >= 200 ? 3 : energy >= 100 ? 2 : 1;
+  const names = SKIN_FORM_NAMES[plumageId] || ['Cozy', 'Sky-Soarer', 'Mythic Sky Legend'];
+  return {
+    tier,
+    formLabel: `Form ${tier}`,
+    title: names[tier - 1],
+    nextEnergy: tier === 1 ? 100 : tier === 2 ? 200 : 300,
+  };
+}
+
 /**
  * Authentic American Bushtit (Psaltriparus minimus) in cozy Korean webtoon ink style:
  * - Fluffy, nearly neckless cotton-ball body in perched side-3/4 profile
  * - Iconic long, slender straight tail almost as long as the body
  * - Tiny stubby dark bill (not a big orange beak!)
  * - Soft warm crown cap blending into a pale cheek & fluffy belly
+ * - Energy Evolution Forms: Form 1 (base) -> Form 2 (powerful spread wings + aura) -> Form 3 (mega wings + mythic crown/shards)
  */
 export function BushtitAvatar({
   plumageId = 'classic-grey',
   gearId = 'none',
+  energy = 40,
   size = 120,
   mood = 'happy',
   className = '',
 }) {
   const plumage =
     PLUMAGE_OPTIONS.find((item) => item.id === plumageId) || PLUMAGE_OPTIONS[0];
+  const formTier = energy >= 200 ? 3 : energy >= 100 ? 2 : 1;
 
   // Authentic Bushtit natural palettes anchored to each plumage choice
   const palettes = {
@@ -162,10 +187,147 @@ export function BushtitAvatar({
         r="55"
         fill="none"
         stroke={skinId === 'corrupted' ? '#E11D48' : skinId === 'enchanted' ? '#A855F7' : '#F59E0B'}
-        strokeWidth="1.5"
-        strokeDasharray="4 6"
-        opacity="0.6"
+        strokeWidth={formTier === 3 ? '3.5' : formTier === 2 ? '2.5' : '1.5'}
+        strokeDasharray={formTier === 3 ? '8 4' : '4 6'}
+        opacity={formTier >= 2 ? '0.9' : '0.6'}
       />
+
+      {/* === FORM 2 & FORM 3 ENERGY AURA + POWERFUL EVOLVED WINGS (behind body) === */}
+      {formTier >= 2 && (
+        <g>
+          {/* Radiant Evolution Energy Halo */}
+          <circle
+            cx="72"
+            cy="72"
+            r={formTier === 3 ? '51' : '45'}
+            fill={
+              skinId === 'corrupted'
+                ? '#F43F5E'
+                : skinId === 'devil'
+                  ? '#EF4444'
+                  : skinId === 'angel'
+                    ? '#FEF08A'
+                    : skinId === 'enchanted'
+                      ? '#D946EF'
+                      : skinId === 'forest'
+                        ? '#4ADE80'
+                        : skinId === 'zombie'
+                          ? '#A3E635'
+                          : '#FDE047'
+            }
+            opacity={formTier === 3 ? '0.26' : '0.16'}
+          />
+
+          {/* Powerful Spread Wings customized per skin! */}
+          {skinId === 'corrupted' || skinId === 'devil' ? (
+            /* Jagged Powerful Void / Dragon Bat-Wings */
+            <g>
+              {/* Left sweeping jagged wing */}
+              <path
+                d={
+                  formTier === 3
+                    ? 'M52 68 L6 22 L20 50 L2 60 L26 72 L16 88 L48 82 Z'
+                    : 'M52 68 L14 34 L25 56 L14 68 L46 80 Z'
+                }
+                fill={skinId === 'corrupted' ? '#4C1D95' : '#7F1D1D'}
+                stroke="#292524"
+                strokeWidth="2.8"
+                strokeLinejoin="round"
+              />
+              {/* Right sweeping jagged wing */}
+              <path
+                d={
+                  formTier === 3
+                    ? 'M94 64 L148 18 L134 48 L154 58 L128 72 L138 88 L98 80 Z'
+                    : 'M94 64 L138 30 L126 54 L138 66 L98 78 Z'
+                }
+                fill={skinId === 'corrupted' ? '#BE123C' : '#DC2626'}
+                stroke="#292524"
+                strokeWidth="2.8"
+                strokeLinejoin="round"
+              />
+              {/* Glowing neon/fire wing veins */}
+              <path
+                d="M46 70 L20 46 M98 66 L130 42"
+                stroke={skinId === 'corrupted' ? '#22D3EE' : '#FACC15'}
+                strokeWidth={formTier === 3 ? '3.2' : '2.2'}
+                strokeLinecap="round"
+              />
+            </g>
+          ) : skinId === 'enchanted' ? (
+            /* Shimmering Magic Fairy Wings */
+            <g>
+              <path
+                d={
+                  formTier === 3
+                    ? 'M52 68 C10 20 2 58 26 76 C12 88 26 102 48 84 Z'
+                    : 'M52 68 C18 32 14 62 32 76 C22 86 32 94 48 82 Z'
+                }
+                fill="#2DD4BF"
+                stroke="#292524"
+                strokeWidth="2.6"
+              />
+              <path
+                d={
+                  formTier === 3
+                    ? 'M94 66 C140 16 150 56 122 76 C138 88 122 102 98 82 Z'
+                    : 'M94 66 C130 28 136 60 116 74 C126 84 116 94 98 80 Z'
+                }
+                fill="#F0ABFC"
+                stroke="#292524"
+                strokeWidth="2.6"
+              />
+              <circle cx="28" cy="54" r="4" fill="#FEF08A" />
+              <circle cx="122" cy="52" r="4" fill="#FEF08A" />
+            </g>
+          ) : (
+            /* Majestic Feathered Spread Wings (Angel, Royal, Sunflower, Forest, Zombie, Classic!) */
+            <g>
+              {/* Left Feather Wing */}
+              <path
+                d={
+                  formTier === 3
+                    ? 'M52 68 C22 24 4 38 14 58 C4 64 12 76 26 76 C18 86 32 92 48 82 Z'
+                    : 'M52 68 C26 36 14 48 22 64 C16 72 26 82 48 80 Z'
+                }
+                fill={skinId === 'angel' ? '#FFFFFF' : skinId === 'royal' ? '#FACC15' : p.wing}
+                stroke="#292524"
+                strokeWidth="2.8"
+                strokeLinejoin="round"
+              />
+              {/* Right Feather Wing */}
+              <path
+                d={
+                  formTier === 3
+                    ? 'M94 66 C124 20 146 36 134 58 C146 64 136 76 122 76 C130 86 116 92 98 82 Z'
+                    : 'M94 66 C120 34 134 46 124 62 C132 72 120 82 98 80 Z'
+                }
+                fill={skinId === 'angel' ? '#FEF9C3' : skinId === 'sunflower' ? '#FACC15' : p.wing}
+                stroke="#292524"
+                strokeWidth="2.8"
+                strokeLinejoin="round"
+              />
+              {/* Extra Form 3 Upper Seraphim / Radiant Wing Plumes */}
+              {formTier === 3 && (
+                <>
+                  <path
+                    d="M54 56 C30 12 16 20 30 44"
+                    fill={skinId === 'angel' ? '#BAE6FD' : '#FEF08A'}
+                    stroke="#292524"
+                    strokeWidth="2.2"
+                  />
+                  <path
+                    d="M90 54 C116 10 132 18 116 44"
+                    fill={skinId === 'angel' ? '#BAE6FD' : '#FEF08A'}
+                    stroke="#292524"
+                    strokeWidth="2.2"
+                  />
+                </>
+              )}
+            </g>
+          )}
+        </g>
+      )}
 
       {/* Sunflower Petals Halo behind the bird! */}
       {skinId === 'sunflower' && (
@@ -491,6 +653,47 @@ export function BushtitAvatar({
             strokeLinecap="round"
             strokeLinejoin="round"
           />
+          {/* Form 2 & 3 Corrupted Upgrades: Void Horns & Floating Crystal Crown! */}
+          {formTier >= 2 && (
+            <path
+              d="M52 36 L44 18 L58 31 M76 36 L86 18 L70 31"
+              fill="#E11D48"
+              stroke="#292524"
+              strokeWidth="2.2"
+              strokeLinejoin="round"
+            />
+          )}
+          {formTier === 3 && (
+            <g>
+              <polygon
+                points="65,8 71,21 65,28 59,21"
+                fill="#22D3EE"
+                stroke="#292524"
+                strokeWidth="2.2"
+              />
+              <circle cx="24" cy="84" r="4" fill="#F43F5E" stroke="#292524" strokeWidth="1.5" />
+              <circle cx="128" cy="84" r="4" fill="#22D3EE" stroke="#292524" strokeWidth="1.5" />
+            </g>
+          )}
+        </g>
+      )}
+
+      {/* Universal Form 3 Ultimate Starlight Orbitals (for non-corrupted skins) */}
+      {formTier === 3 && skinId !== 'corrupted' && (
+        <g>
+          <path
+            d="M22 28 L25 20 L28 28 L36 31 L28 34 L25 42 L22 34 L14 31 Z"
+            fill="#FACC15"
+            stroke="#292524"
+            strokeWidth="1.6"
+          />
+          <path
+            d="M124 26 L127 18 L130 26 L138 29 L130 32 L127 40 L124 32 L116 29 Z"
+            fill="#FACC15"
+            stroke="#292524"
+            strokeWidth="1.6"
+          />
+          <circle cx="65" cy="14" r="4.5" fill="#FEF08A" stroke="#292524" strokeWidth="1.8" />
         </g>
       )}
 
@@ -588,6 +791,7 @@ export function BushtitAvatar({
 export default function BushtitCreator({
   profile,
   currentLevel = 0,
+  currentEnergy = 40,
   onSave,
   isModal = false,
   onClose,
@@ -595,6 +799,8 @@ export default function BushtitCreator({
   const [name, setName] = useState(profile?.name || 'Pip');
   const [plumage, setPlumage] = useState(profile?.plumage || 'classic-grey');
   const [gear, setGear] = useState(profile?.gear || 'none');
+  const [previewEnergy, setPreviewEnergy] = useState(currentEnergy);
+  const previewEvo = getBushtitEvolution(previewEnergy, plumage);
 
   const handleRandomName = () => {
     const others = COZY_NAMES.filter((n) => n !== name);
@@ -636,15 +842,47 @@ export default function BushtitCreator({
       </div>
 
       <form onSubmit={handleSubmit} className="p-6 grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
-        {/* Big Visual Bushtit Preview */}
-        <div className="md:col-span-5 flex flex-col items-center justify-center bg-gradient-to-b from-sky-100 via-amber-50 to-orange-100 rounded-2xl border-2 border-stone-800 shadow-[4px_4px_0px_#292524] p-6 webtoon-halftone">
+        {/* Big Visual Bushtit Preview + Form 1/2/3 Preview Switcher */}
+        <div className="md:col-span-5 flex flex-col items-center justify-center bg-gradient-to-b from-sky-100 via-amber-50 to-orange-100 rounded-2xl border-2 border-stone-800 shadow-[4px_4px_0px_#292524] p-5 webtoon-halftone">
+          <span className="bg-violet-200 border-2 border-stone-800 rounded-full px-3 py-0.5 text-xs font-extrabold text-stone-900 shadow-[2px_2px_0px_#292524]">
+            {previewEvo.formLabel}: {previewEvo.title}
+          </span>
           <div className="my-2 animate-gentle-bob">
-            <BushtitAvatar plumageId={plumage} gearId={gear} size={190} />
+            <BushtitAvatar
+              plumageId={plumage}
+              gearId={gear}
+              energy={previewEnergy}
+              size={190}
+            />
           </div>
-          <div className="mt-3 bg-white rounded-2xl border-2 border-stone-800 px-5 py-2 text-center shadow-[2px_2px_0px_#292524]">
+          <div className="mt-1 bg-white rounded-2xl border-2 border-stone-800 px-5 py-1.5 text-center shadow-[2px_2px_0px_#292524]">
             <p className="font-display text-2xl font-bold text-stone-900">
               {name.trim() || 'Pip'}
             </p>
+          </div>
+          {/* Preview Form 1 / 2 / 3 buttons */}
+          <div className="mt-3 flex gap-1.5">
+            {[
+              { label: 'Form 1', val: 40 },
+              { label: 'Form 2', val: 120 },
+              { label: 'Form 3', val: 220 },
+            ].map((f) => (
+              <button
+                key={f.label}
+                type="button"
+                onClick={() => {
+                  soundEngine.playHint();
+                  setPreviewEnergy(f.val);
+                }}
+                className={`rounded-lg border-2 border-stone-800 px-2.5 py-1 text-xs font-extrabold cursor-pointer ${
+                  getBushtitEvolution(previewEnergy).formLabel === f.label
+                    ? 'bg-amber-300 text-stone-900'
+                    : 'bg-white text-stone-700 hover:bg-amber-100'
+                }`}
+              >
+                {f.label}
+              </button>
+            ))}
           </div>
         </div>
 

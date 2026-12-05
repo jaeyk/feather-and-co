@@ -421,6 +421,7 @@ function LandmarkIcon({ level, unlocked }) {
 export default function NeighborhoodMap({
   currentLevel = 0,
   profile,
+  energy = 40,
   onSelectStoryLevel,
 }) {
   const discoveredCount = Math.min(STUDIO_LEVELS.length, currentLevel + 1);
@@ -452,6 +453,7 @@ export default function NeighborhoodMap({
             <BushtitAvatar
               plumageId={profile?.plumage || 'classic-grey'}
               gearId={profile?.gear || 'none'}
+              energy={energy}
               size={38}
             />
             <div className="leading-tight">

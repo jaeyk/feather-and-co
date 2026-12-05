@@ -15,7 +15,7 @@ const CONFETTI_PIECES = [
   { left: '91%', color: '#4ADE80', delay: '0.45s' },
 ];
 
-function PanelArtwork({ scene, speaker, profile }) {
+function PanelArtwork({ scene, speaker, profile, energy = 40 }) {
   const showExplorer =
     speaker === 'Explorer' ||
     speaker === 'Narrator' ||
@@ -38,6 +38,7 @@ function PanelArtwork({ scene, speaker, profile }) {
           <BushtitAvatar
             plumageId={profile?.plumage || 'classic-grey'}
             gearId={profile?.gear || 'none'}
+            energy={energy}
             size={104}
             mood={scene === 'gallery' || scene === 'market-open' ? 'excited' : 'happy'}
           />
@@ -144,6 +145,7 @@ function PanelArtwork({ scene, speaker, profile }) {
 export default function WebtoonCutsceneModal({
   levelData,
   profile,
+  energy = 40,
   isLevelUp = false,
   onClose,
 }) {
@@ -253,6 +255,7 @@ export default function WebtoonCutsceneModal({
                   scene={panel.scene}
                   speaker={panel.speaker}
                   profile={profile}
+                  energy={energy}
                 />
               </div>
 

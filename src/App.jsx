@@ -23,7 +23,7 @@ import {
   FRIENDS_AND_ENEMIES,
   getLevelForXp,
 } from './data/progressionData';
-import BushtitCreator, { BushtitAvatar } from './components/BushtitCreator';
+import BushtitCreator, { BushtitAvatar, getBushtitEvolution } from './components/BushtitCreator';
 import QuarryRoom from './components/QuarryRoom';
 import PaintJar from './components/PaintJar';
 import SocraticMarket from './components/SocraticMarket';
@@ -43,7 +43,7 @@ const DEFAULT_STATE = {
   producePantry: ['Planter Micro-Clover'],
   completedChallenges: {},
   masteredFacts: {},
-  bushtitEnergy: 60,
+  bushtitEnergy: 40,
   tradeCount: 0,
   seenCutsceneLevel: -1,
 };
@@ -269,7 +269,7 @@ export default function App() {
         xp: nextXp,
         level: computedLevel,
         coins: Math.max(0, prev.coins - pack.cost),
-        bushtitEnergy: Math.min(100, (prev.bushtitEnergy || 60) + pack.energy),
+        bushtitEnergy: Math.min(300, (prev.bushtitEnergy ?? 40) + pack.energy),
         producePantry: nextProduce,
       };
     });
@@ -288,7 +288,7 @@ export default function App() {
         xp: nextXp,
         level: computedLevel,
         coins: prev.coins + coins,
-        bushtitEnergy: Math.min(100, (prev.bushtitEnergy || 60) + energy),
+        bushtitEnergy: Math.min(300, (prev.bushtitEnergy ?? 40) + energy),
         producePantry: nextProduce,
       };
     });
@@ -303,6 +303,7 @@ export default function App() {
         xp: nextXp,
         level: computedLevel,
         coins: prev.coins + coins,
+        bushtitEnergy: Math.min(300, (prev.bushtitEnergy ?? 40) + 10),
       };
     });
   };
@@ -386,6 +387,7 @@ export default function App() {
               <BushtitAvatar
                 plumageId={gameState.profile.plumage}
                 gearId={gameState.profile.gear}
+                energy={gameState.bushtitEnergy ?? 40}
                 size={60}
               />
             </button>
@@ -400,6 +402,9 @@ export default function App() {
                 >
                   {gameState.level === 0 ? 'Training' : `Lv.${gameState.level}`} •{' '}
                   {currentLevelData.badge}
+                </span>
+                <span className="bg-fuchsia-200 border-2 border-stone-800 rounded-full px-2.5 py-0.5 text-xs font-extrabold text-stone-900 shadow-[2px_2px_0px_#292524]">
+                  ⚡ {getBushtitEvolution(gameState.bushtitEnergy ?? 40, gameState.profile.plumage).formLabel} ({gameState.bushtitEnergy ?? 40}⚡)
                 </span>
               </div>
               <p className="text-sm font-bold text-stone-600 mt-1 truncate">
@@ -609,6 +614,7 @@ export default function App() {
           {activeRoom === 'times' && (
             <TimesTableDojo
               profile={gameState.profile}
+              energy={gameState.bushtitEnergy ?? 40}
               masteredFacts={gameState.masteredFacts}
               onFactSolved={handleTimesTableSolved}
             />
@@ -618,7 +624,7 @@ export default function App() {
             <TrainingZone
               profile={gameState.profile}
               coins={gameState.coins}
-              energy={gameState.bushtitEnergy ?? 60}
+              energy={gameState.bushtitEnergy ?? 40}
               onFeedPack={handleFeedPack}
               onServeDrink={handleServeDrink}
               onDrillSolved={handleDrillSolved}
@@ -766,6 +772,7 @@ export default function App() {
               <NeighborhoodMap
                 currentLevel={gameState.level}
                 profile={gameState.profile}
+                energy={gameState.bushtitEnergy ?? 40}
                 onSelectStoryLevel={(lvl) =>
                   setCutsceneModal({
                     open: true,
@@ -797,6 +804,7 @@ export default function App() {
             <BushtitCreator
               profile={gameState.profile}
               currentLevel={gameState.level}
+              currentEnergy={gameState.bushtitEnergy ?? 40}
               onSave={handleSaveProfile}
               isModal
               onClose={() => setShowEditBird(false)}
@@ -849,6 +857,7 @@ export default function App() {
         <WebtoonCutsceneModal
           levelData={STUDIO_LEVELS[cutsceneModal.level]}
           profile={gameState.profile}
+          energy={gameState.bushtitEnergy ?? 40}
           isLevelUp={cutsceneModal.isLevelUp}
           onClose={handleCloseCutscene}
         />

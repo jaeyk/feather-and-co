@@ -9,7 +9,7 @@ import {
   RotateCcw,
   Zap,
 } from 'lucide-react';
-import { BushtitAvatar } from './BushtitCreator';
+import { BushtitAvatar, getBushtitEvolution } from './BushtitCreator';
 import { soundEngine } from '../utils/soundEngine';
 
 const FOOD_PACKS = [
@@ -145,6 +145,10 @@ export default function TrainingZone({
     window.setTimeout(() => setBirdMood('happy'), 1800);
   };
 
+  const currentEvo = getBushtitEvolution(energy, profile?.plumage || 'classic-grey');
+  const maxEvolutionEnergy = 200;
+  const energyBarPercent = Math.min(100, Math.round((energy / maxEvolutionEnergy) * 100));
+
   // --- Food Pack Handler ---
   const handleFeed = (pack) => {
     if (coins < pack.cost) {
@@ -156,13 +160,23 @@ export default function TrainingZone({
       return;
     }
 
-    soundEngine.playChirp();
-    soundEngine.playSuccess();
+    const nextEnergy = Math.min(300, energy + pack.energy);
+    const nextEvo = getBushtitEvolution(nextEnergy, profile?.plumage || 'classic-grey');
+    const didEvolve = nextEvo.tier > currentEvo.tier;
+
+    if (didEvolve) {
+      soundEngine.playLevelUpCeremony();
+    } else {
+      soundEngine.playChirp();
+      soundEngine.playSuccess();
+    }
     triggerExcitedBird();
     onFeedPack(pack);
     setFoodMessage({
       type: 'success',
-      text: `${pack.emoji} ${pack.reaction} (+${pack.energy}% Energy, +${pack.xp} XP!)`,
+      text: didEvolve
+        ? `⚡ EVOLVED TO ${nextEvo.formLabel.toUpperCase()}: ${nextEvo.title}!! Powerful new wings unlocked! (+${pack.energy}⚡, +${pack.xp} XP)`
+        : `${pack.emoji} ${pack.reaction} (+${pack.energy}⚡ Energy, +${pack.xp} XP!)`,
     });
   };
 
@@ -206,20 +220,31 @@ export default function TrainingZone({
     const bonusXp = isFull ? 20 : 10;
     const bonusCoins = isFull ? 10 : 5;
 
-    soundEngine.playChirp();
-    soundEngine.playSuccess();
+    const gainEnergy = isFull ? 35 : 20;
+    const nextEnergy = Math.min(300, energy + gainEnergy);
+    const nextEvo = getBushtitEvolution(nextEnergy, profile?.plumage || 'classic-grey');
+    const didEvolve = nextEvo.tier > currentEvo.tier;
+
+    if (didEvolve) {
+      soundEngine.playLevelUpCeremony();
+    } else {
+      soundEngine.playChirp();
+      soundEngine.playSuccess();
+    }
     triggerExcitedBird();
 
     onServeDrink({
       xp: bonusXp,
       coins: bonusCoins,
-      energy: isFull ? 30 : 15,
+      energy: gainEnergy,
       drinkName: `${uniqueColors}-Color Glow Smoothie`,
     });
 
     setPourMessage({
       type: 'success',
-      text: `SLURP-CHIRP! ${profile?.name || 'Your Bushtit'} loved your ${jarLayers.length}/8 (${uniqueColors}-color) smoothie! (+${bonusXp} XP, +${bonusCoins} Coins!)`,
+      text: didEvolve
+        ? `⚡ EVOLVED TO ${nextEvo.formLabel.toUpperCase()}: ${nextEvo.title}!! Your smoothie unlocked powerful new wings! (+${gainEnergy}⚡)`
+        : `SLURP-CHIRP! ${profile?.name || 'Your Bushtit'} loved your ${jarLayers.length}/8 smoothie! (+${gainEnergy}⚡, +${bonusXp} XP, +${bonusCoins} Coins!)`,
     });
     setJarLayers([]);
   };
@@ -477,13 +502,18 @@ export default function TrainingZone({
       {/* === 2. FOOD PACKS STATION === */}
       {subTab === 'food' && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          {/* Left: Live Bushtit Energy Card */}
-          <div className="lg:col-span-5 webtoon-card bg-gradient-to-b from-amber-100 via-yellow-50 to-orange-100 rounded-3xl p-6 flex flex-col items-center text-center space-y-4">
+          {/* Left: Live Bushtit Energy & Evolution Card */}
+          <div className="lg:col-span-5 webtoon-card bg-gradient-to-b from-violet-100 via-amber-50 to-orange-100 rounded-3xl p-6 flex flex-col items-center text-center space-y-4">
+            <span className="bg-fuchsia-200 border-2 border-stone-800 rounded-full px-4 py-1 text-sm font-extrabold text-stone-900 shadow-[2px_2px_0px_#292524]">
+              ⚡ {currentEvo.formLabel}: {currentEvo.title}
+            </span>
+
             <div className="animate-gentle-bob">
               <BushtitAvatar
                 plumageId={profile?.plumage || 'classic-grey'}
                 gearId={profile?.gear || 'none'}
-                size={170}
+                energy={energy}
+                size={180}
                 mood={birdMood}
               />
             </div>
@@ -492,16 +522,23 @@ export default function TrainingZone({
               <div className="flex items-center justify-between text-base font-extrabold text-stone-900">
                 <span className="inline-flex items-center gap-1.5">
                   <Heart className="w-5 h-5 text-rose-500 fill-rose-500" />
-                  {profile?.name || 'Bushtit'}’s Energy
+                  Power Energy
                 </span>
-                <span>{energy}%</span>
+                <span>{energy} ⚡</span>
               </div>
               <div className="w-full h-4 bg-stone-200 rounded-full border-2 border-stone-800 overflow-hidden">
                 <div
-                  style={{ width: `${Math.min(100, energy)}%` }}
-                  className="h-full bg-gradient-to-r from-rose-400 via-amber-400 to-emerald-400 transition-all duration-500"
+                  style={{ width: `${energyBarPercent}%` }}
+                  className="h-full bg-gradient-to-r from-amber-400 via-fuchsia-400 to-cyan-400 transition-all duration-500"
                 />
               </div>
+              <p className="text-xs font-extrabold text-stone-600">
+                {currentEvo.tier === 1
+                  ? `Reach 100⚡ to evolve into Form 2 (Powerful Wings!)`
+                  : currentEvo.tier === 2
+                    ? `Reach 200⚡ to evolve into Form 3 (Ultimate Form!)`
+                    : `MAX ULTIMATE FORM UNLOCKED!!`}
+              </p>
             </div>
 
             {foodMessage && (
@@ -545,7 +582,7 @@ export default function TrainingZone({
                   </p>
                   <div className="flex flex-wrap gap-1.5 text-xs font-extrabold">
                     <span className="bg-white border border-stone-800 rounded-lg px-2 py-0.5 text-rose-700">
-                      +{pack.energy}% Energy
+                      +{pack.energy}⚡ Energy
                     </span>
                     <span className="bg-white border border-stone-800 rounded-lg px-2 py-0.5 text-emerald-800">
                       +{pack.xp} XP
