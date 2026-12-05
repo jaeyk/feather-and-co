@@ -15,55 +15,139 @@ import { soundEngine } from '../utils/soundEngine';
 const FOOD_PACKS = [
   {
     id: 'crumbs',
-    name: 'Planter Crumbs Pack',
-    emoji: '🌾',
+    name: 'Planter Crumbs Pouch',
+    tag: 'Starter Pouch',
     cost: 0,
     energy: 10,
     xp: 5,
     color: 'bg-stone-100',
-    reaction: 'Peck-peck! Tasty starter crumbs!',
+    reaction: 'Peck-peck! Cozy starter seeds!',
   },
   {
-    id: 'berry-pack',
-    name: 'Berry Trail Pack',
-    emoji: '🫐',
-    cost: 10,
-    energy: 20,
+    id: 'grub-cup',
+    name: 'Wiggly Grub Cup',
+    tag: 'Real Bushtit Snack!',
+    cost: 8,
+    energy: 22,
     xp: 10,
-    color: 'bg-rose-100',
-    reaction: 'Yum!! Sweet courtyard berries!',
+    color: 'bg-lime-100',
+    reaction: 'WIGGLE-GULP! Bushtits love crunchy garden bugs!',
   },
   {
-    id: 'sunflower-pack',
-    name: 'Sunflower Crunch Pack',
-    emoji: '🌻',
-    cost: 20,
-    energy: 40,
-    xp: 20,
-    color: 'bg-yellow-100',
-    reaction: 'CRUNCH! Golden meadow power!',
-  },
-  {
-    id: 'honey-bento',
-    name: 'Honey-Nectar Bento',
-    emoji: '🍯',
-    cost: 35,
-    energy: 70,
+    id: 'acorn-tart',
+    name: 'Acorn-Cap Berry Tart',
+    tag: 'Big XP Boost!',
+    cost: 18,
+    energy: 35,
     xp: 35,
-    color: 'bg-amber-100',
-    reaction: 'So sweet! Ready to fly!',
+    color: 'bg-rose-100',
+    reaction: 'SWEET PIE! Huge +35 XP boost toward the next biome!',
+  },
+  {
+    id: 'silk-roll',
+    name: 'Willow-Mint Silk Roll',
+    tag: 'Lucky Treasure!',
+    cost: 25,
+    energy: 45,
+    xp: 20,
+    luckyCoins: 10,
+    luckyJewel: 'Dewdrop Silk Pearl',
+    color: 'bg-teal-100',
+    reaction: 'LUCKY FIND! Found a shiny Dewdrop Silk Pearl & +10 bonus coins!',
+  },
+  {
+    id: 'crystal-pop',
+    name: 'Void Chili-Crystal Pop',
+    tag: 'Mega Evolution Surge!',
+    cost: 35,
+    energy: 80,
+    xp: 20,
+    color: 'bg-indigo-100',
+    reaction: 'ZAP-BOOM!! Massive +80⚡ energy surge for faster evolution!',
   },
   {
     id: 'enchanted-feast',
-    name: 'Enchanted Glow-Feast',
-    emoji: '✨',
-    cost: 60,
-    energy: 120,
-    xp: 60,
+    name: 'Enchanted Mushroom Feast',
+    tag: 'Royal All-in-One!',
+    cost: 55,
+    energy: 110,
+    xp: 65,
+    refillCrumbs: 3,
     color: 'bg-fuchsia-100',
-    reaction: 'WHOA!! Massive Enchanted Power!',
+    reaction: 'ROYAL FEAST!! +110⚡, +65 XP, and +3 Planter Crumbs refilled!',
   },
 ];
+
+function FoodPackArt({ id }) {
+  switch (id) {
+    case 'crumbs': // Stitched burlap seed pouch tied with grass twine
+      return (
+        <svg width="52" height="52" viewBox="0 0 56 56" className="shrink-0">
+          <path d="M22 10 L34 10 L31 18 L25 18 Z" fill="#D97706" stroke="#292524" strokeWidth="2.4" strokeLinejoin="round" />
+          <path d="M14 28 C14 19 21 16 28 16 C35 16 42 19 42 28 C44 41 37 48 28 48 C19 48 12 41 14 28 Z" fill="#E7C998" stroke="#292524" strokeWidth="2.6" />
+          <path d="M21 18 Q28 21 35 18" fill="none" stroke="#16A34A" strokeWidth="3.2" strokeLinecap="round" />
+          <circle cx="24" cy="31" r="2.5" fill="#78350F" />
+          <circle cx="32" cy="33" r="2.5" fill="#92400E" />
+          <circle cx="28" cy="39" r="2.5" fill="#78350F" />
+        </svg>
+      );
+    case 'grub-cup': // Terracotta thimble cup with cute smiling green inchworm
+      return (
+        <svg width="52" height="52" viewBox="0 0 56 56" className="shrink-0">
+          {/* Cute arched green inchworm */}
+          <path d="M18 24 Q28 6 38 22" fill="none" stroke="#84CC16" strokeWidth="9" strokeLinecap="round" />
+          <path d="M18 24 Q28 6 38 22" fill="none" stroke="#292524" strokeWidth="2.2" strokeLinecap="round" strokeDasharray="0 99" />
+          <circle cx="38" cy="20" r="6" fill="#A3E635" stroke="#292524" strokeWidth="2.2" />
+          <circle cx="40" cy="19" r="1.4" fill="#292524" />
+          {/* Terracotta cup */}
+          <path d="M14 26 L42 26 L38 48 L18 48 Z" fill="#EA580C" stroke="#292524" strokeWidth="2.5" strokeLinejoin="round" />
+          <rect x="11" y="22" width="34" height="6" rx="3" fill="#F97316" stroke="#292524" strokeWidth="2.4" />
+        </svg>
+      );
+    case 'acorn-tart': // Mini golden berry pie baked inside an acorn cap
+      return (
+        <svg width="52" height="52" viewBox="0 0 56 56" className="shrink-0">
+          <path d="M10 30 L46 30 C44 43 37 48 28 48 C19 48 12 43 10 30 Z" fill="#B45309" stroke="#292524" strokeWidth="2.6" />
+          <ellipse cx="28" cy="29" rx="18" ry="8" fill="#FDE047" stroke="#292524" strokeWidth="2.5" />
+          <circle cx="21" cy="27" r="4.5" fill="#F43F5E" stroke="#292524" strokeWidth="1.8" />
+          <circle cx="31" cy="25" r="4.5" fill="#6366F1" stroke="#292524" strokeWidth="1.8" />
+          <circle cx="36" cy="30" r="4" fill="#F43F5E" stroke="#292524" strokeWidth="1.8" />
+          <circle cx="26" cy="31" r="3.5" fill="#F59E0B" />
+        </svg>
+      );
+    case 'silk-roll': // Swirly mint-leaf sushi roll wrapped in shimmering dewdrop silk
+      return (
+        <svg width="52" height="52" viewBox="0 0 56 56" className="shrink-0">
+          <rect x="10" y="20" width="36" height="24" rx="12" fill="#10B981" stroke="#292524" strokeWidth="2.6" />
+          <circle cx="28" cy="32" r="10" fill="#FEF9C3" stroke="#292524" strokeWidth="2.2" />
+          <path d="M28 26 C32 26 34 30 32 34 C30 37 25 37 24 33 C23 30 26 28 29 30" fill="none" stroke="#0D9488" strokeWidth="2.8" strokeLinecap="round" />
+          <circle cx="14" cy="18" r="4" fill="#BAE6FD" stroke="#292524" strokeWidth="1.8" />
+          <circle cx="42" cy="16" r="3" fill="#FFFFFF" stroke="#292524" strokeWidth="1.6" />
+        </svg>
+      );
+    case 'crystal-pop': // Neon-magenta & cyan jagged crystal lollipop with lightning
+      return (
+        <svg width="52" height="52" viewBox="0 0 56 56" className="shrink-0">
+          <line x1="28" y1="34" x2="28" y2="50" stroke="#78350F" strokeWidth="4.5" strokeLinecap="round" />
+          <polygon points="28,6 42,18 36,36 20,36 14,18" fill="#E11D48" stroke="#292524" strokeWidth="2.6" strokeLinejoin="round" />
+          <polygon points="28,11 35,20 31,32 25,32 21,20" fill="#22D3EE" opacity="0.85" />
+          <path d="M42 10 L47 14 L43 17 L48 22" fill="none" stroke="#FACC15" strokeWidth="2.4" strokeLinecap="round" />
+        </svg>
+      );
+    default: // Enchanted Glow-Mushroom Feast platter
+      return (
+        <svg width="52" height="52" viewBox="0 0 56 56" className="shrink-0">
+          <ellipse cx="28" cy="44" rx="22" ry="7" fill="#FACC15" stroke="#292524" strokeWidth="2.4" />
+          <rect x="23" y="26" width="10" height="17" rx="4" fill="#FEF9C3" stroke="#292524" strokeWidth="2.2" />
+          <path d="M12 28 C12 12 44 12 44 28 Z" fill="#D946EF" stroke="#292524" strokeWidth="2.6" />
+          <circle cx="22" cy="20" r="3" fill="#FEF08A" />
+          <circle cx="33" cy="19" r="2.6" fill="#5EEAD4" />
+          <circle cx="28" cy="24" r="2.2" fill="#FFFFFF" />
+          <path d="M12 12 L14 8 L16 12 L20 14 L16 16 L14 20 L12 16 L8 14 Z" fill="#FEF08A" stroke="#292524" strokeWidth="1.2" />
+        </svg>
+      );
+  }
+}
 
 const LIQUIDS = [
   { id: 'strawberry', name: 'Strawberry Dew', color: '#FB7185', bg: 'bg-rose-200' },
@@ -174,8 +258,11 @@ export default function TrainingZone({
     const nextEvo = getBushtitEvolution(nextEnergy, profile?.plumage || 'classic-grey');
     const didEvolve = nextEvo.tier > currentEvo.tier;
 
-    if (didEvolve) {
+    if (didEvolve || pack.id === 'enchanted-feast') {
       soundEngine.playLevelUpCeremony();
+    } else if (pack.luckyCoins) {
+      soundEngine.playCoin();
+      soundEngine.playSuccess();
     } else {
       soundEngine.playChirp();
       soundEngine.playSuccess();
@@ -186,7 +273,7 @@ export default function TrainingZone({
       type: 'success',
       text: didEvolve
         ? `⚡ EVOLVED TO ${nextEvo.formLabel.toUpperCase()}: ${nextEvo.title}!! Powerful new wings unlocked! (+${pack.energy}⚡, +${pack.xp} XP)`
-        : `${pack.emoji} ${pack.reaction} (+${pack.energy}⚡ Energy, +${pack.xp} XP!)`,
+        : `${pack.reaction} (+${pack.energy}⚡, +${pack.xp} XP)`,
     });
   };
 
@@ -594,30 +681,45 @@ export default function TrainingZone({
                       isOut ? 'bg-stone-200 opacity-75' : pack.color
                     }`}
                   >
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="text-3xl">{pack.emoji}</span>
-                      <span
-                        className={`border-2 border-stone-800 rounded-full px-3 py-0.5 text-sm font-extrabold ${
-                          isOut
-                            ? 'bg-rose-200 text-rose-900'
-                            : isFreePack
-                              ? 'bg-emerald-200 text-stone-900'
-                              : 'bg-white text-stone-900'
-                        }`}
-                      >
-                        {isFreePack ? `${freeFoodLeft}/15 Left` : `${pack.cost} Coins`}
-                      </span>
+                    <div className="flex items-start justify-between gap-2">
+                      <FoodPackArt id={pack.id} />
+                      <div className="flex flex-col items-end gap-1">
+                        <span
+                          className={`border-2 border-stone-800 rounded-full px-3 py-0.5 text-sm font-extrabold ${
+                            isOut
+                              ? 'bg-rose-200 text-rose-900'
+                              : isFreePack
+                                ? 'bg-emerald-200 text-stone-900'
+                                : 'bg-white text-stone-900'
+                          }`}
+                        >
+                          {isFreePack ? `${freeFoodLeft}/15 Left` : `${pack.cost} Coins`}
+                        </span>
+                        <span className="text-[11px] font-extrabold text-stone-700 bg-white/80 border border-stone-800 rounded-md px-2 py-0.5">
+                          {pack.tag}
+                        </span>
+                      </div>
                     </div>
                     <p className="font-display text-lg font-bold text-stone-900 leading-tight">
                       {pack.name}
                     </p>
                     <div className="flex flex-wrap gap-1.5 text-xs font-extrabold">
                       <span className="bg-white border border-stone-800 rounded-lg px-2 py-0.5 text-rose-700">
-                        +{pack.energy}⚡ Energy
+                        +{pack.energy}⚡
                       </span>
                       <span className="bg-white border border-stone-800 rounded-lg px-2 py-0.5 text-emerald-800">
                         +{pack.xp} XP
                       </span>
+                      {pack.luckyCoins && (
+                        <span className="bg-amber-200 border border-stone-800 rounded-lg px-2 py-0.5 text-stone-900">
+                          +Pearl &amp; Coins!
+                        </span>
+                      )}
+                      {pack.refillCrumbs && (
+                        <span className="bg-emerald-200 border border-stone-800 rounded-lg px-2 py-0.5 text-stone-900">
+                          +{pack.refillCrumbs} Crumbs!
+                        </span>
+                      )}
                     </div>
                   </button>
                 );

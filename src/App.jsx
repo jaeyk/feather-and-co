@@ -21,6 +21,8 @@ import {
   STUDIO_LEVELS,
   ROOM_META,
   FRIENDS_AND_ENEMIES,
+  REUNION_LEVEL_DATA,
+  getAllChallengeKeys,
   getLevelForXp,
 } from './data/progressionData';
 import BushtitCreator, { BushtitAvatar, getBushtitEvolution } from './components/BushtitCreator';
@@ -31,6 +33,7 @@ import WebtoonCutsceneModal from './components/WebtoonCutsceneModal';
 import NeighborhoodMap from './components/NeighborhoodMap';
 import TimesTableDojo from './components/TimesTableDojo';
 import TrainingZone from './components/TrainingZone';
+import CelebrationTraderModal from './components/CelebrationTraderModal';
 
 const STORAGE_KEY = 'feather_and_co_studio_v1';
 
@@ -45,6 +48,11 @@ const DEFAULT_STATE = {
   masteredFacts: {},
   bushtitEnergy: 40,
   freeFoodLeft: 12,
+  unlockedAccessories: [],
+  unlockedAbilities: [],
+  skipsLeft: 0,
+  skipsEarnedTotal: 0,
+  foundBestFriend: false,
   tradeCount: 0,
   seenCutsceneLevel: -1,
 };
@@ -61,6 +69,12 @@ function loadSavedState() {
       producePantry: Array.isArray(parsed.producePantry)
         ? parsed.producePantry
         : DEFAULT_STATE.producePantry,
+      unlockedAccessories: Array.isArray(parsed.unlockedAccessories)
+        ? parsed.unlockedAccessories
+        : [],
+      unlockedAbilities: Array.isArray(parsed.unlockedAbilities)
+        ? parsed.unlockedAbilities
+        : [],
       completedChallenges:
         parsed.completedChallenges && typeof parsed.completedChallenges === 'object'
           ? parsed.completedChallenges
@@ -78,15 +92,18 @@ function loadSavedState() {
 export default function App() {
   const [gameState, setGameState] = useState(loadSavedState);
   const [activeRoom, setActiveRoom] = useState('quarry');
+  const [selectedLevel, setSelectedLevel] = useState(null);
   const [showEditBird, setShowEditBird] = useState(false);
   const [cutsceneModal, setCutsceneModal] = useState({
     open: false,
     level: 0,
     isLevelUp: false,
+    isReunion: false,
   });
   const [showcaseTab, setShowcaseTab] = useState('roadmap');
   const [justSaved, setJustSaved] = useState(false);
   const [showResetConfirm, setShowResetConfirm] = useState(false);
+  const [showTraderModal, setShowTraderModal] = useState(false);
   const [musicOn, setMusicOn] = useState(() => soundEngine.musicEnabled);
   const [sfxOn, setSfxOn] = useState(() => soundEngine.sfxEnabled);
 
@@ -126,18 +143,47 @@ export default function App() {
     }
   }, [gameState]);
 
-  const currentLevelData = STUDIO_LEVELS[gameState.level] || STUDIO_LEVELS[0];
+  const highestLevelData = STUDIO_LEVELS[gameState.level] || STUDIO_LEVELS[0];
+  const activeLevelIndex =
+    selectedLevel !== null && selectedLevel <= gameState.level
+      ? selectedLevel
+      : gameState.level;
+  const currentLevelData = STUDIO_LEVELS[activeLevelIndex] || STUDIO_LEVELS[0];
   const nextLevelData = STUDIO_LEVELS[gameState.level + 1] || null;
 
   useEffect(() => {
     if (gameState.profile && gameState.level > gameState.seenCutsceneLevel) {
+      setSelectedLevel(null);
       setCutsceneModal({
         open: true,
         level: gameState.level,
         isLevelUp: gameState.level > 0,
+        isReunion: false,
       });
     }
   }, [gameState.profile, gameState.level, gameState.seenCutsceneLevel]);
+
+  // Trigger Grand Reunion Ceremony when ALL challenges across all 12 levels are completed!
+  useEffect(() => {
+    if (!gameState.profile || gameState.foundBestFriend) return;
+    const allKeys = getAllChallengeKeys();
+    const allDone = allKeys.every((k) => Boolean(gameState.completedChallenges[k]));
+    if (allDone) {
+      setGameState((prev) => ({
+        ...prev,
+        foundBestFriend: true,
+        craftedJewelry: prev.craftedJewelry.includes('Best Friends Forever Crown')
+          ? prev.craftedJewelry
+          : ['Best Friends Forever Crown', ...prev.craftedJewelry],
+      }));
+      setCutsceneModal({
+        open: true,
+        level: 99,
+        isLevelUp: true,
+        isReunion: true,
+      });
+    }
+  }, [gameState.profile, gameState.completedChallenges, gameState.foundBestFriend]);
 
   useEffect(() => {
     if (
@@ -149,8 +195,8 @@ export default function App() {
     }
   }, [currentLevelData, activeRoom]);
 
-  const xpFloor = currentLevelData.xpRequired;
-  const xpCeiling = nextLevelData ? nextLevelData.xpRequired : currentLevelData.nextXp;
+  const xpFloor = highestLevelData.xpRequired;
+  const xpCeiling = nextLevelData ? nextLevelData.xpRequired : highestLevelData.nextXp;
   const xpPercent = nextLevelData
     ? Math.min(100, Math.max(0, Math.round(((gameState.xp - xpFloor) / (xpCeiling - xpFloor)) * 100)))
     : 100;
@@ -161,16 +207,29 @@ export default function App() {
   };
 
   const handleCloseCutscene = () => {
+    const closingLevel = cutsceneModal.level;
+    const wasReunion = cutsceneModal.isReunion;
+    const wasLevelUp = cutsceneModal.isLevelUp;
     setCutsceneModal((prev) => ({ ...prev, open: false }));
-    setGameState((prev) => ({
-      ...prev,
-      seenCutsceneLevel: Math.max(prev.seenCutsceneLevel, cutsceneModal.level),
-    }));
+    if (!wasReunion) {
+      setGameState((prev) => ({
+        ...prev,
+        seenCutsceneLevel: Math.max(prev.seenCutsceneLevel, closingLevel),
+      }));
+    }
+    // Pipwick the Celebration Trader visits right after every Level-Up Celebration!
+    if (wasLevelUp && !wasReunion) {
+      setShowTraderModal(true);
+    }
   };
 
   const handleRoomReward = (roomKey, { xp = 0, coins = 0, item = null }) => {
-    const challengeKey = `${gameState.level}-${roomKey}`;
+    const challengeKey = `${activeLevelIndex}-${roomKey}`;
     setGameState((prev) => {
+      const hasCoinMagnet = prev.unlockedAbilities.includes('coin-magnet');
+      const hasEnergySurge = prev.unlockedAbilities.includes('energy-surge');
+      const bonusCoins = hasCoinMagnet ? 5 : 0;
+      const bonusEnergy = hasEnergySurge ? 15 : 5;
       const nextXp = prev.xp + xp;
       const computedLevel = getLevelForXp(nextXp);
       const nextJewelry =
@@ -194,7 +253,8 @@ export default function App() {
         ...prev,
         xp: nextXp,
         level: computedLevel,
-        coins: Math.max(0, prev.coins + coins),
+        coins: Math.max(0, prev.coins + coins + bonusCoins),
+        bushtitEnergy: Math.min(300, (prev.bushtitEnergy ?? 40) + bonusEnergy),
         freeFoodLeft: Math.min(15, (prev.freeFoodLeft ?? 12) + 1),
         craftedJewelry: nextJewelry,
         producePantry: nextProduce,
@@ -203,6 +263,82 @@ export default function App() {
           [challengeKey]: true,
         },
       };
+    });
+  };
+
+  const handleUseSkip = (roomKey, { xp = 0, coins = 0, item = null }) => {
+    if ((gameState.skipsLeft ?? 0) <= 0) return;
+    const challengeKey = `${activeLevelIndex}-${roomKey}`;
+    setGameState((prev) => {
+      if ((prev.skipsLeft ?? 0) <= 0) return prev;
+      const nextXp = prev.xp + xp;
+      const computedLevel = getLevelForXp(nextXp);
+      const nextJewelry =
+        item && !prev.craftedJewelry.includes(item)
+          ? [item, ...prev.craftedJewelry]
+          : prev.craftedJewelry;
+      return {
+        ...prev,
+        xp: nextXp,
+        level: computedLevel,
+        coins: prev.coins + coins,
+        skipsLeft: prev.skipsLeft - 1,
+        craftedJewelry: nextJewelry,
+        completedChallenges: {
+          ...prev.completedChallenges,
+          [challengeKey]: true,
+        },
+      };
+    });
+  };
+
+  const handleTraderOffer = ({ offer, payWith }) => {
+    setGameState((prev) => {
+      const nextFood =
+        payWith === 'food'
+          ? Math.max(0, (prev.freeFoodLeft ?? 12) - offer.foodCost)
+          : prev.freeFoodLeft ?? 12;
+      const nextCoins =
+        payWith === 'coins'
+          ? Math.max(0, prev.coins - offer.coinCost)
+          : prev.coins;
+
+      if (offer.kind === 'accessory') {
+        const nextAccessories = prev.unlockedAccessories.includes(offer.itemId)
+          ? prev.unlockedAccessories
+          : [...prev.unlockedAccessories, offer.itemId];
+        return {
+          ...prev,
+          freeFoodLeft: nextFood,
+          coins: nextCoins,
+          unlockedAccessories: nextAccessories,
+          profile: prev.profile ? { ...prev.profile, gear: offer.itemId } : prev.profile,
+        };
+      }
+
+      if (offer.kind === 'ability') {
+        const nextAbilities = prev.unlockedAbilities.includes(offer.itemId)
+          ? prev.unlockedAbilities
+          : [...prev.unlockedAbilities, offer.itemId];
+        return {
+          ...prev,
+          freeFoodLeft: nextFood,
+          coins: nextCoins,
+          unlockedAbilities: nextAbilities,
+        };
+      }
+
+      if (offer.kind === 'skip' && (prev.skipsEarnedTotal ?? 0) < 3) {
+        return {
+          ...prev,
+          freeFoodLeft: nextFood,
+          coins: nextCoins,
+          skipsLeft: (prev.skipsLeft ?? 0) + 1,
+          skipsEarnedTotal: (prev.skipsEarnedTotal ?? 0) + 1,
+        };
+      }
+
+      return prev;
     });
   };
 
@@ -238,6 +374,8 @@ export default function App() {
 
   const handleTimesTableSolved = ({ factKey, xp = 10, coins = 5, item = null }) => {
     setGameState((prev) => {
+      const bonusCoins = prev.unlockedAbilities.includes('coin-magnet') ? 5 : 0;
+      const bonusEnergy = prev.unlockedAbilities.includes('energy-surge') ? 10 : 0;
       const nextXp = prev.xp + xp;
       const computedLevel = getLevelForXp(nextXp);
       const nextJewelry =
@@ -249,7 +387,8 @@ export default function App() {
         ...prev,
         xp: nextXp,
         level: computedLevel,
-        coins: Math.max(0, prev.coins + coins),
+        coins: Math.max(0, prev.coins + coins + bonusCoins),
+        bushtitEnergy: Math.min(300, (prev.bushtitEnergy ?? 40) + bonusEnergy),
         freeFoodLeft: Math.min(15, (prev.freeFoodLeft ?? 12) + 1),
         craftedJewelry: nextJewelry,
         masteredFacts: {
@@ -267,17 +406,26 @@ export default function App() {
       const nextProduce = !prev.producePantry.includes(pack.name)
         ? [pack.name, ...prev.producePantry]
         : prev.producePantry;
+      const nextJewelry =
+        pack.luckyJewel && !prev.craftedJewelry.includes(pack.luckyJewel)
+          ? [pack.luckyJewel, ...prev.craftedJewelry]
+          : prev.craftedJewelry;
+      const currentFree = prev.freeFoodLeft ?? 12;
       const nextFreeFood =
         pack.cost === 0
-          ? Math.max(0, (prev.freeFoodLeft ?? 12) - 1)
-          : prev.freeFoodLeft ?? 12;
+          ? Math.max(0, currentFree - 1)
+          : pack.refillCrumbs
+            ? Math.min(15, currentFree + pack.refillCrumbs)
+            : currentFree;
+      const extraEnergy = prev.unlockedAbilities.includes('energy-surge') ? 10 : 0;
       return {
         ...prev,
         xp: nextXp,
         level: computedLevel,
-        coins: Math.max(0, prev.coins - pack.cost),
-        bushtitEnergy: Math.min(300, (prev.bushtitEnergy ?? 40) + pack.energy),
+        coins: Math.max(0, prev.coins - pack.cost + (pack.luckyCoins || 0)),
+        bushtitEnergy: Math.min(300, (prev.bushtitEnergy ?? 40) + pack.energy + extraEnergy),
         freeFoodLeft: nextFreeFood,
+        craftedJewelry: nextJewelry,
         producePantry: nextProduce,
       };
     });
@@ -407,10 +555,10 @@ export default function App() {
                   {gameState.profile.name}
                 </h1>
                 <span
-                  className={`${currentLevelData.badgeBg} border-2 border-stone-800 rounded-full px-3 py-0.5 text-sm font-extrabold text-stone-900 shadow-[2px_2px_0px_#292524]`}
+                  className={`${highestLevelData.badgeBg} border-2 border-stone-800 rounded-full px-3 py-0.5 text-sm font-extrabold text-stone-900 shadow-[2px_2px_0px_#292524]`}
                 >
                   {gameState.level === 0 ? 'Training' : `Lv.${gameState.level}`} •{' '}
-                  {currentLevelData.badge}
+                  {highestLevelData.badge}
                 </span>
                 <span className="bg-fuchsia-200 border-2 border-stone-800 rounded-full px-2.5 py-0.5 text-xs font-extrabold text-stone-900 shadow-[2px_2px_0px_#292524]">
                   ⚡ {getBushtitEvolution(gameState.bushtitEnergy ?? 40, gameState.profile.plumage).formLabel} ({gameState.bushtitEnergy ?? 40}⚡)
@@ -418,6 +566,18 @@ export default function App() {
               </div>
               <p className="text-sm font-bold text-stone-600 mt-1 truncate">
                 {currentLevelData.location}
+                {selectedLevel !== null && selectedLevel < gameState.level && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      soundEngine.playClick();
+                      setSelectedLevel(null);
+                    }}
+                    className="ml-2 inline-block bg-amber-200 border border-stone-800 rounded-full px-2 py-0.5 text-xs font-extrabold text-stone-900 cursor-pointer"
+                  >
+                    Visiting Lv.{selectedLevel} • Back to Lv.{gameState.level}
+                  </button>
+                )}
               </p>
             </div>
           </div>
@@ -546,7 +706,7 @@ export default function App() {
                   )
                 : room.id === 'training'
                   ? false
-                  : Boolean(gameState.completedChallenges[`${gameState.level}-${room.id}`]);
+                  : Boolean(gameState.completedChallenges[`${activeLevelIndex}-${room.id}`]);
 
             return (
               <button
@@ -590,8 +750,10 @@ export default function App() {
             <QuarryRoom
               levelData={currentLevelData}
               completedThisLevel={Boolean(
-                gameState.completedChallenges[`${gameState.level}-quarry`]
+                gameState.completedChallenges[`${activeLevelIndex}-quarry`]
               )}
+              skipsLeft={gameState.skipsLeft ?? 0}
+              onUseSkip={(reward) => handleUseSkip('quarry', reward)}
               onComplete={(reward) => handleRoomReward('quarry', reward)}
             />
           )}
@@ -600,8 +762,10 @@ export default function App() {
             <PaintJar
               levelData={currentLevelData}
               completedThisLevel={Boolean(
-                gameState.completedChallenges[`${gameState.level}-lab`]
+                gameState.completedChallenges[`${activeLevelIndex}-lab`]
               )}
+              skipsLeft={gameState.skipsLeft ?? 0}
+              onUseSkip={(reward) => handleUseSkip('lab', reward)}
               onComplete={(reward) => handleRoomReward('lab', reward)}
             />
           )}
@@ -613,8 +777,10 @@ export default function App() {
               craftedJewelry={gameState.craftedJewelry}
               producePantry={gameState.producePantry}
               completedThisLevel={Boolean(
-                gameState.completedChallenges[`${gameState.level}-market`]
+                gameState.completedChallenges[`${activeLevelIndex}-market`]
               )}
+              skipsLeft={gameState.skipsLeft ?? 0}
+              onUseSkip={(reward) => handleUseSkip('market', reward)}
               onComplete={(reward) => handleRoomReward('market', reward)}
               onBushtitTrade={handleBushtitTrade}
             />
@@ -781,13 +947,29 @@ export default function App() {
             {showcaseTab === 'roadmap' && (
               <NeighborhoodMap
                 currentLevel={gameState.level}
+                activeLevel={activeLevelIndex}
                 profile={gameState.profile}
                 energy={gameState.bushtitEnergy ?? 40}
+                completedChallenges={gameState.completedChallenges}
+                foundBestFriend={Boolean(gameState.foundBestFriend)}
+                onTravelToLevel={(lvl) => {
+                  setSelectedLevel(lvl === gameState.level ? null : lvl);
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
                 onSelectStoryLevel={(lvl) =>
                   setCutsceneModal({
                     open: true,
                     level: lvl,
                     isLevelUp: false,
+                    isReunion: false,
+                  })
+                }
+                onReplayReunion={() =>
+                  setCutsceneModal({
+                    open: true,
+                    level: 99,
+                    isLevelUp: true,
+                    isReunion: true,
                   })
                 }
               />
@@ -815,6 +997,7 @@ export default function App() {
               profile={gameState.profile}
               currentLevel={gameState.level}
               currentEnergy={gameState.bushtitEnergy ?? 40}
+              unlockedAccessories={gameState.unlockedAccessories}
               onSave={handleSaveProfile}
               isModal
               onClose={() => setShowEditBird(false)}
@@ -862,10 +1045,29 @@ export default function App() {
         </div>
       )}
 
-      {/* Automatic 3-Panel Webtoon Level-Up Cutscene */}
+      {/* Pipwick the Traveling Celebration Trader (arrives after every Level-Up Celebration!) */}
+      {showTraderModal && (
+        <CelebrationTraderModal
+          profile={gameState.profile}
+          foodPacks={gameState.freeFoodLeft ?? 12}
+          coins={gameState.coins}
+          unlockedAccessories={gameState.unlockedAccessories}
+          unlockedAbilities={gameState.unlockedAbilities}
+          skipsLeft={gameState.skipsLeft ?? 0}
+          skipsEarnedTotal={gameState.skipsEarnedTotal ?? 0}
+          onTradeOffer={handleTraderOffer}
+          onClose={() => setShowTraderModal(false)}
+        />
+      )}
+
+      {/* Automatic 3-Panel Webtoon Level-Up & Grand Reunion Ceremony */}
       {cutsceneModal.open && (
         <WebtoonCutsceneModal
-          levelData={STUDIO_LEVELS[cutsceneModal.level]}
+          levelData={
+            cutsceneModal.isReunion
+              ? REUNION_LEVEL_DATA
+              : STUDIO_LEVELS[cutsceneModal.level]
+          }
           profile={gameState.profile}
           energy={gameState.bushtitEnergy ?? 40}
           isLevelUp={cutsceneModal.isLevelUp}

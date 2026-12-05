@@ -778,6 +778,83 @@ export function BushtitAvatar({
           />
         </g>
       )}
+
+      {/* Trader Accessory 1: Starlight Scarf */}
+      {gearId === 'scarf' && (
+        <g>
+          <path
+            d="M40 72 Q62 80 86 72 L84 82 Q62 90 42 82 Z"
+            fill="#9333EA"
+            stroke="#292524"
+            strokeWidth="2.4"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M76 76 L94 94 L84 98 L70 82 Z"
+            fill="#A855F7"
+            stroke="#292524"
+            strokeWidth="2.3"
+            strokeLinejoin="round"
+          />
+          <circle cx="58" cy="80" r="2.5" fill="#FEF08A" />
+          <circle cx="82" cy="89" r="2.2" fill="#FEF08A" />
+        </g>
+      )}
+
+      {/* Trader Accessory 2: Star-Prism Shades */}
+      {gearId === 'shades' && (
+        <g>
+          <line x1="56" y1="53" x2="86" y2="50" stroke="#292524" strokeWidth="2.6" strokeLinecap="round" />
+          <polygon
+            points="52,42 55,49 63,50 57,55 59,63 52,58 45,63 47,55 41,50 49,49"
+            fill="#FACC15"
+            stroke="#292524"
+            strokeWidth="2.2"
+            strokeLinejoin="round"
+          />
+          <circle cx="52" cy="53" r="3" fill="#FFFFFF" opacity="0.55" />
+        </g>
+      )}
+
+      {/* Trader Accessory 3: Fairy Flower Crown */}
+      {gearId === 'flower-crown' && (
+        <g>
+          <path
+            d="M43 42 Q64 32 87 42"
+            fill="none"
+            stroke="#16A34A"
+            strokeWidth="4.5"
+            strokeLinecap="round"
+          />
+          <circle cx="49" cy="40" r="5.5" fill="#FB7185" stroke="#292524" strokeWidth="1.8" />
+          <circle cx="49" cy="40" r="2" fill="#FEF08A" />
+          <circle cx="64" cy="36" r="6" fill="#FDE047" stroke="#292524" strokeWidth="1.8" />
+          <circle cx="64" cy="36" r="2.2" fill="#F97316" />
+          <circle cx="79" cy="40" r="5.5" fill="#2DD4BF" stroke="#292524" strokeWidth="1.8" />
+          <circle cx="79" cy="40" r="2" fill="#FFFFFF" />
+        </g>
+      )}
+
+      {/* Trader Accessory 4: Hero Explorer Cape */}
+      {gearId === 'hero-cape' && (
+        <g>
+          <path
+            d="M74 66 Q106 60 124 88 Q104 98 84 94 Q78 80 74 66 Z"
+            fill="#EF4444"
+            stroke="#292524"
+            strokeWidth="2.6"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M44 70 Q64 78 82 68"
+            fill="none"
+            stroke="#FACC15"
+            strokeWidth="4.2"
+            strokeLinecap="round"
+          />
+          <circle cx="64" cy="74" r="4" fill="#FACC15" stroke="#292524" strokeWidth="2" />
+        </g>
+      )}
     </svg>
   );
 }
@@ -786,6 +863,7 @@ export default function BushtitCreator({
   profile,
   currentLevel = 0,
   currentEnergy = 40,
+  unlockedAccessories = [],
   onSave,
   isModal = false,
   onClose,
@@ -948,14 +1026,16 @@ export default function BushtitCreator({
             </div>
           </div>
 
-          {/* 3. Gear */}
+          {/* 3. Gear & Trader Accessories */}
           <div>
             <p className="text-base font-extrabold text-stone-800 mb-2">
-              3. Gear
+              3. Gear &amp; Accessories
             </p>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-2 gap-2.5 max-h-44 overflow-y-auto pr-1">
               {GEAR_OPTIONS.map((item) => {
-                const isUnlocked = currentLevel >= item.unlockLevel;
+                const isUnlocked = item.traderExclusive
+                  ? unlockedAccessories.includes(item.id)
+                  : currentLevel >= item.unlockLevel;
                 const isSelected = gear === item.id;
                 return (
                   <button
@@ -968,7 +1048,7 @@ export default function BushtitCreator({
                         soundEngine.playClick();
                       }
                     }}
-                    className={`rounded-xl border-2 border-stone-800 p-3.5 transition-all flex items-center justify-between gap-2 ${
+                    className={`rounded-xl border-2 border-stone-800 p-3 transition-all flex items-center justify-between gap-2 ${
                       !isUnlocked
                         ? 'bg-stone-200 text-stone-500 cursor-not-allowed'
                         : isSelected
@@ -976,15 +1056,16 @@ export default function BushtitCreator({
                           : 'bg-white hover:bg-teal-50 shadow-[2px_2px_0px_#292524] cursor-pointer'
                     }`}
                   >
-                    <span className="font-display font-bold text-base text-stone-900 text-left leading-tight">
+                    <span className="font-display font-bold text-sm text-stone-900 text-left leading-tight">
                       {item.name}
                     </span>
                     {!isUnlocked ? (
                       <span className="inline-flex items-center gap-1 text-xs font-extrabold bg-stone-300 border border-stone-700 rounded-full px-2 py-0.5 shrink-0">
-                        <Lock className="w-3.5 h-3.5" /> Lv.{item.unlockLevel}
+                        <Lock className="w-3.5 h-3.5" />{' '}
+                        {item.traderExclusive ? 'Trader' : `Lv.${item.unlockLevel}`}
                       </span>
                     ) : isSelected ? (
-                      <Check className="w-5 h-5 text-stone-900 shrink-0" />
+                      <Check className="w-4 h-4 text-stone-900 shrink-0" />
                     ) : null}
                   </button>
                 );

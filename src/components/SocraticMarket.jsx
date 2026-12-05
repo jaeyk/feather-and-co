@@ -10,6 +10,7 @@ import {
   ArrowLeftRight,
   Lock,
   Divide,
+  Feather,
 } from 'lucide-react';
 import { AllyAvatar } from './BirdAvatars';
 import { BushtitAvatar } from './BushtitCreator';
@@ -22,6 +23,8 @@ export default function SocraticMarket({
   craftedJewelry = [],
   producePantry = [],
   completedThisLevel,
+  skipsLeft = 0,
+  onUseSkip,
   onComplete,
   onBushtitTrade,
 }) {
@@ -294,6 +297,23 @@ export default function SocraticMarket({
                     <Coins className="w-6 h-6" />
                     Ring Up!
                   </button>
+                  {!isDivisionMode && !completedThisLevel && skipsLeft > 0 && onUseSkip && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        soundEngine.playChirp();
+                        soundEngine.playSuccess();
+                        onUseSkip({
+                          xp: chapterQuest.rewardXp,
+                          coins: chapterQuest.rewardCoins,
+                          item: chapterQuest.rewardItem,
+                        });
+                      }}
+                      className="webtoon-btn bg-emerald-200 hover:bg-emerald-100 text-stone-900 font-display font-bold text-base px-4 py-3.5 rounded-2xl inline-flex items-center justify-center gap-1.5 cursor-pointer"
+                    >
+                      <Feather className="w-5 h-5" /> Skip ({skipsLeft})
+                    </button>
+                  )}
                 </div>
               </form>
 

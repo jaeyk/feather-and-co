@@ -146,6 +146,114 @@ export const GEAR_OPTIONS = [
     unlockLevel: 4,
     description: 'Professor Pippin’s precision jeweler monocle for royal sunroom gems.',
   },
+  {
+    id: 'scarf',
+    name: 'Starlight Scarf',
+    unlockLevel: 99,
+    traderExclusive: true,
+    description: 'Cozy violet-and-gold traveler scarf from Pipwick the Celebration Trader!',
+  },
+  {
+    id: 'shades',
+    name: 'Star-Prism Shades',
+    unlockLevel: 99,
+    traderExclusive: true,
+    description: 'Cool golden star-shaped shades from Pipwick!',
+  },
+  {
+    id: 'flower-crown',
+    name: 'Fairy Flower Crown',
+    unlockLevel: 99,
+    traderExclusive: true,
+    description: 'Blooming enchanted forest blossoms from Pipwick!',
+  },
+  {
+    id: 'hero-cape',
+    name: 'Hero Explorer Cape',
+    unlockLevel: 99,
+    traderExclusive: true,
+    description: 'Billowing crimson-and-gold hero cape from Pipwick!',
+  },
+];
+
+export const CELEBRATION_TRADER_OFFERS = [
+  {
+    id: 'acc-scarf',
+    kind: 'accessory',
+    itemId: 'scarf',
+    name: 'Starlight Scarf',
+    foodCost: 3,
+    coinCost: 20,
+    badge: 'Accessory',
+    detail: 'Cozy violet-and-gold scarf for your Bushtit!',
+    bg: 'bg-purple-100',
+  },
+  {
+    id: 'acc-shades',
+    kind: 'accessory',
+    itemId: 'shades',
+    name: 'Star-Prism Shades',
+    foodCost: 4,
+    coinCost: 30,
+    badge: 'Accessory',
+    detail: 'Cool golden star shades worn on your Bushtit!',
+    bg: 'bg-amber-100',
+  },
+  {
+    id: 'acc-flower-crown',
+    kind: 'accessory',
+    itemId: 'flower-crown',
+    name: 'Fairy Flower Crown',
+    foodCost: 5,
+    coinCost: 40,
+    badge: 'Accessory',
+    detail: 'Magical forest flower wreath on your Bushtit’s head!',
+    bg: 'bg-rose-100',
+  },
+  {
+    id: 'acc-hero-cape',
+    kind: 'accessory',
+    itemId: 'hero-cape',
+    name: 'Hero Explorer Cape',
+    foodCost: 6,
+    coinCost: 50,
+    badge: 'Accessory',
+    detail: 'Billowing crimson hero cape behind your Bushtit!',
+    bg: 'bg-red-100',
+  },
+  {
+    id: 'ab-coin-magnet',
+    kind: 'ability',
+    itemId: 'coin-magnet',
+    name: 'Golden Coin Magnet',
+    foodCost: 4,
+    coinCost: 35,
+    badge: 'Ability',
+    detail: 'Earn +5 extra Acorn Coins on EVERY math challenge!',
+    bg: 'bg-yellow-100',
+  },
+  {
+    id: 'ab-energy-surge',
+    kind: 'ability',
+    itemId: 'energy-surge',
+    name: 'Starlight Energy Surge',
+    foodCost: 4,
+    coinCost: 35,
+    badge: 'Ability',
+    detail: 'Gain +10 extra ⚡ Energy on every challenge & snack!',
+    bg: 'bg-cyan-100',
+  },
+  {
+    id: 'skip-feather',
+    kind: 'skip',
+    itemId: 'skip',
+    name: 'Skip Feather (Max 3/Game)',
+    foodCost: 3,
+    coinCost: 25,
+    badge: 'Special Skip',
+    detail: 'Skip one tough Quarry, Lab, or Market challenge! Limit: 3 per game.',
+    bg: 'bg-emerald-100',
+  },
 ];
 
 export const ROOM_META = [
@@ -212,9 +320,9 @@ export const STUDIO_LEVELS = [
         speaker: 'Narrator',
         sfx: 'DRIP... DRIP...',
         bgGradient: 'from-amber-100 via-orange-50 to-stone-100',
-        caption: 'EPISODE 0 — A 4-INCH DREAM',
+        caption: 'EPISODE 0 — A LOST BEST FRIEND',
         dialogue:
-          'Inside a cracked terracotta planter in a quiet apartment courtyard, one tiny Bushtit hatches a giant studio dream.',
+          'Inside a cracked terracotta planter, a wild autumn gust swept your childhood best friend Clover far beyond the courtyard—all the way toward the Enchanted Forest!',
       },
       {
         panelNumber: 2,
@@ -234,7 +342,7 @@ export const STUDIO_LEVELS = [
         bgGradient: 'from-emerald-100 via-teal-50 to-amber-100',
         caption: 'FIRST CRYSTAL VEIN',
         dialogue:
-          '“Tiny quartz crystals and sleepy Glow-Germs! If I map out a neat square seam, I’m on my way to becoming the Top Bushtit!”',
+          '“If I complete every challenge across all 5 biomes and finish our map, I’ll find Clover at the Ancient Glow-Tree! Let’s start right here!”',
       },
     ],
     quarryChallenge: {
@@ -2181,6 +2289,55 @@ export const DIVISION_QUESTS = [
     ],
   },
 ];
+
+export const REUNION_LEVEL_DATA = {
+  level: 99,
+  badge: 'Reunited with Clover!',
+  title: 'Grand Finale: Best Friends Forever',
+  location: 'Ancient Glow-Tree Heart',
+  allyName: 'Clover (Your Best Friend!)',
+  starterGear: 'Best Friends Forever Crown',
+  comicPanels: [
+    {
+      panelNumber: 1,
+      scene: 'reunion-search',
+      speaker: 'Narrator',
+      sfx: 'FLUTTER!',
+      bgGradient: 'from-indigo-200 via-fuchsia-100 to-amber-100',
+      caption: 'ALL CHALLENGES COMPLETE!',
+      dialogue:
+        'After conquering every crystal seam, glowing potion, and market puzzle across all 5 biomes, the starlight leaves of the Ancient Glow-Tree part open...',
+    },
+    {
+      panelNumber: 2,
+      scene: 'reunion-hug',
+      speaker: 'Clover',
+      sfx: 'TSEE-TSEE!!',
+      bgGradient: 'from-amber-200 via-rose-100 to-fuchsia-200',
+      caption: 'BEST FRIENDS REUNITED!',
+      dialogue:
+        '“YOU FOUND ME!! You crossed the Courtyard, Oak Grove, Willow Creek, Pine Ridge, and the Enchanted Forest just for me! I missed you so much!”',
+    },
+    {
+      panelNumber: 3,
+      scene: 'reunion-party',
+      speaker: 'Explorer',
+      sfx: 'FOREVER!!',
+      bgGradient: 'from-emerald-200 via-yellow-100 to-fuchsia-200',
+      caption: 'BEST FRIENDS FOREVER!',
+      dialogue:
+        '“We made so many friends along the way—and now our whole Bushtit flock is together under the Ancient Glow-Tree!”',
+    },
+  ],
+};
+
+export function getLevelChallengeKeys(levelObj) {
+  return levelObj.unlockedRooms.map((roomId) => `${levelObj.level}-${roomId}`);
+}
+
+export function getAllChallengeKeys() {
+  return STUDIO_LEVELS.flatMap((lvl) => getLevelChallengeKeys(lvl));
+}
 
 export function getLevelForXp(xp) {
   let current = 0;

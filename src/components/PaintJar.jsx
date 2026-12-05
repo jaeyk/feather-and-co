@@ -7,6 +7,7 @@ import {
   Sparkles,
   Lightbulb,
   CheckCircle2,
+  Feather,
 } from 'lucide-react';
 import { AllyAvatar } from './BirdAvatars';
 import { soundEngine } from '../utils/soundEngine';
@@ -47,6 +48,8 @@ function GlowGermSprite({ name, delay = '0s', left = '50%', top = '50%' }) {
 export default function PaintJar({
   levelData,
   completedThisLevel,
+  skipsLeft = 0,
+  onUseSkip,
   onComplete,
 }) {
   const recipe = levelData.labRecipe;
@@ -447,14 +450,33 @@ export default function PaintJar({
           </div>
         )}
 
-        <button
-          type="button"
-          onClick={handleBrew}
-          className="webtoon-btn w-full mt-4 bg-teal-400 hover:bg-teal-300 text-stone-900 font-display font-bold text-xl py-3.5 px-6 rounded-2xl flex items-center justify-center gap-2 cursor-pointer"
-        >
-          <FlaskConical className="w-6 h-6" />
-          {completedThisLevel ? 'Brew Bonus Glaze!' : 'Brew Glaze!'}
-        </button>
+        <div className="w-full mt-4 flex flex-col sm:flex-row gap-2.5">
+          <button
+            type="button"
+            onClick={handleBrew}
+            className="webtoon-btn flex-1 bg-teal-400 hover:bg-teal-300 text-stone-900 font-display font-bold text-xl py-3.5 px-6 rounded-2xl flex items-center justify-center gap-2 cursor-pointer"
+          >
+            <FlaskConical className="w-6 h-6" />
+            {completedThisLevel ? 'Brew Bonus Glaze!' : 'Brew Glaze!'}
+          </button>
+          {!completedThisLevel && skipsLeft > 0 && onUseSkip && (
+            <button
+              type="button"
+              onClick={() => {
+                soundEngine.playChirp();
+                soundEngine.playSuccess();
+                onUseSkip({
+                  xp: recipe.rewardXp,
+                  coins: recipe.rewardCoins,
+                  item: recipe.rewardItem,
+                });
+              }}
+              className="webtoon-btn bg-emerald-200 hover:bg-emerald-100 text-stone-900 font-display font-bold text-base py-3.5 px-4 rounded-2xl inline-flex items-center justify-center gap-1.5 cursor-pointer"
+            >
+              <Feather className="w-5 h-5" /> Skip ({skipsLeft})
+            </button>
+          )}
+        </div>
       </div>
     </div>
   );

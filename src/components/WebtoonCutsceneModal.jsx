@@ -16,7 +16,9 @@ const CONFETTI_PIECES = [
 ];
 
 function PanelArtwork({ scene, speaker, profile, energy = 40 }) {
+  const isReunionScene = scene?.startsWith('reunion-');
   const showExplorer =
+    isReunionScene ||
     speaker === 'Explorer' ||
     speaker === 'Narrator' ||
     scene === 'planter' ||
@@ -29,7 +31,8 @@ function PanelArtwork({ scene, speaker, profile, energy = 40 }) {
     scene === 'window' ||
     scene === 'gallery';
 
-  const showAlly = speaker !== 'Explorer' && speaker !== 'Narrator';
+  const showClover = speaker === 'Clover' || scene === 'reunion-hug' || scene === 'reunion-party';
+  const showAlly = !showClover && speaker !== 'Explorer' && speaker !== 'Narrator';
 
   return (
     <div className="flex items-center justify-center gap-4 py-2">
@@ -40,9 +43,26 @@ function PanelArtwork({ scene, speaker, profile, energy = 40 }) {
             gearId={profile?.gear || 'none'}
             energy={energy}
             size={104}
-            mood={scene === 'gallery' || scene === 'market-open' ? 'excited' : 'happy'}
+            mood={isReunionScene || scene === 'gallery' || scene === 'market-open' ? 'excited' : 'happy'}
           />
         </div>
+      )}
+
+      {showClover && (
+        <>
+          <span className="text-3xl animate-bounce" aria-hidden="true">
+            💛
+          </span>
+          <div className="animate-gentle-bob" style={{ animationDelay: '0.35s' }}>
+            <BushtitAvatar
+              plumageId="sunflower"
+              gearId="beret"
+              energy={220}
+              size={104}
+              mood="excited"
+            />
+          </div>
+        </>
       )}
 
       {showAlly && (
@@ -264,7 +284,9 @@ export default function WebtoonCutsceneModal({
                   <p className="text-sm font-extrabold text-amber-800 mb-1">
                     {panel.speaker === 'Explorer'
                       ? profile?.name || 'Your Bushtit'
-                      : panel.speaker}
+                      : panel.speaker === 'Clover'
+                        ? 'Clover (Your Lost Best Friend!)'
+                        : panel.speaker}
                   </p>
                   <p className="text-base sm:text-lg font-bold text-stone-900 leading-relaxed">
                     {panel.dialogue}

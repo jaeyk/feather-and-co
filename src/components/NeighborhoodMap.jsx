@@ -1,6 +1,10 @@
 import React from 'react';
-import { Lock, Compass, BookOpen, Heart, Trees, Sparkles } from 'lucide-react';
-import { STUDIO_LEVELS } from '../data/progressionData';
+import { Lock, Compass, BookOpen, Heart, Trees, Sparkles, CheckCircle2 } from 'lucide-react';
+import {
+  STUDIO_LEVELS,
+  getLevelChallengeKeys,
+  getAllChallengeKeys,
+} from '../data/progressionData';
 import { BushtitAvatar } from './BushtitCreator';
 import { AllyAvatar } from './BirdAvatars';
 import { soundEngine } from '../utils/soundEngine';
@@ -420,17 +424,90 @@ function LandmarkIcon({ level, unlocked }) {
 
 export default function NeighborhoodMap({
   currentLevel = 0,
+  activeLevel = 0,
   profile,
   energy = 40,
+  completedChallenges = {},
+  foundBestFriend = false,
+  onTravelToLevel,
   onSelectStoryLevel,
+  onReplayReunion,
 }) {
   const discoveredCount = Math.min(STUDIO_LEVELS.length, currentLevel + 1);
   const totalSpots = STUDIO_LEVELS.length;
   const percentComplete = Math.round((discoveredCount / totalSpots) * 100);
-  const currentNode = MAP_NODES[currentLevel] || MAP_NODES[0];
+  const currentNode = MAP_NODES[activeLevel] || MAP_NODES[currentLevel] || MAP_NODES[0];
+
+  const allChallengeKeys = getAllChallengeKeys();
+  const clearedChallengeCount = allChallengeKeys.filter((k) =>
+    Boolean(completedChallenges[k])
+  ).length;
+  const cloverPercent = Math.round((clearedChallengeCount / allChallengeKeys.length) * 100);
 
   return (
     <div className="space-y-4">
+      {/* Main Story Quest Banner: Find Your Lost Best Friend Clover! */}
+      <div
+        className={`rounded-3xl border-[3px] border-stone-800 p-4 shadow-[4px_4px_0px_#292524] flex flex-col sm:flex-row items-center justify-between gap-4 ${
+          foundBestFriend
+            ? 'bg-gradient-to-r from-amber-200 via-rose-100 to-fuchsia-200'
+            : 'bg-gradient-to-r from-indigo-100 via-fuchsia-50 to-amber-100'
+        }`}
+      >
+        <div className="flex items-center gap-3.5">
+          <div className={foundBestFriend ? 'animate-gentle-bob' : 'opacity-80'}>
+            <BushtitAvatar
+              plumageId="sunflower"
+              gearId="beret"
+              energy={foundBestFriend ? 220 : 40}
+              size={64}
+              mood={foundBestFriend ? 'excited' : 'happy'}
+            />
+          </div>
+          <div>
+            <p className="text-xs font-extrabold uppercase tracking-wider text-purple-900">
+              {foundBestFriend ? 'GRAND QUEST COMPLETE!' : 'ULTIMATE QUEST • FIND YOUR LOST BEST FRIEND'}
+            </p>
+            <h4 className="font-display text-lg sm:text-xl font-bold text-stone-900 leading-tight">
+              {foundBestFriend
+                ? `Reunited with Clover at the Ancient Glow-Tree! 💛`
+                : `Find Clover at the Ancient Glow-Tree!`}
+            </h4>
+            <p className="text-xs sm:text-sm font-bold text-stone-700 mt-0.5">
+              {foundBestFriend
+                ? `All ${allChallengeKeys.length}/${allChallengeKeys.length} biome challenges conquered!`
+                : `Complete all challenges across every biome: ${clearedChallengeCount} / ${allChallengeKeys.length} (${cloverPercent}%)`}
+            </p>
+          </div>
+        </div>
+
+        <div className="w-full sm:w-52 space-y-1.5">
+          {foundBestFriend ? (
+            <button
+              type="button"
+              onClick={() => {
+                soundEngine.playClick();
+                onReplayReunion?.();
+              }}
+              className="webtoon-btn w-full bg-amber-300 hover:bg-amber-200 text-stone-900 font-display font-bold text-sm py-2.5 px-4 rounded-xl cursor-pointer"
+            >
+              💛 Replay Reunion Story
+            </button>
+          ) : (
+            <>
+              <div className="w-full h-3.5 bg-white rounded-full border-2 border-stone-800 overflow-hidden">
+                <div
+                  style={{ width: `${cloverPercent}%` }}
+                  className="h-full bg-gradient-to-r from-amber-400 via-rose-400 to-fuchsia-500 transition-all duration-500"
+                />
+              </div>
+              <p className="text-xs font-extrabold text-stone-700 text-center">
+                Tap any unlocked spot below to travel &amp; finish challenges!
+              </p>
+            </>
+          )}
+        </div>
+      </div>
       {/* Map & Biomes Header */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2.5">
@@ -649,7 +726,11 @@ export default function NeighborhoodMap({
           {/* 12 Interactive Landmark Nodes */}
           {MAP_NODES.map((node) => {
             const unlocked = currentLevel >= node.level;
-            const isCurrent = currentLevel === node.level;
+            const isCurrent = activeLevel === node.level;
+            const lvlObj = STUDIO_LEVELS[node.level];
+            const lvlKeys = getLevelChallengeKeys(lvlObj);
+            const lvlDone = lvlKeys.filter((k) => Boolean(completedChallenges[k])).length;
+            const allSpotDone = lvlDone === lvlKeys.length;
 
             return (
               <g
@@ -658,7 +739,7 @@ export default function NeighborhoodMap({
                 onClick={() => {
                   if (unlocked) {
                     soundEngine.playClick();
-                    onSelectStoryLevel?.(node.level);
+                    onTravelToLevel?.(node.level);
                   }
                 }}
                 className={unlocked ? 'cursor-pointer' : 'cursor-default'}
@@ -681,11 +762,20 @@ export default function NeighborhoodMap({
                   cy="0"
                   r="23"
                   fill={unlocked ? node.fill : '#F5F5F4'}
-                  stroke="#292524"
-                  strokeWidth="2.8"
+                  stroke={allSpotDone ? '#059669' : '#292524'}
+                  strokeWidth={allSpotDone ? '3.5' : '2.8'}
                 />
 
                 <LandmarkIcon level={node.level} unlocked={unlocked} />
+
+                {unlocked && allSpotDone && (
+                  <g transform="translate(17, -17)">
+                    <circle cx="0" cy="0" r="9" fill="#34D399" stroke="#292524" strokeWidth="2" />
+                    <text x="0" y="3.5" textAnchor="middle" fontSize="11" fontWeight="900" fill="#292524">
+                      ★
+                    </text>
+                  </g>
+                )}
 
                 <g transform="translate(0, 35)">
                   <rect
@@ -715,44 +805,72 @@ export default function NeighborhoodMap({
         </svg>
       </div>
 
-      {/* Discovered Spots + Friends Joined Cards */}
+      {/* Discovered Spots + Friends Joined Cards (Click to Travel & Finish Challenges!) */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
         {MAP_NODES.map((node) => {
           const unlocked = currentLevel >= node.level;
+          const isHere = activeLevel === node.level;
           const levelInfo = STUDIO_LEVELS[node.level];
+          const lvlKeys = getLevelChallengeKeys(levelInfo);
+          const lvlDone = lvlKeys.filter((k) => Boolean(completedChallenges[k])).length;
+          const allSpotDone = lvlDone === lvlKeys.length;
+
           return (
-            <button
+            <div
               key={node.level}
-              type="button"
-              disabled={!unlocked}
-              onClick={() => {
-                if (unlocked) {
-                  soundEngine.playClick();
-                  onSelectStoryLevel?.(node.level);
-                }
-              }}
-              className={`text-left rounded-2xl border-2 border-stone-800 p-2.5 flex items-center gap-2.5 transition-all ${
-                unlocked
-                  ? 'bg-white hover:bg-amber-50 shadow-[2px_2px_0px_#292524] cursor-pointer'
-                  : 'bg-stone-100 text-stone-500 cursor-not-allowed opacity-75'
+              className={`rounded-2xl border-2 border-stone-800 p-2.5 flex items-center gap-2 transition-all ${
+                !unlocked
+                  ? 'bg-stone-100 text-stone-500 opacity-75'
+                  : isHere
+                    ? 'bg-amber-200 shadow-[3px_3px_0px_#292524]'
+                    : allSpotDone
+                      ? 'bg-emerald-50 shadow-[2px_2px_0px_#292524]'
+                      : 'bg-white shadow-[2px_2px_0px_#292524]'
               }`}
             >
-              <FriendBadgePortrait node={node} unlocked={unlocked} />
-              <div className="min-w-0 flex-1">
-                <p className="font-display font-bold text-sm text-stone-900 truncate">
-                  {unlocked ? node.friendLabel : `Lv.${node.level} Friend`}
-                </p>
-                <p className="text-xs font-bold text-stone-600 truncate">
-                  {unlocked ? node.shortName : `${levelInfo.xpRequired} XP`}
-                </p>
-                {unlocked && (
-                  <p className="text-xs font-extrabold text-purple-800 truncate">
-                    {node.biome}
+              <button
+                type="button"
+                disabled={!unlocked}
+                onClick={() => {
+                  if (unlocked) {
+                    soundEngine.playClick();
+                    onTravelToLevel?.(node.level);
+                  }
+                }}
+                className={`flex items-center gap-2.5 flex-1 min-w-0 text-left ${
+                  unlocked ? 'cursor-pointer' : 'cursor-not-allowed'
+                }`}
+              >
+                <FriendBadgePortrait node={node} unlocked={unlocked} />
+                <div className="min-w-0 flex-1">
+                  <p className="font-display font-bold text-sm text-stone-900 truncate">
+                    {unlocked ? node.friendLabel : `Lv.${node.level} Friend`}
                   </p>
-                )}
-              </div>
-              {unlocked && <BookOpen className="w-4 h-4 text-amber-800 shrink-0" />}
-            </button>
+                  <p className="text-xs font-bold text-stone-600 truncate">
+                    {unlocked ? node.shortName : `${levelInfo.xpRequired} XP`}
+                  </p>
+                  {unlocked && (
+                    <p className="text-xs font-extrabold text-emerald-800 inline-flex items-center gap-1">
+                      {allSpotDone && <CheckCircle2 className="w-3.5 h-3.5" />}
+                      {lvlDone}/{lvlKeys.length} Challenges
+                    </p>
+                  )}
+                </div>
+              </button>
+              {unlocked && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    soundEngine.playClick();
+                    onSelectStoryLevel?.(node.level);
+                  }}
+                  title={`Read Level ${node.level} story`}
+                  className="bg-white hover:bg-sky-100 border-2 border-stone-800 rounded-xl p-1.5 shrink-0 cursor-pointer"
+                >
+                  <BookOpen className="w-4 h-4 text-amber-800" />
+                </button>
+              )}
+            </div>
           );
         })}
       </div>

@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import { Pickaxe, RotateCcw, Lightbulb, Sparkles, CheckCircle2, Shuffle } from 'lucide-react';
+import { Pickaxe, RotateCcw, Lightbulb, Sparkles, CheckCircle2, Shuffle, Feather } from 'lucide-react';
 import { AllyAvatar } from './BirdAvatars';
 import { soundEngine } from '../utils/soundEngine';
 
@@ -23,6 +23,8 @@ function cellKey(r, c) {
 export default function QuarryRoom({
   levelData,
   completedThisLevel,
+  skipsLeft = 0,
+  onUseSkip,
   onComplete,
 }) {
   const challenge = levelData.quarryChallenge;
@@ -419,14 +421,33 @@ export default function QuarryRoom({
           </div>
         )}
 
-        <button
-          type="button"
-          onClick={handleMine}
-          className="webtoon-btn w-full mt-4 bg-amber-400 hover:bg-amber-300 text-stone-900 font-display font-bold text-xl py-3.5 px-6 rounded-2xl flex items-center justify-center gap-2 cursor-pointer"
-        >
-          <Pickaxe className="w-6 h-6" />
-          {completedThisLevel ? 'Mine Bonus Crystal!' : 'Mine Crystal!'}
-        </button>
+        <div className="mt-4 flex flex-col sm:flex-row gap-3">
+          <button
+            type="button"
+            onClick={handleMine}
+            className="webtoon-btn flex-1 bg-amber-400 hover:bg-amber-300 text-stone-900 font-display font-bold text-xl py-3.5 px-6 rounded-2xl flex items-center justify-center gap-2 cursor-pointer"
+          >
+            <Pickaxe className="w-6 h-6" />
+            {completedThisLevel ? 'Mine Bonus Crystal!' : 'Mine Crystal!'}
+          </button>
+          {!completedThisLevel && skipsLeft > 0 && onUseSkip && (
+            <button
+              type="button"
+              onClick={() => {
+                soundEngine.playChirp();
+                soundEngine.playSuccess();
+                onUseSkip({
+                  xp: challenge.rewardXp,
+                  coins: challenge.rewardCoins,
+                  item: challenge.rewardItem,
+                });
+              }}
+              className="webtoon-btn bg-emerald-200 hover:bg-emerald-100 text-stone-900 font-display font-bold text-base py-3.5 px-4 rounded-2xl inline-flex items-center justify-center gap-1.5 cursor-pointer"
+            >
+              <Feather className="w-5 h-5" /> Skip ({skipsLeft})
+            </button>
+          )}
+        </div>
       </div>
     </div>
   );
