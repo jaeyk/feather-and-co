@@ -530,6 +530,7 @@ export default function NeighborhoodMap({
             <BushtitAvatar
               plumageId={profile?.plumage || 'classic-grey'}
               gearId={profile?.gear || 'none'}
+              eyeColorId={profile?.eyeColor || 'default'}
               energy={energy}
               size={38}
             />

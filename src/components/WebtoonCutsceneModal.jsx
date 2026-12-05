@@ -41,6 +41,7 @@ function PanelArtwork({ scene, speaker, profile, energy = 40 }) {
           <BushtitAvatar
             plumageId={profile?.plumage || 'classic-grey'}
             gearId={profile?.gear || 'none'}
+            eyeColorId={profile?.eyeColor || 'default'}
             energy={energy}
             size={104}
             mood={isReunionScene || scene === 'gallery' || scene === 'market-open' ? 'excited' : 'happy'}

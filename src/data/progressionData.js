@@ -1,3 +1,76 @@
+export const EYE_COLOR_OPTIONS = [
+  {
+    id: 'default',
+    name: 'Skin Default',
+    iris: null,
+    ring: null,
+    swatchBg: 'bg-stone-800',
+  },
+  {
+    id: 'ocean-blue',
+    name: 'Ocean Blue',
+    iris: '#0284C7',
+    ring: '#7DD3FC',
+    swatchBg: 'bg-sky-500',
+  },
+  {
+    id: 'emerald-green',
+    name: 'Emerald Green',
+    iris: '#16A34A',
+    ring: '#86EFAC',
+    swatchBg: 'bg-emerald-500',
+  },
+  {
+    id: 'amber-gold',
+    name: 'Amber Gold',
+    iris: '#D97706',
+    ring: '#FDE047',
+    swatchBg: 'bg-amber-400',
+  },
+  {
+    id: 'ruby-red',
+    name: 'Ruby Red',
+    iris: '#DC2626',
+    ring: '#FCA5A5',
+    swatchBg: 'bg-red-500',
+  },
+  {
+    id: 'cosmic-violet',
+    name: 'Cosmic Violet',
+    iris: '#7C3AED',
+    ring: '#DDD6FE',
+    swatchBg: 'bg-violet-500',
+  },
+  {
+    id: 'rose-pink',
+    name: 'Rose Pink',
+    iris: '#EC4899',
+    ring: '#FBCFE8',
+    swatchBg: 'bg-pink-400',
+  },
+  {
+    id: 'ice-cyan',
+    name: 'Ice Cyan',
+    iris: '#06B6D4',
+    ring: '#A5F3FC',
+    swatchBg: 'bg-cyan-400',
+  },
+  {
+    id: 'warm-hazel',
+    name: 'Warm Hazel',
+    iris: '#92400E',
+    ring: '#FDBA74',
+    swatchBg: 'bg-amber-700',
+  },
+  {
+    id: 'rainbow-gem',
+    name: 'Rainbow Gem',
+    iris: 'url(#bushtit-rainbow-grad)',
+    ring: '#FEF08A',
+    swatchBg: 'bg-gradient-to-tr from-rose-400 via-yellow-300 to-sky-400',
+  },
+];
+
 export const PLUMAGE_OPTIONS = [
   {
     id: 'rainbow',
@@ -552,6 +625,14 @@ export const ROOM_META = [
     requiredLevel: 0,
     subtitle: 'Food Packs, Liquid Pouring & Warm-Ups!',
     accent: 'bg-cyan-200',
+  },
+  {
+    id: 'marbles',
+    tabLabel: '6. Mystery Marble Jar',
+    shortLabel: 'Marble Jar',
+    requiredLevel: 0,
+    subtitle: 'Estimate Hidden Marbles in 3 Tries!',
+    accent: 'bg-purple-200',
   },
 ];
 

@@ -863,6 +863,7 @@ export default function TrainingZone({
               <BushtitAvatar
                 plumageId={profile?.plumage || 'classic-grey'}
                 gearId={profile?.gear || 'none'}
+                eyeColorId={profile?.eyeColor || 'default'}
                 energy={energy}
                 size={180}
                 mood={birdMood}

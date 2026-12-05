@@ -371,6 +371,7 @@ export default function TimesTableDojo({
               <BushtitAvatar
                 plumageId={profile?.plumage || 'classic-grey'}
                 gearId={profile?.gear || 'none'}
+                eyeColorId={profile?.eyeColor || 'default'}
                 energy={energy}
                 size={bushtitPixelSize}
                 mood={justGrew ? 'excited' : 'happy'}

@@ -314,6 +314,7 @@ export default function CelebrationTraderModal({
                         <BushtitAvatar
                           plumageId={profile?.plumage || 'classic-grey'}
                           gearId={offer.itemId}
+                          eyeColorId={profile?.eyeColor || 'default'}
                           size={72}
                         />
                       ) : offer.kind === 'nest-item' ? (

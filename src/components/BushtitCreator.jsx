@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Sparkles, Lock, Check, Shuffle } from 'lucide-react';
-import { PLUMAGE_OPTIONS, GEAR_OPTIONS } from '../data/progressionData';
+import { PLUMAGE_OPTIONS, GEAR_OPTIONS, EYE_COLOR_OPTIONS } from '../data/progressionData';
 import { soundEngine } from '../utils/soundEngine';
 
 const COZY_NAMES = [
@@ -53,6 +53,7 @@ export function getBushtitEvolution(energy = 40, plumageId = 'classic-grey') {
 export function BushtitAvatar({
   plumageId = 'classic-grey',
   gearId = 'none',
+  eyeColorId = 'default',
   energy = 40,
   size = 120,
   mood = 'happy',
@@ -60,6 +61,9 @@ export function BushtitAvatar({
 }) {
   const plumage =
     PLUMAGE_OPTIONS.find((item) => item.id === plumageId) || PLUMAGE_OPTIONS[0];
+  const customEye =
+    EYE_COLOR_OPTIONS.find((item) => item.id === eyeColorId) || EYE_COLOR_OPTIONS[0];
+  const hasCustomEye = Boolean(customEye && customEye.iris);
   const formTier = energy >= 200 ? 3 : energy >= 100 ? 2 : 1;
 
   // Authentic Bushtit natural & fantasy palettes anchored to each skin choice
@@ -819,36 +823,53 @@ export function BushtitAvatar({
         strokeLinejoin="round"
       />
 
-      {/* Cute dark bead eye with subtle golden Bushtit ring & shiny glint */}
+      {/* Cute expressive Bushtit eye with custom eye color support! */}
       {mood === 'excited' ? (
         <path
           d="M48 56 Q52 50 57 56"
           fill="none"
-          stroke="#292524"
-          strokeWidth="3"
+          stroke={hasCustomEye && customEye.id !== 'rainbow-gem' ? customEye.iris : '#292524'}
+          strokeWidth="3.2"
           strokeLinecap="round"
         />
+      ) : skinId === 'technology' ? (
+        <g>
+          <rect x="43" y="48" width="20" height="11" rx="5" fill="#0F172A" stroke="#292524" strokeWidth="2.2" />
+          <rect x="46" y="51" width="14" height="5" rx="2.5" fill={hasCustomEye ? customEye.iris : '#22D3EE'} />
+          <circle cx="50" cy="53.5" r="1.4" fill="#FFFFFF" />
+        </g>
+      ) : skinId === 'skeleton' ? (
+        <g>
+          <circle cx="52" cy="54" r="6.2" fill="#0F172A" stroke="#F8FAFC" strokeWidth="1.5" />
+          <circle cx="52" cy="54" r={hasCustomEye ? '3.4' : '2.2'} fill={hasCustomEye ? customEye.iris : '#38BDF8'} />
+          {hasCustomEye && <circle cx="50.8" cy="52.5" r="1.1" fill="#FFFFFF" />}
+        </g>
       ) : skinId === 'corrupted' ? (
         <g>
-          <circle cx="52" cy="54" r="6" fill="#0F172A" stroke="#22D3EE" strokeWidth="2" />
-          <circle cx="52" cy="54" r="2.8" fill="#22D3EE" />
-          <circle cx="51" cy="52.5" r="1.1" fill="#FFFFFF" />
+          <circle
+            cx="52"
+            cy="54"
+            r="6"
+            fill="#0F172A"
+            stroke={hasCustomEye ? customEye.ring || customEye.iris : '#22D3EE'}
+            strokeWidth="2"
+          />
+          <circle cx="52" cy="54" r="3.2" fill={hasCustomEye ? customEye.iris : '#22D3EE'} />
+          <circle cx="51" cy="52.5" r="1.2" fill="#FFFFFF" />
+        </g>
+      ) : hasCustomEye ? (
+        <g>
+          <circle cx="52" cy="54" r="6.2" fill="#292524" />
+          <circle cx="52" cy="54" r="4.9" fill={customEye.iris} />
+          <circle cx="52" cy="54" r="4.9" fill="none" stroke={customEye.ring || '#FFFFFF'} strokeWidth="0.9" opacity="0.7" />
+          <circle cx="52" cy="54.2" r="2.2" fill="#1C1917" />
+          <circle cx="50.1" cy="52.1" r="1.8" fill="#FFFFFF" />
+          <circle cx="53.9" cy="55.8" r="0.9" fill="#FFFFFF" />
         </g>
       ) : skinId === 'zombie' ? (
         <g>
           <circle cx="52" cy="54" r="6.4" fill="#FEF08A" stroke="#292524" strokeWidth="2.2" />
           <circle cx="51" cy="55" r="2.2" fill="#292524" />
-        </g>
-      ) : skinId === 'skeleton' ? (
-        <g>
-          <circle cx="52" cy="54" r="6.2" fill="#0F172A" stroke="#F8FAFC" strokeWidth="1.5" />
-          <circle cx="52" cy="54" r="2.2" fill="#38BDF8" />
-        </g>
-      ) : skinId === 'technology' ? (
-        <g>
-          <rect x="43" y="48" width="20" height="11" rx="5" fill="#0F172A" stroke="#292524" strokeWidth="2.2" />
-          <rect x="46" y="51" width="14" height="5" rx="2.5" fill="#22D3EE" />
-          <circle cx="50" cy="53.5" r="1.4" fill="#FFFFFF" />
         </g>
       ) : (
         <g>
@@ -1509,6 +1530,7 @@ export default function BushtitCreator({
 }) {
   const [name, setName] = useState(profile?.name || 'Pip');
   const [plumage, setPlumage] = useState(profile?.plumage || 'classic-grey');
+  const [eyeColor, setEyeColor] = useState(profile?.eyeColor || 'default');
   const [gear, setGear] = useState(profile?.gear || 'none');
   const [previewEnergy, setPreviewEnergy] = useState(currentEnergy);
   const previewEvo = getBushtitEvolution(previewEnergy, plumage);
@@ -1529,6 +1551,7 @@ export default function BushtitCreator({
     onSave({
       name: name.trim() || 'Pip',
       plumage,
+      eyeColor,
       gear,
     });
   };
@@ -1564,6 +1587,7 @@ export default function BushtitCreator({
             <BushtitAvatar
               plumageId={plumage}
               gearId={gear}
+              eyeColorId={eyeColor}
               energy={previewEnergy}
               size={190}
             />
@@ -1676,10 +1700,45 @@ export default function BushtitCreator({
             </div>
           </div>
 
-          {/* 3. Gear & Trader Accessories */}
+          {/* 3. Eye Color Picker */}
           <div>
             <p className="text-base font-extrabold text-stone-800 mb-2">
-              3. Gear &amp; Accessories
+              3. Eye Color ({EYE_COLOR_OPTIONS.length} Choices!)
+            </p>
+            <div className="flex flex-wrap gap-2">
+              {EYE_COLOR_OPTIONS.map((opt) => {
+                const isSelected = eyeColor === opt.id;
+                return (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    onClick={() => {
+                      setEyeColor(opt.id);
+                      soundEngine.playClick();
+                    }}
+                    className={`rounded-xl border-2 border-stone-800 px-3 py-1.5 transition-all inline-flex items-center gap-2 cursor-pointer ${
+                      isSelected
+                        ? 'bg-sky-200 shadow-[3px_3px_0px_#292524] -translate-y-0.5'
+                        : 'bg-white hover:bg-sky-50 shadow-[2px_2px_0px_#292524]'
+                    }`}
+                  >
+                    <span
+                      className={`w-4 h-4 rounded-full border-2 border-stone-800 shrink-0 ${opt.swatchBg}`}
+                    />
+                    <span className="font-display font-bold text-xs sm:text-sm text-stone-900">
+                      {opt.name}
+                    </span>
+                    {isSelected && <Check className="w-3.5 h-3.5 text-stone-900 shrink-0" />}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* 4. Gear & Trader Accessories */}
+          <div>
+            <p className="text-base font-extrabold text-stone-800 mb-2">
+              4. Gear &amp; Accessories
             </p>
             <div className="grid grid-cols-2 gap-2.5 max-h-44 overflow-y-auto pr-1">
               {GEAR_OPTIONS.map((item) => {

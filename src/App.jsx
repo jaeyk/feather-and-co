@@ -36,6 +36,7 @@ import WebtoonCutsceneModal from './components/WebtoonCutsceneModal';
 import NeighborhoodMap from './components/NeighborhoodMap';
 import TimesTableDojo from './components/TimesTableDojo';
 import TrainingZone from './components/TrainingZone';
+import MarbleJarActivity from './components/MarbleJarActivity';
 import CelebrationTraderModal, {
   NestItemArt,
   LAVA_LAMP_THEMES,
@@ -503,6 +504,28 @@ export default function App() {
     });
   };
 
+  const handleMarbleJarComplete = ({ won, xp, coins, foodPackBonus = 0 }) => {
+    setGameState((prev) => {
+      const skin = getSkinPower(prev.profile);
+      const bonusCoins = won
+        ? (prev.unlockedAbilities.includes('coin-magnet') ? 5 : 0) + (skin.bonusCoins || 0)
+        : 0;
+      const nextXp = prev.xp + xp + (won ? skin.bonusXp || 0 : 0);
+      const computedLevel = getLevelForXp(nextXp);
+      return {
+        ...prev,
+        xp: nextXp,
+        level: computedLevel,
+        coins: Math.max(0, prev.coins + coins + bonusCoins),
+        bushtitEnergy: Math.min(
+          300,
+          (prev.bushtitEnergy ?? 40) + (won ? 12 + (skin.bonusEnergy || 0) : 4)
+        ),
+        freeFoodLeft: Math.min(15, (prev.freeFoodLeft ?? 12) + foodPackBonus),
+      };
+    });
+  };
+
   const handleManualSave = () => {
     try {
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(gameState));
@@ -582,6 +605,7 @@ export default function App() {
               <BushtitAvatar
                 plumageId={gameState.profile.plumage}
                 gearId={gameState.profile.gear}
+                eyeColorId={gameState.profile.eyeColor}
                 energy={gameState.bushtitEnergy ?? 40}
                 size={60}
               />
@@ -757,13 +781,14 @@ export default function App() {
       <main className="max-w-6xl mx-auto px-4 pt-5 space-y-6">
         {/* Room Navigation Tabs */}
         <nav
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"
           aria-label="Studio Rooms"
         >
           {ROOM_META.map((room) => {
             const isUnlocked =
               room.id === 'times' ||
               room.id === 'training' ||
+              room.id === 'marbles' ||
               currentLevelData.unlockedRooms.includes(room.id);
             const isActive = activeRoom === room.id;
             const isClearedThisLevel =
@@ -771,7 +796,7 @@ export default function App() {
                 ? [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].every(
                     (m) => Boolean(gameState.masteredFacts?.[`12x${m}`])
                   )
-                : room.id === 'training'
+                : room.id === 'training' || room.id === 'marbles'
                   ? false
                   : Boolean(gameState.completedChallenges[`${activeLevelIndex}-${room.id}`]);
 
@@ -871,6 +896,14 @@ export default function App() {
               onFeedPack={handleFeedPack}
               onServeDrink={handleServeDrink}
               onDrillSolved={handleDrillSolved}
+            />
+          )}
+
+          {activeRoom === 'marbles' && (
+            <MarbleJarActivity
+              profile={gameState.profile}
+              energy={gameState.bushtitEnergy ?? 40}
+              onRoundComplete={handleMarbleJarComplete}
             />
           )}
         </section>
