@@ -633,8 +633,8 @@ export default function TrainingZone({
             {pourMessage && (
               <div
                 className={`rounded-2xl border-2 border-stone-800 p-4 text-base font-bold flex items-start gap-2.5 shadow-[3px_3px_0px_#292524] ${pourMessage.type === 'success'
-                    ? 'bg-emerald-200 text-stone-900'
-                    : 'bg-amber-100 text-stone-800'
+                  ? 'bg-emerald-200 text-stone-900'
+                  : 'bg-amber-100 text-stone-800'
                   }`}
               >
                 <Sparkles className="w-5 h-5 shrink-0 mt-0.5 text-stone-900" />
@@ -789,13 +789,12 @@ export default function TrainingZone({
                       <FoodPackArt id={pack.id} />
                       <div className="flex flex-col items-end gap-1">
                         <span
-                          className={`border-2 border-stone-800 rounded-full px-3 py-0.5 text-sm font-extrabold ${
-                            isOut
-                              ? 'bg-rose-200 text-rose-900'
-                              : isFreePack
-                                ? 'bg-emerald-200 text-stone-900'
-                                : 'bg-white text-stone-900'
-                          }`}
+                          className={`border-2 border-stone-800 rounded-full px-3 py-0.5 text-sm font-extrabold ${isOut
+                            ? 'bg-rose-200 text-rose-900'
+                            : isFreePack
+                              ? 'bg-emerald-200 text-stone-900'
+                              : 'bg-white text-stone-900'
+                            }`}
                         >
                           {isFreePack ? `${freeFoodLeft}/15 Left` : `${pack.cost} Coins`}
                         </span>

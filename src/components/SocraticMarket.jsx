@@ -210,7 +210,7 @@ export default function SocraticMarket({
           }`}
         >
           <Divide className="w-5 h-5" />
-          {isDivisionMode ? 'Next Division (÷)' : 'Division Orders (÷)'}
+          {isDivisionMode ? 'Next Side-Quest!' : 'Story Side-Quests (Rounding, ÷, 2-Digit ×)'}
         </button>
         <button
           type="button"
@@ -238,9 +238,16 @@ export default function SocraticMarket({
                   : 'bg-gradient-to-r from-rose-200 via-amber-200 to-orange-200'
               }`}
             >
-              <h3 className="font-display text-2xl font-bold text-stone-900">
-                {quest.title}
-              </h3>
+              <div className="flex flex-wrap items-center gap-2">
+                <h3 className="font-display text-2xl font-bold text-stone-900">
+                  {quest.title}
+                </h3>
+                {quest.skillTag && (
+                  <span className="bg-amber-300 border-2 border-stone-800 rounded-full px-3 py-0.5 text-xs font-extrabold text-stone-900">
+                    {quest.skillTag}
+                  </span>
+                )}
+              </div>
               <div className="flex items-center gap-2">
                 {isDivisionMode && (
                   <button

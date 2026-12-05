@@ -1032,44 +1032,31 @@ export const STUDIO_LEVELS = [
       ],
     },
     marketQuest: {
-      title: 'Professor Pippin’s Astronomy Club Order',
+      title: 'Pippin’s Lantern Crate Estimate (Rounding)',
+      skillTag: 'Rounding to 10',
       customer: 'Professor Pippin',
       customerRole: 'Western Screech-Owl',
       story:
-        'Professor Pippin orders glowing jewelry for his owl astronomy club: 4 Firefly-Crystal Earrings at 8 Acorn Coins each, plus 2 Moon-Glass Pins at 15 Acorn Coins each. Because he lent you his brass lantern, you give him a 9 Acorn Coin friend discount. What is his final total?',
-      answer: 53,
-      unit: 'Acorn Coins',
+        'Professor Pippin counts 146 firefly crystals on the oak branch and 128 moon pebbles in his satchel. Add them together, then ROUND the total to the nearest 10 so he orders the right size lantern crate!',
+      answer: 270,
+      unit: 'Crystals (Rounded)',
       rewardXp: 90,
-      rewardCoins: 53,
+      rewardCoins: 55,
       rewardItem: 'Pippin’s Constellation Pin',
       socraticSteps: [
         {
           speaker: 'Professor Pippin',
           role: 'Night-Market Scholar',
           prompt:
-            'Hoo-hmm! First, what is the cost of 4 Firefly-Crystal Earrings at 8 Acorn Coins each?',
-          hint: 'Multiply 4 × 8 = 32 Acorn Coins.',
-        },
-        {
-          speaker: 'Professor Pippin',
-          role: 'Night-Market Scholar',
-          prompt:
-            'Splendid! Next, how much do 2 Moon-Glass Pins cost at 15 Acorn Coins each?',
-          hint: 'Double 15: 15 + 15 = 30 Acorn Coins.',
+            'Hoo-hmm! First, add 146 firefly crystals and 128 moon pebbles together. What is 146 + 128?',
+          hint: 'Add hundreds (100+100=200), tens (40+20=60), and ones (6+8=14): 200 + 60 + 14 = 274.',
         },
         {
           speaker: 'Black-Capped Chickadee',
           role: 'Shopkeeper',
           prompt:
-            'Add both jewelry sets together! What is the subtotal before the friend discount?',
-          hint: 'Add 32 + 30 = 62 Acorn Coins.',
-        },
-        {
-          speaker: 'Professor Pippin',
-          role: 'Night-Market Scholar',
-          prompt:
-            'Now subtract the 9 Acorn Coin lantern-friend discount from 62. What is the final total?',
-          hint: 'Subtract 62 − 9. (Tip: 62 − 10 = 52, then add 1 back to get 53!)',
+            'Now round 274 to the nearest 10! Look at the ones digit (4)—do we round UP or DOWN?',
+          hint: 'Since 4 is less than 5, round DOWN from 274 to 270!',
         },
       ],
     },
@@ -1182,12 +1169,13 @@ export const STUDIO_LEVELS = [
       ],
     },
     marketQuest: {
-      title: 'Duchess Athena’s Winter Solstice Gala Commission',
+      title: 'Duchess Athena’s 12-Tiara Gala Order (2-Digit ×)',
+      skillTag: '12× & 2-Digit ×',
       customer: 'Duchess Athena',
       customerRole: 'Great Horned Owl',
       story:
-        'Duchess Athena orders a royal sunroom collection: 3 Prism-Crown Tiaras at 24 Acorn Coins each, and 4 Sunbeam Lockets at 12 Acorn Coins each. She also adds a 15 Acorn Coin golden-feather rush bonus for finishing before sunset. How many Acorn Coins does your gallery earn in total?',
-      answer: 135,
+        'Duchess Athena orders 12 Royal Prism Tiaras at 14 Acorn Coins each for the Winter Solstice Gala! She also adds a 12 Acorn Coin golden-feather rush bonus. How many Acorn Coins does your gallery earn in total?',
+      answer: 180,
       unit: 'Acorn Coins',
       rewardXp: 100,
       rewardCoins: 135,
@@ -1197,29 +1185,15 @@ export const STUDIO_LEVELS = [
           speaker: 'Duchess Athena',
           role: 'Royal Patron',
           prompt:
-            'First, find the cost of 3 Prism-Crown Tiaras at 24 Acorn Coins each.',
-          hint: 'Split 24 into 20 + 4: (3 × 20 = 60) plus (3 × 4 = 12) = 72 Acorn Coins.',
-        },
-        {
-          speaker: 'Professor Pippin',
-          role: 'Night-Market Scholar',
-          prompt:
-            'Next, calculate the cost of 4 Sunbeam Lockets at 12 Acorn Coins each.',
-          hint: 'Split 12 into 10 + 2: (4 × 10 = 40) plus (4 × 2 = 8) = 48 Acorn Coins.',
+            'First, multiply 12 × 14 to find the cost of 12 tiaras! Try splitting 12 into 10 + 2.',
+          hint: '(10 × 14 = 140) plus (2 × 14 = 28) equals 168 Acorn Coins!',
         },
         {
           speaker: 'Anna’s Hummingbird',
           role: 'Microbe Scout',
           prompt:
-            'Combine the tiaras (72) and the lockets (48)! Notice how 2 + 8 makes a clean ten?',
-          hint: '72 + 48 = 120 Acorn Coins.',
-        },
-        {
-          speaker: 'Duchess Athena',
-          role: 'Royal Patron',
-          prompt:
-            'Finally, add my 15 Acorn Coin golden-feather rush bonus to 120. What is your grand payout?',
-          hint: 'Add 120 + 15 = 135 Acorn Coins!',
+            'Now add Duchess Athena’s 12 Acorn Coin rush bonus to 168! Notice how 8 + 2 makes a clean ten?',
+          hint: '168 + 12 = 180 Acorn Coins!',
         },
       ],
     },
@@ -1606,12 +1580,13 @@ export const STUDIO_LEVELS = [
       ],
     },
     marketQuest: {
-      title: 'Sunflower Trail Snack Jars (÷)',
+      title: 'Sunflower Trail 12-Flock Snack Jars (12× & ÷)',
+      skillTag: '12× & Division ÷',
       customer: 'Black-Capped Chickadee',
       customerRole: 'Trail Captain',
       story:
-        '8 Bushtit friends each gather 9 golden seeds from the sunflower bushes. You mix in 18 bonus honey-oats, then pack everything equally into 6 meadow snack jars. How many treats go in each jar?',
-      answer: 15,
+        '12 Bushtit friends each gather 7 golden seeds from the sunflower bushes. You mix in 12 bonus honey-oats, then pack everything equally into 8 meadow snack jars. How many treats go in each jar?',
+      answer: 12,
       unit: 'Treats',
       rewardXp: 130,
       rewardCoins: 110,
@@ -1619,18 +1594,18 @@ export const STUDIO_LEVELS = [
       socraticSteps: [
         {
           speaker: 'Black-Capped Chickadee',
-          prompt: 'First, how many golden seeds did 8 Bushtits gather if each found 9 seeds?',
-          hint: 'Multiply 8 × 9 = 72 golden seeds.',
+          prompt: 'First, use your 12× table! How many seeds did 12 Bushtits gather if each found 7 seeds?',
+          hint: '12 × 7 = (10 × 7 = 70) + (2 × 7 = 14) = 84 golden seeds.',
         },
         {
           speaker: 'Anna’s Hummingbird',
-          prompt: 'Next, add the 18 bonus honey-oats to those 72 seeds!',
-          hint: '72 + 18 = 90 treats altogether.',
+          prompt: 'Next, add the 12 bonus honey-oats to those 84 seeds!',
+          hint: '84 + 12 = 96 treats altogether.',
         },
         {
           speaker: 'Professor Pippin',
-          prompt: 'Now divide 90 treats equally into 6 snack jars! What is 90 ÷ 6?',
-          hint: 'Split 90 into 60 + 30: (60 ÷ 6 = 10) plus (30 ÷ 6 = 5) = 15 treats per jar!',
+          prompt: 'Now divide 96 treats equally into 8 snack jars! What is 96 ÷ 8?',
+          hint: 'Split 96 into 80 + 16: (80 ÷ 8 = 10) + (16 ÷ 8 = 2) = 12 treats per jar!',
         },
       ],
     },
@@ -1885,26 +1860,32 @@ export const STUDIO_LEVELS = [
       ],
     },
     marketQuest: {
-      title: 'Luma’s Glowing Berry Baskets (÷)',
+      title: 'Luma’s Enchanted Berry Baskets (2-Digit × & ÷)',
+      skillTag: '2-Digit × & ÷',
       customer: 'Professor Pippin',
       customerRole: 'Enchanted Gatekeeper',
       story:
-        'Luma the Starlight-Bushtit gathers 144 Glowing Forest Berries at the Enchanted Gate! She saves 24 berries for the Firefly Sprites and shares the rest equally into 8 crystal potion baskets. How many glowing berries go in each basket?',
-      answer: 15,
+        'At the Enchanted Gate, 12 Firefly Sprites each gather 15 Glowing Forest Berries! Luma sets aside 20 berries for the gate lantern and divides the rest equally into 8 crystal potion baskets. How many berries go in each basket?',
+      answer: 20,
       unit: 'Berries',
       rewardXp: 160,
       rewardCoins: 165,
       rewardItem: 'Luma’s Firefly Lantern',
       socraticSteps: [
         {
+          speaker: 'Anna’s Hummingbird',
+          prompt: 'First, find 12 × 15 using the 10 + 2 trick! How many glowing berries in total?',
+          hint: '(10 × 15 = 150) plus (2 × 15 = 30) = 180 glowing berries.',
+        },
+        {
           speaker: 'Black-Capped Chickadee',
-          prompt: 'First, subtract the 24 Firefly Sprite berries from 144. How many berries are left to pack?',
-          hint: '144 − 24 = 120 glowing berries left.',
+          prompt: 'Subtract the 20 gate-lantern berries from 180. How many berries are left to pack?',
+          hint: '180 − 20 = 160 glowing berries left.',
         },
         {
           speaker: 'Professor Pippin',
-          prompt: 'Now divide 120 berries equally into 8 potion baskets! What is 120 ÷ 8?',
-          hint: 'Split 120 into 80 + 40: (80 ÷ 8 = 10) plus (40 ÷ 8 = 5) = 15 berries per basket!',
+          prompt: 'Now divide 160 berries equally into 8 crystal baskets! What is 160 ÷ 8?',
+          hint: 'Since 16 ÷ 8 = 2, 160 ÷ 8 = 20 glowing berries per basket!',
         },
       ],
     },
@@ -2018,12 +1999,13 @@ export const STUDIO_LEVELS = [
       ],
     },
     marketQuest: {
-      title: 'Lighting the Ancient Glow-Tree Lanterns (÷)',
+      title: 'Ancient Glow-Tree Finale (2-Digit ×, Rounding & ÷)',
+      skillTag: '2-Digit ×, Rounding & ÷',
       customer: 'Duchess Athena',
       customerRole: 'Forest Elder',
       story:
-        'At the Glow-Tree Ceremony, 6 Enchanted Bushtit flocks each bring 30 Moon-Crystals. Half (1/2) of all the crystals light the Ancient Glow-Tree, and the rest are shared equally among 9 celebration lanterns. How many Moon-Crystals glow in each lantern?',
-      answer: 10,
+        'At the Glow-Tree Ceremony, 12 Enchanted Bushtit flocks each bring 24 Moon-Crystals! First multiply 12 × 24, then ROUND that total to the nearest 100 to fill the giant starlight vault, and finally divide those crystals equally among 6 celebration lanterns. How many crystals glow in each lantern?',
+      answer: 50,
       unit: 'Moon-Crystals',
       rewardXp: 180,
       rewardCoins: 200,
@@ -2031,18 +2013,18 @@ export const STUDIO_LEVELS = [
       socraticSteps: [
         {
           speaker: 'Anna’s Hummingbird',
-          prompt: 'First, how many Moon-Crystals did 6 flocks bring if each brought 30 crystals?',
-          hint: 'Multiply 6 × 30: since 6 × 3 = 18, 6 × 30 = 180 Moon-Crystals.',
+          prompt: 'First, multiply 12 × 24 using the 10 + 2 trick! How many Moon-Crystals did the flocks bring?',
+          hint: '(10 × 24 = 240) plus (2 × 24 = 48) = 288 Moon-Crystals.',
         },
         {
           speaker: 'Professor Pippin',
-          prompt: 'Half (1/2) of 180 crystals go to the Ancient Glow-Tree. How many crystals are left for the lanterns?',
-          hint: 'Divide 180 by 2: 180 ÷ 2 = 90 Moon-Crystals left.',
+          prompt: 'Now ROUND 288 to the nearest 100! Look at the tens digit (8)—round UP or DOWN?',
+          hint: 'Since 8 is 5 or more, 288 rounds UP to 300 Moon-Crystals!',
         },
         {
           speaker: 'Duchess Athena',
-          prompt: 'Last step! Share those 90 Moon-Crystals equally among 9 lanterns. What is 90 ÷ 9?',
-          hint: '90 ÷ 9 = 10 Moon-Crystals glowing in each lantern!',
+          prompt: 'Last step! Share those 300 Moon-Crystals equally among 6 celebration lanterns. What is 300 ÷ 6?',
+          hint: 'Since 30 ÷ 6 = 5, 300 ÷ 6 = 50 Moon-Crystals per lantern!',
         },
       ],
     },
@@ -2330,7 +2312,78 @@ export const FRIENDS_AND_ENEMIES = [
 
 export const DIVISION_QUESTS = [
   {
+    id: 'side-round-berries',
+    skillTag: 'Rounding',
+    title: 'Toby’s Berry-Jar Estimate (Rounding)',
+    customer: 'Toby the Moss-Bushtit',
+    story:
+      'Toby picks 47 mulberries from the east bush and 38 mulberries from the west bush. Add them together, then ROUND the total to the nearest 10 to pick the right berry jar!',
+    answer: 90,
+    unit: 'Berries (Rounded)',
+    rewardXp: 20,
+    rewardCoins: 18,
+    rewardItem: 'Rounded Berry Tag',
+    socraticSteps: [
+      {
+        speaker: 'Black-Capped Chickadee',
+        prompt: 'First, add 47 + 38 mulberries together!',
+        hint: '40 + 30 = 70, and 7 + 8 = 15, so 70 + 15 = 85 mulberries.',
+      },
+      {
+        speaker: 'Anna’s Hummingbird',
+        prompt: 'Now round 85 to the nearest 10! Remember: 5 or more rounds UP!',
+        hint: 'Since the ones digit is 5, 85 rounds UP to 90!',
+      },
+    ],
+  },
+  {
+    id: 'side-frac-gems',
+    skillTag: 'Fractions',
+    title: 'Downy’s Fraction Jewel Share',
+    customer: 'Downy Woodpecker',
+    story:
+      'Downy uncovers 36 sparkling quartz crystals in the courtyard! He gives 3/4 of the crystals to your Bushtit flock. How many quartz crystals does your flock receive?',
+    answer: 27,
+    unit: 'Crystals',
+    rewardXp: 25,
+    rewardCoins: 22,
+    rewardItem: 'Three-Fourths Quartz',
+    socraticSteps: [
+      {
+        speaker: 'Downy Woodpecker',
+        prompt: 'First, find 1/4 of 36 crystals by dividing 36 by 4!',
+        hint: '36 ÷ 4 = 9 crystals in each fourth.',
+      },
+      {
+        speaker: 'Professor Pippin',
+        prompt: 'Now we want 3/4 (three fourths)! Multiply 9 × 3!',
+        hint: '9 × 3 = 27 quartz crystals!',
+      },
+    ],
+  },
+  {
+    id: 'side-2digit-mul',
+    skillTag: '2-Digit ×',
+    title: 'Mina’s 13-Basket Seed Delivery (2-Digit ×)',
+    customer: 'Mina the Blossom-Bushtit',
+    story:
+      'Mina packs 13 sunny meadow baskets with 12 clover-honey biscuits in each basket! How many clover-honey biscuits did Mina bake altogether?',
+    answer: 156,
+    unit: 'Biscuits',
+    rewardXp: 25,
+    rewardCoins: 24,
+    rewardItem: 'Baker’s Dozen Seal',
+    socraticSteps: [
+      {
+        speaker: 'Black-Capped Chickadee',
+        prompt: 'Multiply 13 × 12! Try splitting 12 into 10 + 2.',
+        hint: '(13 × 10 = 130) plus (13 × 2 = 26) = 156 biscuits!',
+      },
+    ],
+  },
+  {
     id: 'div-mulberries',
+    skillTag: 'Division ÷',
     title: 'Sharing Mulberries Equally (÷)',
     customer: 'Toby the Moss-Bushtit',
     story:

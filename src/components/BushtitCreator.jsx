@@ -264,10 +264,10 @@ export function BushtitAvatar({
         opacity={formTier >= 2 ? '0.9' : '0.6'}
       />
 
-      {/* === FORM 2 & FORM 3 ENERGY AURA + POWERFUL EVOLVED WINGS (behind body) === */}
+      {/* === FORM 2 & FORM 3 SKIN-SPECIFIC EVOLUTIONS (Behind Body) === */}
       {formTier >= 2 && (
         <g>
-          {/* Radiant Evolution Energy Halo */}
+          {/* Radiant Evolution Energy Glow */}
           <circle
             cx="72"
             cy="72"
@@ -285,14 +285,51 @@ export function BushtitAvatar({
                         ? '#4ADE80'
                         : skinId === 'zombie'
                           ? '#A3E635'
-                          : '#FDE047'
+                          : skinId === 'technology'
+                            ? '#22D3EE'
+                            : '#FDE047'
             }
             opacity={formTier === 3 ? '0.26' : '0.16'}
           />
 
-          {/* Powerful Spread Wings customized per skin (sleek & well-proportioned!) */}
-          {skinId === 'corrupted' || skinId === 'devil' ? (
-            /* Sleek Void / Dragon Bat-Wings */
+          {/* 1. DEVIL: Huge Jagged Demon Bat-Wings + Mini Flame Trident in Form 3 */}
+          {skinId === 'devil' && (
+            <g>
+              <path
+                d={
+                  formTier === 3
+                    ? 'M52 68 L10 24 L24 50 L10 64 L28 74 L20 88 L48 80 Z'
+                    : 'M52 68 L22 40 L30 56 L22 68 L48 78 Z'
+                }
+                fill="#7F1D1D"
+                stroke="#292524"
+                strokeWidth="2.6"
+                strokeLinejoin="round"
+              />
+              <path
+                d={
+                  formTier === 3
+                    ? 'M94 66 L142 22 L128 48 L142 62 L124 74 L132 88 L98 78 Z'
+                    : 'M94 66 L128 38 L120 56 L128 68 L98 76 Z'
+                }
+                fill="#DC2626"
+                stroke="#292524"
+                strokeWidth="2.6"
+                strokeLinejoin="round"
+              />
+              <path d="M46 70 L24 46 M98 66 L126 42" stroke="#FACC15" strokeWidth="2.5" strokeLinecap="round" />
+              {formTier === 3 && (
+                /* Playful Mini Flame Trident beside Devil Bushtit */
+                <g transform="translate(124, 38) rotate(14)">
+                  <line x1="0" y1="0" x2="0" y2="54" stroke="#7F1D1D" strokeWidth="3.5" strokeLinecap="round" />
+                  <path d="M-9 2 L-9 -12 M0 2 L0 -16 M9 2 L9 -12 M-9 2 L9 2" fill="none" stroke="#FACC15" strokeWidth="3" strokeLinecap="round" />
+                </g>
+              )}
+            </g>
+          )}
+
+          {/* 2. CORRUPTED: Void Crystal Wings + Glitch Lightning */}
+          {skinId === 'corrupted' && (
             <g>
               <path
                 d={
@@ -300,7 +337,7 @@ export function BushtitAvatar({
                     ? 'M52 68 L18 34 L28 54 L16 64 L32 72 L24 84 L48 80 Z'
                     : 'M52 68 L24 44 L32 58 L24 68 L48 78 Z'
                 }
-                fill={skinId === 'corrupted' ? '#4C1D95' : '#7F1D1D'}
+                fill="#4C1D95"
                 stroke="#292524"
                 strokeWidth="2.6"
                 strokeLinejoin="round"
@@ -311,42 +348,182 @@ export function BushtitAvatar({
                     ? 'M94 66 L132 32 L122 52 L136 62 L118 72 L126 84 L98 78 Z'
                     : 'M94 66 L126 42 L118 58 L126 68 L98 76 Z'
                 }
-                fill={skinId === 'corrupted' ? '#BE123C' : '#DC2626'}
+                fill="#BE123C"
+                stroke="#292524"
+                strokeWidth="2.6"
+                strokeLinejoin="round"
+              />
+              <path d="M46 70 L28 52 M98 66 L120 48" stroke="#22D3EE" strokeWidth="2.5" strokeLinecap="round" />
+            </g>
+          )}
+
+          {/* 3. ZOMBIE -> FRANKENSTEIN MONSTER! (NO wings — Neck Bolts, Goofy Hammer in Head & Lightning Zaps!) */}
+          {skinId === 'zombie' && (
+            <g>
+              {/* Frankenstein metal neck bolts sticking out both sides */}
+              <rect x="26" y="64" width="16" height="8" rx="2" fill="#94A3B8" stroke="#292524" strokeWidth="2.2" />
+              <rect x="23" y="61" width="6" height="14" rx="2" fill="#CBD5E1" stroke="#292524" strokeWidth="2" />
+              <rect x="94" y="62" width="16" height="8" rx="2" fill="#94A3B8" stroke="#292524" strokeWidth="2.2" />
+              <rect x="107" y="59" width="6" height="14" rx="2" fill="#CBD5E1" stroke="#292524" strokeWidth="2" />
+              {/* Goofy cartoon mallet/hammer sticking playfully out of Frankenstein Bushtit's head! */}
+              <g transform="translate(76, 30) rotate(22)">
+                <rect x="-3" y="-14" width="6" height="22" rx="2" fill="#B45309" stroke="#292524" strokeWidth="2.2" />
+                <rect x="-14" y="-24" width="28" height="13" rx="4" fill="#64748B" stroke="#292524" strokeWidth="2.4" />
+                <line x1="-8" y1="-20" x2="8" y2="-20" stroke="#E2E8F0" strokeWidth="2" strokeLinecap="round" />
+              </g>
+              {/* Form 3: Crackling Green-Yellow Frankenstein Lightning Bolts! */}
+              {formTier === 3 && (
+                <g>
+                  <path d="M18 44 L28 52 L22 57 L34 65" fill="none" stroke="#FACC15" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
+                  <path d="M126 42 L116 52 L123 57 L112 66" fill="none" stroke="#A3E635" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
+                  <circle cx="20" cy="40" r="4" fill="#FEF08A" stroke="#292524" strokeWidth="1.5" />
+                  <circle cx="128" cy="39" r="4" fill="#BEF264" stroke="#292524" strokeWidth="1.5" />
+                </g>
+              )}
+            </g>
+          )}
+
+          {/* 4. TECHNOLOGY -> MECHA JET-PACK BOOSTERS & HOLO-SHIELD! */}
+          {skinId === 'technology' && (
+            <g>
+              {/* Twin Silver Rocket Jet-Pack Boosters */}
+              <rect x="92" y="54" width="16" height="28" rx="6" fill="#64748B" stroke="#292524" strokeWidth="2.4" />
+              <rect x="96" y="58" width="8" height="10" rx="2" fill="#22D3EE" />
+              {/* Glowing Plasma Jet Flame */}
+              <polygon
+                points={formTier === 3 ? '94,82 106,82 100,114' : '95,82 105,82 100,102'}
+                fill="#38BDF8"
+                stroke="#292524"
+                strokeWidth="2"
+              />
+              <polygon points="97,82 103,82 100,98" fill="#FEF08A" />
+              {formTier === 3 && (
+                /* Form 3: Holographic Energy Shield Ring */
+                <circle
+                  cx="70"
+                  cy="70"
+                  r="52"
+                  fill="none"
+                  stroke="#22D3EE"
+                  strokeWidth="3"
+                  strokeDasharray="12 6"
+                />
+              )}
+            </g>
+          )}
+
+          {/* 5. FOREST -> BRANCHING TREE-ANTLERS & BLOOMING VINES! (No generic wings!) */}
+          {skinId === 'forest' && (
+            <g>
+              {/* Left & Right Branching Mossy Tree-Antlers */}
+              <path
+                d="M52 38 Q38 22 30 12 M42 26 L26 24 M46 30 L44 14"
+                fill="none"
+                stroke="#78350F"
+                strokeWidth="4.2"
+                strokeLinecap="round"
+              />
+              <path
+                d="M78 38 Q92 22 100 12 M88 26 L104 24 M84 30 L86 14"
+                fill="none"
+                stroke="#78350F"
+                strokeWidth="4.2"
+                strokeLinecap="round"
+              />
+              <circle cx="30" cy="12" r="5" fill="#4ADE80" stroke="#292524" strokeWidth="1.8" />
+              <circle cx="100" cy="12" r="5" fill="#4ADE80" stroke="#292524" strokeWidth="1.8" />
+              {formTier === 3 && (
+                /* Form 3: Pink Forest Blossoms & Glowing Berries on Antlers */
+                <g>
+                  <circle cx="26" cy="24" r="5" fill="#FB7185" stroke="#292524" strokeWidth="1.6" />
+                  <circle cx="104" cy="24" r="5" fill="#FB7185" stroke="#292524" strokeWidth="1.6" />
+                  <circle cx="44" cy="14" r="4" fill="#FEF08A" stroke="#292524" strokeWidth="1.5" />
+                  <circle cx="86" cy="14" r="4" fill="#FEF08A" stroke="#292524" strokeWidth="1.5" />
+                </g>
+              )}
+            </g>
+          )}
+
+          {/* 6. SUNFLOWER -> BLAZING SUN-RAY MANE & ORBITING BUMBLEBEES! */}
+          {skinId === 'sunflower' && (
+            <g>
+              {formTier === 3 && (
+                <g transform="translate(65, 58)">
+                  {[20, 60, 100, 140, 180, 220, 260, 300, 340].map((deg) => (
+                    <polygon
+                      key={deg}
+                      points="-5,-38 0,-52 5,-38"
+                      transform={`rotate(${deg})`}
+                      fill="#FB923C"
+                      stroke="#292524"
+                      strokeWidth="1.6"
+                    />
+                  ))}
+                </g>
+              )}
+              {/* Cute Little Orbiting Bumblebee */}
+              <g transform="translate(114, 42)">
+                <ellipse cx="0" cy="0" rx="8" ry="5.5" fill="#FACC15" stroke="#292524" strokeWidth="1.8" />
+                <line x1="-2" y1="-5" x2="-2" y2="5" stroke="#292524" strokeWidth="2.2" />
+                <line x1="3" y1="-4.5" x2="3" y2="4.5" stroke="#292524" strokeWidth="2.2" />
+                <ellipse cx="-1" cy="-6" rx="4" ry="2.5" fill="#FFFFFF" stroke="#292524" strokeWidth="1.2" />
+              </g>
+            </g>
+          )}
+
+          {/* 7. ROYAL -> VELVET EMPEROR CAPE & GOLDEN SCEPTER! */}
+          {skinId === 'royal' && (
+            <g>
+              {/* Plush Ermine-Trimmed Royal Velvet Cape */}
+              <path
+                d="M78 56 Q116 54 128 96 Q102 104 78 96 Z"
+                fill="#4338CA"
                 stroke="#292524"
                 strokeWidth="2.6"
                 strokeLinejoin="round"
               />
               <path
-                d="M46 70 L28 52 M98 66 L120 48"
-                stroke={skinId === 'corrupted' ? '#22D3EE' : '#FACC15'}
-                strokeWidth={formTier === 3 ? '2.6' : '2'}
+                d="M78 96 Q102 104 128 96"
+                fill="none"
+                stroke="#FFFFFF"
+                strokeWidth="6"
                 strokeLinecap="round"
               />
+              {formTier === 3 && (
+                /* Floating Golden Ruby Scepter */
+                <g transform="translate(26, 44) rotate(-14)">
+                  <line x1="0" y1="0" x2="0" y2="44" stroke="#F59E0B" strokeWidth="4" strokeLinecap="round" />
+                  <circle cx="0" cy="-4" r="8" fill="#FACC15" stroke="#292524" strokeWidth="2.2" />
+                  <circle cx="0" cy="-4" r="3.5" fill="#EF4444" />
+                </g>
+              )}
             </g>
-          ) : skinId === 'technology' ? (
-            /* Sleek Holographic Cyber Jet-Wings */
+          )}
+
+          {/* 8. ADOPTED -> COZY PET CUSHION, RIBBON BOW & LOVE HEARTS! */}
+          {skinId === 'adopted' && (
             <g>
-              <polygon
-                points={formTier === 3 ? '52,66 16,38 22,58 14,68 48,80' : '52,66 24,46 28,62 48,78'}
-                fill="#0EA5E9"
-                fillOpacity="0.82"
-                stroke="#292524"
-                strokeWidth="2.4"
-                strokeLinejoin="round"
-              />
-              <polygon
-                points={formTier === 3 ? '94,64 134,36 128,56 136,68 98,78' : '94,64 126,44 122,62 98,76'}
-                fill="#22D3EE"
-                fillOpacity="0.82"
-                stroke="#292524"
-                strokeWidth="2.4"
-                strokeLinejoin="round"
-              />
-              <line x1="26" y1="54" x2="48" y2="70" stroke="#FEF08A" strokeWidth="2.2" strokeLinecap="round" />
-              <line x1="124" y1="52" x2="98" y2="68" stroke="#FEF08A" strokeWidth="2.2" strokeLinecap="round" />
+              {/* Fluffy Pink Pet Bed Cushion on the branch */}
+              <ellipse cx="70" cy="108" rx="40" ry="11" fill="#FBCFE8" stroke="#292524" strokeWidth="2.4" />
+              <ellipse cx="70" cy="106" rx="28" ry="6" fill="#FCE7F3" />
+              {/* Cute Bow on Top of Head */}
+              <g transform="translate(68, 32)">
+                <polygon points="0,0 -11,-7 -11,7" fill="#FB7185" stroke="#292524" strokeWidth="2" />
+                <polygon points="0,0 11,-7 11,7" fill="#FB7185" stroke="#292524" strokeWidth="2" />
+                <circle cx="0" cy="0" r="3.5" fill="#FEF08A" stroke="#292524" strokeWidth="1.6" />
+              </g>
+              {formTier === 3 && (
+                /* Extra Floating Love Hearts */
+                <g>
+                  <path d="M24 52 C24 47 30 46 31 50 C32 46 38 47 38 52 C38 57 31 61 31 62 C31 61 24 57 24 52 Z" fill="#F43F5E" stroke="#292524" strokeWidth="1.8" />
+                  <path d="M108 60 C108 56 113 55 114 58 C115 55 120 56 120 60 C120 64 114 67 114 68 C114 67 108 64 108 60 Z" fill="#FB7185" stroke="#292524" strokeWidth="1.6" />
+                </g>
+              )}
             </g>
-          ) : skinId === 'skeleton' ? (
-            /* Spooky-Cute Skeletal Bone Wings */
+          )}
+
+          {/* 9. SKELETON -> BONE WINGS & FLOATING BLUE SPIRIT FLAMES! */}
+          {skinId === 'skeleton' && (
             <g>
               <path
                 d={formTier === 3 ? 'M50 68 L20 38 M48 73 L18 58 M48 78 L24 76' : 'M50 68 L26 48 M48 74 L26 64'}
@@ -355,26 +532,23 @@ export function BushtitAvatar({
                 strokeLinecap="round"
               />
               <path
-                d={formTier === 3 ? 'M50 68 L20 38 M48 73 L18 58 M48 78 L24 76' : 'M50 68 L26 48 M48 74 L26 64'}
-                stroke="#292524"
-                strokeWidth="1.6"
-                strokeLinecap="round"
-              />
-              <path
                 d={formTier === 3 ? 'M96 66 L128 36 M98 72 L130 56 M98 78 L124 74' : 'M96 66 L122 46 M98 72 L122 62'}
                 stroke="#F8FAFC"
                 strokeWidth="5.5"
                 strokeLinecap="round"
               />
-              <path
-                d={formTier === 3 ? 'M96 66 L128 36 M98 72 L130 56 M98 78 L124 74' : 'M96 66 L122 46 M98 72 L122 62'}
-                stroke="#292524"
-                strokeWidth="1.6"
-                strokeLinecap="round"
-              />
+              {formTier === 3 && (
+                /* Floating Ghostly Blue Spirit Flames */
+                <g>
+                  <path d="M26 30 Q30 18 34 30 Q30 34 26 30 Z" fill="#38BDF8" stroke="#292524" strokeWidth="1.6" />
+                  <path d="M114 28 Q118 16 122 28 Q118 32 114 28 Z" fill="#38BDF8" stroke="#292524" strokeWidth="1.6" />
+                </g>
+              )}
             </g>
-          ) : skinId === 'enchanted' ? (
-            /* Neat Magic Fairy Wings */
+          )}
+
+          {/* 10. ENCHANTED -> BUTTERFLY FAIRY WINGS & FLOATING MAGIC WAND! */}
+          {skinId === 'enchanted' && (
             <g>
               <path
                 d={
@@ -396,11 +570,50 @@ export function BushtitAvatar({
                 stroke="#292524"
                 strokeWidth="2.5"
               />
-              <circle cx="32" cy="58" r="3.5" fill="#FEF08A" />
-              <circle cx="116" cy="56" r="3.5" fill="#FEF08A" />
+              {formTier === 3 && (
+                /* Floating Starlight Magic Wand */
+                <g transform="translate(24, 34) rotate(-25)">
+                  <line x1="0" y1="6" x2="0" y2="34" stroke="#7E22CE" strokeWidth="3.5" strokeLinecap="round" />
+                  <polygon points="0,-6 3,1 10,2 5,7 6,14 0,10 -6,14 -5,7 -10,2 -3,1" fill="#FEF08A" stroke="#292524" strokeWidth="1.6" />
+                </g>
+              )}
             </g>
-          ) : (
-            /* Balanced Feathered Spread Wings */
+          )}
+
+          {/* 11. ANGEL -> SERAPHIM DOUBLE FEATHER WINGS! */}
+          {skinId === 'angel' && (
+            <g>
+              <path
+                d={
+                  formTier === 3
+                    ? 'M52 68 C24 30 12 44 22 62 C16 68 22 76 34 76 C28 84 36 88 48 80 Z'
+                    : 'M52 68 C30 42 20 52 28 66 C24 72 32 80 48 78 Z'
+                }
+                fill="#FFFFFF"
+                stroke="#292524"
+                strokeWidth="2.6"
+              />
+              <path
+                d={
+                  formTier === 3
+                    ? 'M94 66 C122 28 136 42 126 62 C134 68 126 76 114 76 C120 84 112 88 98 80 Z'
+                    : 'M94 66 C118 40 128 50 118 64 C124 72 116 80 98 78 Z'
+                }
+                fill="#FEF9C3"
+                stroke="#292524"
+                strokeWidth="2.6"
+              />
+              {formTier === 3 && (
+                <>
+                  <path d="M54 56 C36 22 26 28 36 48" fill="#BAE6FD" stroke="#292524" strokeWidth="2" />
+                  <path d="M90 54 C110 20 122 26 110 48" fill="#BAE6FD" stroke="#292524" strokeWidth="2" />
+                </>
+              )}
+            </g>
+          )}
+
+          {/* 12. RAINBOW & CLASSIC SKINS -> SWIRLING WIND GUSTS & PRISMATIC / FEATHER WINGS */}
+          {!['devil', 'corrupted', 'zombie', 'technology', 'forest', 'sunflower', 'royal', 'adopted', 'skeleton', 'enchanted', 'angel'].includes(skinId) && (
             <g>
               <path
                 d={
@@ -408,7 +621,7 @@ export function BushtitAvatar({
                     ? 'M52 68 C28 34 16 46 24 62 C18 68 24 76 34 76 C28 84 36 88 48 80 Z'
                     : 'M52 68 C32 44 22 52 28 66 C24 72 32 80 48 78 Z'
                 }
-                fill={skinId === 'angel' ? '#FFFFFF' : skinId === 'royal' ? '#FACC15' : p.wing}
+                fill={p.wing}
                 stroke="#292524"
                 strokeWidth="2.6"
                 strokeLinejoin="round"
@@ -419,26 +632,20 @@ export function BushtitAvatar({
                     ? 'M94 66 C120 32 134 44 124 62 C132 68 124 76 114 76 C120 84 112 88 98 80 Z'
                     : 'M94 66 C116 42 126 50 118 64 C124 72 116 80 98 78 Z'
                 }
-                fill={skinId === 'angel' ? '#FEF9C3' : skinId === 'sunflower' ? '#FACC15' : p.wing}
+                fill={p.wing}
                 stroke="#292524"
                 strokeWidth="2.6"
                 strokeLinejoin="round"
               />
               {formTier === 3 && (
-                <>
-                  <path
-                    d="M54 56 C36 24 26 30 36 48"
-                    fill={skinId === 'angel' ? '#BAE6FD' : '#FEF08A'}
-                    stroke="#292524"
-                    strokeWidth="2"
-                  />
-                  <path
-                    d="M90 54 C110 22 122 28 110 48"
-                    fill={skinId === 'angel' ? '#BAE6FD' : '#FEF08A'}
-                    stroke="#292524"
-                    strokeWidth="2"
-                  />
-                </>
+                <path
+                  d="M22 92 Q76 118 130 92"
+                  fill="none"
+                  stroke={skinId === 'rainbow' ? '#FACC15' : '#38BDF8'}
+                  strokeWidth="3.2"
+                  strokeDasharray="10 6"
+                  strokeLinecap="round"
+                />
               )}
             </g>
           )}
@@ -725,19 +932,27 @@ export function BushtitAvatar({
         </g>
       )}
 
-      {/* Devil: Cute Little Crimson Horns */}
+      {/* Devil: Cute Little Crimson Horns (grow bigger & fire-tipped in Form 2/3!) */}
       {skinId === 'devil' && (
         <g>
           <path
-            d="M52 38 Q46 24 56 26 Q56 32 60 36 Z"
-            fill="#7F1D1D"
+            d={
+              formTier >= 2
+                ? 'M50 38 Q38 14 54 16 Q56 26 60 36 Z'
+                : 'M52 38 Q46 24 56 26 Q56 32 60 36 Z'
+            }
+            fill={formTier === 3 ? '#F59E0B' : '#7F1D1D'}
             stroke="#292524"
             strokeWidth="2.2"
             strokeLinejoin="round"
           />
           <path
-            d="M74 37 Q82 23 86 29 Q81 35 79 40 Z"
-            fill="#7F1D1D"
+            d={
+              formTier >= 2
+                ? 'M74 37 Q88 13 94 21 Q84 31 79 40 Z'
+                : 'M74 37 Q82 23 86 29 Q81 35 79 40 Z'
+            }
+            fill={formTier === 3 ? '#F59E0B' : '#7F1D1D'}
             stroke="#292524"
             strokeWidth="2.2"
             strokeLinejoin="round"
