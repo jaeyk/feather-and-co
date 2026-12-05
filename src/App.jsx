@@ -193,7 +193,7 @@ export default function App() {
         ...prev,
         xp: nextXp,
         level: computedLevel,
-        coins: prev.coins + coins,
+        coins: Math.max(0, prev.coins + coins),
         craftedJewelry: nextJewelry,
         producePantry: nextProduce,
         completedChallenges: {
@@ -247,7 +247,7 @@ export default function App() {
         ...prev,
         xp: nextXp,
         level: computedLevel,
-        coins: prev.coins + coins,
+        coins: Math.max(0, prev.coins + coins),
         craftedJewelry: nextJewelry,
         masteredFacts: {
           ...prev.masteredFacts,
@@ -287,7 +287,7 @@ export default function App() {
         ...prev,
         xp: nextXp,
         level: computedLevel,
-        coins: prev.coins + coins,
+        coins: Math.max(0, prev.coins + coins),
         bushtitEnergy: Math.min(300, (prev.bushtitEnergy ?? 40) + energy),
         producePantry: nextProduce,
       };
@@ -302,7 +302,7 @@ export default function App() {
         ...prev,
         xp: nextXp,
         level: computedLevel,
-        coins: prev.coins + coins,
+        coins: Math.max(0, prev.coins + coins),
         bushtitEnergy: Math.min(300, (prev.bushtitEnergy ?? 40) + 10),
       };
     });

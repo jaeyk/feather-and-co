@@ -14,22 +14,12 @@ import { soundEngine } from '../utils/soundEngine';
 
 const FOOD_PACKS = [
   {
-    id: 'crumbs',
-    name: 'Planter Crumbs Pack',
-    emoji: '🌾',
-    cost: 0,
-    energy: 15,
-    xp: 5,
-    color: 'bg-stone-100',
-    reaction: 'Peck-peck! Free cozy crumbs!',
-  },
-  {
     id: 'berry-pack',
     name: 'Berry Trail Pack',
     emoji: '🫐',
-    cost: 5,
-    energy: 25,
-    xp: 12,
+    cost: 10,
+    energy: 20,
+    xp: 10,
     color: 'bg-rose-100',
     reaction: 'Yum!! Sweet courtyard berries!',
   },
@@ -37,9 +27,9 @@ const FOOD_PACKS = [
     id: 'sunflower-pack',
     name: 'Sunflower Crunch Pack',
     emoji: '🌻',
-    cost: 10,
+    cost: 20,
     energy: 40,
-    xp: 22,
+    xp: 20,
     color: 'bg-yellow-100',
     reaction: 'CRUNCH! Golden meadow power!',
   },
@@ -47,8 +37,8 @@ const FOOD_PACKS = [
     id: 'honey-bento',
     name: 'Honey-Nectar Bento',
     emoji: '🍯',
-    cost: 15,
-    energy: 60,
+    cost: 35,
+    energy: 70,
     xp: 35,
     color: 'bg-amber-100',
     reaction: 'So sweet! Ready to fly!',
@@ -57,11 +47,11 @@ const FOOD_PACKS = [
     id: 'enchanted-feast',
     name: 'Enchanted Glow-Feast',
     emoji: '✨',
-    cost: 25,
-    energy: 100,
-    xp: 55,
+    cost: 60,
+    energy: 120,
+    xp: 60,
     color: 'bg-fuchsia-100',
-    reaction: 'WHOA!! Max Enchanted Energy!',
+    reaction: 'WHOA!! Massive Enchanted Power!',
   },
 ];
 
@@ -155,7 +145,7 @@ export default function TrainingZone({
       soundEngine.playGentleOops();
       setFoodMessage({
         type: 'coach',
-        text: `You need ${pack.cost} Acorn Coins for ${pack.name} (you have ${coins}). Try Planter Crumbs for free!`,
+        text: `You need ${pack.cost} Acorn Coins for ${pack.name} (you have ${coins}). Earn coins in Times Tables, Quick Training, or the Quarry!`,
       });
       return;
     }
@@ -215,12 +205,20 @@ export default function TrainingZone({
       return;
     }
 
+    const syrupCost = 5;
+    if (coins < syrupCost) {
+      soundEngine.playGentleOops();
+      setPourMessage({
+        type: 'coach',
+        text: `You need ${syrupCost} Acorn Coins to serve a fresh Glow Smoothie (you have ${coins}). Solve a math problem to earn coins!`,
+      });
+      return;
+    }
+
     const uniqueColors = new Set(jarLayers.map((l) => l.id)).size;
     const isFull = jarLayers.length === MAX_JAR_PARTS;
-    const bonusXp = isFull ? 20 : 10;
-    const bonusCoins = isFull ? 10 : 5;
-
-    const gainEnergy = isFull ? 35 : 20;
+    const bonusXp = isFull ? 15 : 8;
+    const gainEnergy = isFull ? 25 : 15;
     const nextEnergy = Math.min(300, energy + gainEnergy);
     const nextEvo = getBushtitEvolution(nextEnergy, profile?.plumage || 'classic-grey');
     const didEvolve = nextEvo.tier > currentEvo.tier;
@@ -235,7 +233,7 @@ export default function TrainingZone({
 
     onServeDrink({
       xp: bonusXp,
-      coins: bonusCoins,
+      coins: -syrupCost,
       energy: gainEnergy,
       drinkName: `${uniqueColors}-Color Glow Smoothie`,
     });
@@ -244,7 +242,7 @@ export default function TrainingZone({
       type: 'success',
       text: didEvolve
         ? `⚡ EVOLVED TO ${nextEvo.formLabel.toUpperCase()}: ${nextEvo.title}!! Your smoothie unlocked powerful new wings! (+${gainEnergy}⚡)`
-        : `SLURP-CHIRP! ${profile?.name || 'Your Bushtit'} loved your ${jarLayers.length}/8 smoothie! (+${gainEnergy}⚡, +${bonusXp} XP, +${bonusCoins} Coins!)`,
+        : `SLURP-CHIRP! ${profile?.name || 'Your Bushtit'} loved your ${jarLayers.length}/8 smoothie! (−${syrupCost} Coins, +${gainEnergy}⚡, +${bonusXp} XP!)`,
     });
     setJarLayers([]);
   };
@@ -493,7 +491,7 @@ export default function TrainingZone({
               className="webtoon-btn w-full bg-emerald-400 hover:bg-emerald-300 text-stone-900 font-display font-bold text-xl py-3.5 px-6 rounded-2xl flex items-center justify-center gap-2 cursor-pointer"
             >
               <Sparkles className="w-6 h-6" />
-              Serve to {profile?.name || 'My Bushtit'}!
+              Serve Smoothie (5 Coins)
             </button>
           </div>
         </div>
@@ -574,7 +572,7 @@ export default function TrainingZone({
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-3xl">{pack.emoji}</span>
                     <span className="bg-white border-2 border-stone-800 rounded-full px-3 py-0.5 text-sm font-extrabold text-stone-900">
-                      {pack.cost === 0 ? 'FREE' : `${pack.cost} Coins`}
+                      {pack.cost} Coins
                     </span>
                   </div>
                   <p className="font-display text-lg font-bold text-stone-900 leading-tight">
