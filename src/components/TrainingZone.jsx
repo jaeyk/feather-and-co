@@ -34,6 +34,16 @@ const FOOD_PACKS = [
     reaction: 'WIGGLE-GULP! Bushtits love crunchy garden bugs!',
   },
   {
+    id: 'peppermint-cookie',
+    name: 'Peppermint Holly Cookie',
+    tag: '🎄 Holiday Snack!',
+    cost: 15,
+    energy: 35,
+    xp: 25,
+    color: 'bg-red-100',
+    reaction: 'MINTY-CRUNCH! Festive red, green & white holiday cookie!',
+  },
+  {
     id: 'acorn-tart',
     name: 'Acorn-Cap Berry Tart',
     tag: 'Big XP Boost!',
@@ -102,6 +112,21 @@ function FoodPackArt({ id }) {
           {/* Terracotta cup */}
           <path d="M14 26 L42 26 L38 48 L18 48 Z" fill="#EA580C" stroke="#292524" strokeWidth="2.5" strokeLinejoin="round" />
           <rect x="11" y="22" width="34" height="6" rx="3" fill="#F97316" stroke="#292524" strokeWidth="2.4" />
+        </svg>
+      );
+    case 'peppermint-cookie': // Red, Green & White Holiday Cookie with Holly & Peppermint Swirl!
+      return (
+        <svg width="52" height="52" viewBox="0 0 56 56" className="shrink-0">
+          <circle cx="28" cy="29" r="19" fill="#FFFFFF" stroke="#292524" strokeWidth="2.6" />
+          <path d="M28 10 A19 19 0 0 1 44 19 L28 29 Z" fill="#EF4444" />
+          <path d="M47 29 A19 19 0 0 1 37 45 L28 29 Z" fill="#EF4444" />
+          <path d="M19 45 A19 19 0 0 1 10 29 L28 29 Z" fill="#EF4444" />
+          <circle cx="28" cy="29" r="19" fill="none" stroke="#292524" strokeWidth="2.6" />
+          <circle cx="28" cy="29" r="6" fill="#FFFFFF" stroke="#292524" strokeWidth="2" />
+          {/* Green holly leaves & red berry on top */}
+          <ellipse cx="22" cy="13" rx="6" ry="3" transform="rotate(-20 22 13)" fill="#16A34A" stroke="#292524" strokeWidth="1.6" />
+          <ellipse cx="34" cy="13" rx="6" ry="3" transform="rotate(20 34 13)" fill="#16A34A" stroke="#292524" strokeWidth="1.6" />
+          <circle cx="28" cy="13" r="3.2" fill="#DC2626" stroke="#292524" strokeWidth="1.5" />
         </svg>
       );
     case 'acorn-tart': // Mini golden berry pie baked inside an acorn cap

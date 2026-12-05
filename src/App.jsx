@@ -1024,6 +1024,78 @@ export default function App() {
                         </div>
                       )}
 
+                      {/* Holiday Red-Green-White Item 1: Candy-Cane Snow Globe */}
+                      {gameState.unlockedNestItems.includes('snow-globe') && (
+                        <div className="bg-red-50 border-2 border-stone-800 rounded-2xl p-4 shadow-[3px_3px_0px_#292524] flex items-center gap-4">
+                          <NestItemArt itemId="snow-globe" size={72} />
+                          <div className="flex-1">
+                            <p className="font-display font-bold text-lg text-stone-900">
+                              Candy-Cane Snow Globe
+                            </p>
+                            <p className="text-sm font-bold text-emerald-800">
+                              Red, green &amp; white winter wonderland!
+                            </p>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                soundEngine.playHint();
+                                soundEngine.playSuccess();
+                              }}
+                              className="webtoon-btn mt-2 bg-red-200 hover:bg-red-100 rounded-xl px-3.5 py-1.5 text-sm font-extrabold text-stone-900 cursor-pointer"
+                            >
+                              Shake Snowflakes! ❄️
+                            </button>
+                          </div>
+                        </div>
+                      )}
+
+                      {/* Holiday Red-Green-White Item 2: Peppermint Cocoa Mug */}
+                      {gameState.unlockedNestItems.includes('holiday-cocoa') && (
+                        <div className="bg-white border-2 border-stone-800 rounded-2xl p-4 shadow-[3px_3px_0px_#292524] flex items-center gap-4">
+                          <NestItemArt itemId="holiday-cocoa" size={72} />
+                          <div className="flex-1">
+                            <p className="font-display font-bold text-lg text-stone-900">
+                              Peppermint Cocoa Mug
+                            </p>
+                            <p className="text-sm font-bold text-rose-700">
+                              Warm cocoa with marshmallows &amp; holly!
+                            </p>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                soundEngine.playPour(true, 6);
+                                soundEngine.playChirp();
+                              }}
+                              className="webtoon-btn mt-2 bg-emerald-200 hover:bg-emerald-100 rounded-xl px-3.5 py-1.5 text-sm font-extrabold text-stone-900 cursor-pointer"
+                            >
+                              Sip Hot Cocoa! ☕
+                            </button>
+                          </div>
+                        </div>
+                      )}
+
+                      {/* Holiday Red-Green-White Item 3: Holly Twinkle Garland */}
+                      {gameState.unlockedNestItems.includes('holiday-garland') && (
+                        <div className="bg-emerald-50 border-2 border-stone-800 rounded-2xl p-4 shadow-[3px_3px_0px_#292524] flex items-center gap-4">
+                          <NestItemArt itemId="holiday-garland" size={72} />
+                          <div className="flex-1">
+                            <p className="font-display font-bold text-lg text-stone-900">
+                              Holly Twinkle Garland
+                            </p>
+                            <p className="text-sm font-bold text-emerald-900">
+                              Festive evergreen wreath with red bows!
+                            </p>
+                            <button
+                              type="button"
+                              onClick={() => soundEngine.playLevelUpCeremony()}
+                              className="webtoon-btn mt-2 bg-rose-200 hover:bg-rose-100 rounded-xl px-3.5 py-1.5 text-sm font-extrabold text-stone-900 cursor-pointer"
+                            >
+                              Play Holiday Jingle! 🎄
+                            </button>
+                          </div>
+                        </div>
+                      )}
+
                       {/* 4. Interactive Future-Self Tip Notepad */}
                       {gameState.unlockedNestItems.includes('future-notepad') && (
                         <div className="md:col-span-2 bg-yellow-50 border-2 border-stone-800 rounded-2xl p-4 shadow-[3px_3px_0px_#292524] space-y-2.5">

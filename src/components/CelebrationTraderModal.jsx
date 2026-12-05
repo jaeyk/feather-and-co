@@ -14,6 +14,72 @@ export const LAVA_LAMP_THEMES = [
 ];
 
 export function NestItemArt({ itemId, lavaThemeIndex = 0, size = 56 }) {
+  if (itemId === 'snow-globe') {
+    return (
+      <svg width={size} height={size} viewBox="0 0 64 64" className="shrink-0">
+        {/* Glass snow globe sphere */}
+        <circle cx="32" cy="28" r="20" fill="#E0F2FE" stroke="#292524" strokeWidth="2.5" />
+        {/* Tiny evergreen pine tree inside */}
+        <polygon points="32,14 21,34 43,34" fill="#16A34A" stroke="#292524" strokeWidth="2" strokeLinejoin="round" />
+        <circle cx="29" cy="26" r="2" fill="#EF4444" />
+        <circle cx="35" cy="29" r="2" fill="#FACC15" />
+        {/* Floating white snowflakes */}
+        <circle cx="22" cy="20" r="2.2" fill="#FFFFFF" className="animate-float-germ" />
+        <circle cx="42" cy="22" r="2.2" fill="#FFFFFF" className="animate-float-germ" style={{ animationDelay: '0.5s' }} />
+        <circle cx="26" cy="14" r="1.8" fill="#FFFFFF" />
+        {/* Snowy floor */}
+        <path d="M15 37 Q32 33 49 37 L46 43 L18 43 Z" fill="#FFFFFF" stroke="#292524" strokeWidth="2" />
+        {/* Festive Red-and-White Striped Base */}
+        <path d="M16 42 L48 42 L51 54 L13 54 Z" fill="#EF4444" stroke="#292524" strokeWidth="2.5" strokeLinejoin="round" />
+        <line x1="25" y1="42" x2="23" y2="54" stroke="#FFFFFF" strokeWidth="3.5" />
+        <line x1="39" y1="42" x2="41" y2="54" stroke="#FFFFFF" strokeWidth="3.5" />
+      </svg>
+    );
+  }
+
+  if (itemId === 'holiday-cocoa') {
+    return (
+      <svg width={size} height={size} viewBox="0 0 64 64" className="shrink-0">
+        {/* Candy Cane sticking out */}
+        <path d="M38 22 L43 10 Q46 5 51 9 Q53 12 49 15" fill="none" stroke="#EF4444" strokeWidth="4.5" strokeLinecap="round" />
+        <path d="M38 22 L43 10 Q46 5 51 9" fill="none" stroke="#FFFFFF" strokeWidth="2" strokeDasharray="4 4" strokeLinecap="round" />
+        {/* Mug Handle */}
+        <path d="M44 26 C54 26 54 44 44 44" fill="none" stroke="#EF4444" strokeWidth="5.5" strokeLinecap="round" />
+        <path d="M44 26 C54 26 54 44 44 44" fill="none" stroke="#292524" strokeWidth="1.8" strokeLinecap="round" />
+        {/* Red-and-White Striped Cocoa Mug */}
+        <rect x="14" y="20" width="32" height="32" rx="7" fill="#EF4444" stroke="#292524" strokeWidth="2.5" />
+        <rect x="14" y="30" width="32" height="8" fill="#FFFFFF" stroke="#292524" strokeWidth="1.8" />
+        {/* Fluffy white marshmallows on top */}
+        <circle cx="24" cy="20" r="5" fill="#FFFFFF" stroke="#292524" strokeWidth="2" />
+        <circle cx="33" cy="19" r="5.5" fill="#FFFFFF" stroke="#292524" strokeWidth="2" />
+        {/* Green holly leaf & berry */}
+        <ellipse cx="26" cy="34" rx="5" ry="2.5" transform="rotate(-18 26 34)" fill="#16A34A" stroke="#292524" strokeWidth="1.3" />
+        <ellipse cx="34" cy="34" rx="5" ry="2.5" transform="rotate(18 34 34)" fill="#16A34A" stroke="#292524" strokeWidth="1.3" />
+        <circle cx="30" cy="34" r="2.6" fill="#DC2626" stroke="#292524" strokeWidth="1.2" />
+      </svg>
+    );
+  }
+
+  if (itemId === 'holiday-garland') {
+    return (
+      <svg width={size} height={size} viewBox="0 0 64 64" className="shrink-0">
+        {/* Lush Evergreen Wreath Ring */}
+        <circle cx="32" cy="34" r="18" fill="none" stroke="#15803D" strokeWidth="11" />
+        <circle cx="32" cy="34" r="23" fill="none" stroke="#292524" strokeWidth="2.2" />
+        <circle cx="32" cy="34" r="12.5" fill="none" stroke="#292524" strokeWidth="2.2" />
+        {/* Red & White Holly Berries around wreath */}
+        <circle cx="16" cy="30" r="3.2" fill="#EF4444" stroke="#292524" strokeWidth="1.3" />
+        <circle cx="48" cy="30" r="3.2" fill="#FFFFFF" stroke="#292524" strokeWidth="1.3" />
+        <circle cx="22" cy="48" r="3.2" fill="#FFFFFF" stroke="#292524" strokeWidth="1.3" />
+        <circle cx="42" cy="48" r="3.2" fill="#EF4444" stroke="#292524" strokeWidth="1.3" />
+        {/* Big Festive Red Bow at Top */}
+        <polygon points="32,16 19,8 19,22" fill="#EF4444" stroke="#292524" strokeWidth="2" strokeLinejoin="round" />
+        <polygon points="32,16 45,8 45,22" fill="#EF4444" stroke="#292524" strokeWidth="2" strokeLinejoin="round" />
+        <circle cx="32" cy="16" r="4" fill="#FFFFFF" stroke="#292524" strokeWidth="1.8" />
+      </svg>
+    );
+  }
+
   if (itemId === 'lava-lamp') {
     const theme = LAVA_LAMP_THEMES[lavaThemeIndex % LAVA_LAMP_THEMES.length];
     return (

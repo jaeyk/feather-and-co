@@ -1338,6 +1338,162 @@ export function BushtitAvatar({
           <rect x="64" y="51" width="6" height="11" rx="3" fill="#FEF08A" />
         </g>
       )}
+
+      {/* Holiday Wearable 1: Winter Knit Hat (Red, Green & White with Fluffy Pom-Pom!) */}
+      {gearId === 'winter-hat' && (
+        <g transform="rotate(6 64 36)">
+          {/* Cozy red knit dome */}
+          <path
+            d="M42 40 C44 16 84 16 86 40 Z"
+            fill="#EF4444"
+            stroke="#292524"
+            strokeWidth="2.6"
+            strokeLinejoin="round"
+          />
+          {/* Festive green & white stripe across hat */}
+          <path
+            d="M46 31 Q64 27 82 31"
+            fill="none"
+            stroke="#16A34A"
+            strokeWidth="4.5"
+            strokeLinecap="round"
+          />
+          <path
+            d="M49 25 Q64 22 79 25"
+            fill="none"
+            stroke="#FFFFFF"
+            strokeWidth="2.5"
+            strokeDasharray="4 4"
+            strokeLinecap="round"
+          />
+          {/* Fluffy white ribbed cuff */}
+          <rect
+            x="39"
+            y="36"
+            width="50"
+            height="9"
+            rx="4.5"
+            fill="#FFFFFF"
+            stroke="#292524"
+            strokeWidth="2.4"
+          />
+          {/* Fluffy white pom-pom on top */}
+          <circle cx="64" cy="15" r="7.5" fill="#FFFFFF" stroke="#292524" strokeWidth="2.4" />
+        </g>
+      )}
+
+      {/* Holiday Wearable 2: Fluffy Winter Earmuffs (Red, Green Holly & Snow-White!) */}
+      {gearId === 'earmuffs' && (
+        <g>
+          {/* Red winter headband */}
+          <path
+            d="M42 48 C46 26 84 26 87 50"
+            fill="none"
+            stroke="#DC2626"
+            strokeWidth="5"
+            strokeLinecap="round"
+          />
+          <path
+            d="M42 48 C46 26 84 26 87 50"
+            fill="none"
+            stroke="#292524"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+          />
+          {/* Giant snow-white fluffy earmuff puff on cheek */}
+          <circle cx="68" cy="57" r="11" fill="#FFFFFF" stroke="#292524" strokeWidth="2.5" />
+          <circle cx="68" cy="57" r="6" fill="#FEE2E2" />
+          {/* Tiny green holly leaf & red berry clip */}
+          <ellipse cx="75" cy="48" rx="5" ry="2.6" transform="rotate(-25 75 48)" fill="#16A34A" stroke="#292524" strokeWidth="1.4" />
+          <circle cx="71" cy="49" r="2.4" fill="#EF4444" stroke="#292524" strokeWidth="1.2" />
+        </g>
+      )}
+
+      {/* Holiday Wearable 3: Reindeer Headband (Antlers, Green Holly & Shiny Red Rudolph Nose!) */}
+      {gearId === 'reindeer-headband' && (
+        <g>
+          {/* Red headband */}
+          <path
+            d="M42 44 Q64 34 86 44"
+            fill="none"
+            stroke="#DC2626"
+            strokeWidth="4.8"
+            strokeLinecap="round"
+          />
+          {/* Left & right bouncy brown reindeer antlers */}
+          <path
+            d="M52 38 L44 16 M47 26 L38 22 M49 30 L56 22"
+            fill="none"
+            stroke="#92400E"
+            strokeWidth="4"
+            strokeLinecap="round"
+          />
+          <path
+            d="M76 38 L84 16 M81 26 L90 22 M79 30 L72 22"
+            fill="none"
+            stroke="#92400E"
+            strokeWidth="4"
+            strokeLinecap="round"
+          />
+          {/* Green holly leaves & red berries at center */}
+          <ellipse cx="59" cy="37" rx="5.5" ry="2.8" transform="rotate(-15 59 37)" fill="#16A34A" stroke="#292524" strokeWidth="1.5" />
+          <ellipse cx="69" cy="37" rx="5.5" ry="2.8" transform="rotate(15 69 37)" fill="#16A34A" stroke="#292524" strokeWidth="1.5" />
+          <circle cx="64" cy="37" r="3" fill="#EF4444" stroke="#292524" strokeWidth="1.4" />
+          {/* Playful glowing red Rudolph nose on beak tip! */}
+          <circle cx="30" cy="60" r="4.5" fill="#EF4444" stroke="#292524" strokeWidth="1.8" />
+          <circle cx="29" cy="58.5" r="1.4" fill="#FFFFFF" />
+        </g>
+      )}
+
+      {/* Holiday Wearable 4: Christmas Tree Outfit (Evergreen Costume + Red/White/Gold Ornaments + Star!) */}
+      {gearId === 'christmas-tree-outfit' && (
+        <g>
+          {/* Tiered Evergreen Christmas Tree Poncho over body */}
+          <path
+            d="M41 78 L72 58 L104 82 L94 96 Q70 105 42 94 Z"
+            fill="#15803D"
+            stroke="#292524"
+            strokeWidth="2.6"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M45 68 L70 50 L98 70 Q72 78 45 68 Z"
+            fill="#16A34A"
+            stroke="#292524"
+            strokeWidth="2.4"
+            strokeLinejoin="round"
+          />
+          {/* White snowy tinsel garland zigzag */}
+          <path
+            d="M48 76 Q60 82 72 74 Q84 82 96 76"
+            fill="none"
+            stroke="#FFFFFF"
+            strokeWidth="2.8"
+            strokeLinecap="round"
+          />
+          {/* Red, White & Gold Christmas Ornaments */}
+          <circle cx="56" cy="84" r="4" fill="#EF4444" stroke="#292524" strokeWidth="1.6" />
+          <circle cx="74" cy="88" r="4" fill="#FACC15" stroke="#292524" strokeWidth="1.6" />
+          <circle cx="88" cy="84" r="4" fill="#FFFFFF" stroke="#292524" strokeWidth="1.6" />
+          <circle cx="66" cy="65" r="3.5" fill="#EF4444" stroke="#292524" strokeWidth="1.5" />
+          <circle cx="82" cy="67" r="3.2" fill="#FEF08A" stroke="#292524" strokeWidth="1.5" />
+          {/* Evergreen Tree Hat & Golden Star Topper on Head! */}
+          <polygon
+            points="64,12 46,38 82,38"
+            fill="#16A34A"
+            stroke="#292524"
+            strokeWidth="2.4"
+            strokeLinejoin="round"
+          />
+          <polygon
+            points="64,3 66.5,9.5 73.5,10 68,14.5 69.8,21 64,17 58.2,21 60,14.5 54.5,10 61.5,9.5"
+            fill="#FACC15"
+            stroke="#292524"
+            strokeWidth="1.6"
+            strokeLinejoin="round"
+          />
+        </g>
+      )}
     </svg>
   );
 }
