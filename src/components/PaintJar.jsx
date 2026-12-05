@@ -191,7 +191,25 @@ export default function PaintJar({
             </button>
             {showFractionRuler && (
               <div className="mt-2 bg-indigo-50 border-2 border-stone-800 rounded-2xl p-3 flex flex-wrap gap-2 text-base font-extrabold text-stone-900">
-                {beakerTicks === 10 ? (
+                {beakerTicks === 12 ? (
+                  <>
+                    <span className="bg-white border-2 border-stone-800 rounded-lg px-3 py-1">
+                      1/6 = 2/12
+                    </span>
+                    <span className="bg-white border-2 border-stone-800 rounded-lg px-3 py-1">
+                      1/4 = 3/12
+                    </span>
+                    <span className="bg-white border-2 border-stone-800 rounded-lg px-3 py-1">
+                      1/3 = 4/12
+                    </span>
+                    <span className="bg-white border-2 border-stone-800 rounded-lg px-3 py-1">
+                      1/2 = 6/12
+                    </span>
+                    <span className="bg-white border-2 border-stone-800 rounded-lg px-3 py-1">
+                      2/3 = 8/12
+                    </span>
+                  </>
+                ) : beakerTicks === 10 ? (
                   <>
                     <span className="bg-white border-2 border-stone-800 rounded-lg px-3 py-1">
                       1/5 = 2/10 = 0.2
@@ -300,25 +318,38 @@ export default function PaintJar({
               const tickNum = beakerTicks - idx;
               const isLandmark =
                 (beakerTicks === 8 && (tickNum === 2 || tickNum === 4 || tickNum === 6)) ||
-                (beakerTicks === 10 && (tickNum === 2 || tickNum === 4 || tickNum === 5 || tickNum === 6));
+                (beakerTicks === 10 && (tickNum === 2 || tickNum === 4 || tickNum === 5 || tickNum === 6)) ||
+                (beakerTicks === 12 && (tickNum === 2 || tickNum === 3 || tickNum === 4 || tickNum === 6 || tickNum === 8));
               const landmarkText =
-                beakerTicks === 10
-                  ? tickNum === 5
+                beakerTicks === 12
+                  ? tickNum === 6
                     ? '1/2'
-                    : tickNum === 2
-                      ? '1/5'
-                      : tickNum === 4
-                        ? '2/5'
+                    : tickNum === 4
+                      ? '1/3'
+                      : tickNum === 8
+                        ? '2/3'
+                        : tickNum === 3
+                          ? '1/4'
+                          : tickNum === 2
+                            ? '1/6'
+                            : ''
+                  : beakerTicks === 10
+                    ? tickNum === 5
+                      ? '1/2'
+                      : tickNum === 2
+                        ? '1/5'
+                        : tickNum === 4
+                          ? '2/5'
+                          : tickNum === 6
+                            ? '3/5'
+                            : ''
+                    : tickNum === 4
+                      ? '1/2'
+                      : tickNum === 2
+                        ? '1/4'
                         : tickNum === 6
-                          ? '3/5'
-                          : ''
-                  : tickNum === 4
-                    ? '1/2'
-                    : tickNum === 2
-                      ? '1/4'
-                      : tickNum === 6
-                        ? '3/4'
-                        : '';
+                          ? '3/4'
+                          : '';
 
               return (
                 <div
