@@ -66,10 +66,84 @@ export function BushtitAvatar({
       tail: '#9E7D52',
       belly: '#FEF7DF',
       cheek: '#FDBA74',
+      bg: '#FEF3C7',
+    },
+    sunflower: {
+      cap: '#78350F',
+      back: '#FACC15',
+      wing: '#92400E',
+      tail: '#B45309',
+      belly: '#FEF9C3',
+      cheek: '#FB923C',
+      bg: '#FEF08A',
+    },
+    enchanted: {
+      cap: '#7E22CE',
+      back: '#C084FC',
+      wing: '#2DD4BF',
+      tail: '#A855F7',
+      belly: '#FAE8FF',
+      cheek: '#FEF08A',
+      bg: '#E9D5FF',
+    },
+    royal: {
+      cap: '#312E81',
+      back: '#4F46E5',
+      wing: '#F59E0B',
+      tail: '#3730A3',
+      belly: '#FEF3C7',
+      cheek: '#F472B6',
+      bg: '#E0E7FF',
+    },
+    forest: {
+      cap: '#166534',
+      back: '#22C55E',
+      wing: '#15803D',
+      tail: '#166534',
+      belly: '#DCFCE7',
+      cheek: '#FDA4AF',
+      bg: '#D1FAE5',
+    },
+    zombie: {
+      cap: '#4D7C0F',
+      back: '#86EFAC',
+      wing: '#3F6212',
+      tail: '#65A30D',
+      belly: '#ECFCCB',
+      cheek: '#C084FC',
+      bg: '#ECFCCB',
+    },
+    corrupted: {
+      cap: '#1E1B4B',
+      back: '#312E81',
+      wing: '#BE123C',
+      tail: '#4C1D95',
+      belly: '#4338CA',
+      cheek: '#22D3EE',
+      bg: '#DDD6FE',
+    },
+    angel: {
+      cap: '#F8FAFC',
+      back: '#FFFFFF',
+      wing: '#BAE6FD',
+      tail: '#E0F2FE',
+      belly: '#FEF9C3',
+      cheek: '#FBCFE8',
+      bg: '#E0F2FE',
+    },
+    devil: {
+      cap: '#991B1B',
+      back: '#EF4444',
+      wing: '#450A0A',
+      tail: '#991B1B',
+      belly: '#FCA5A5',
+      cheek: '#FACC15',
+      bg: '#FEE2E2',
     },
   };
 
   const p = palettes[plumage.id] || palettes['classic-grey'];
+  const skinId = plumage.id;
 
   return (
     <svg
@@ -81,17 +155,36 @@ export function BushtitAvatar({
       aria-label={`Bushtit Explorer with ${plumage.name} plumage`}
     >
       {/* Cozy circular webtoon frame */}
-      <circle cx="76" cy="76" r="62" fill="#FEF3C7" stroke="#292524" strokeWidth="3.5" />
+      <circle cx="76" cy="76" r="62" fill={p.bg || '#FEF3C7'} stroke="#292524" strokeWidth="3.5" />
       <circle
         cx="76"
         cy="76"
         r="55"
         fill="none"
-        stroke="#F59E0B"
+        stroke={skinId === 'corrupted' ? '#E11D48' : skinId === 'enchanted' ? '#A855F7' : '#F59E0B'}
         strokeWidth="1.5"
         strokeDasharray="4 6"
-        opacity="0.55"
+        opacity="0.6"
       />
+
+      {/* Sunflower Petals Halo behind the bird! */}
+      {skinId === 'sunflower' && (
+        <g transform="translate(65, 56)">
+          {[0, 40, 80, 120, 160, 200, 240, 280, 320].map((deg) => (
+            <ellipse
+              key={deg}
+              cx="0"
+              cy="-30"
+              rx="6.5"
+              ry="12"
+              transform={`rotate(${deg})`}
+              fill="#FACC15"
+              stroke="#292524"
+              strokeWidth="2"
+            />
+          ))}
+        </g>
+      )}
 
       {/* Little courtyard twig perch */}
       <path
@@ -137,6 +230,17 @@ export function BushtitAvatar({
         strokeLinecap="round"
         opacity="0.65"
       />
+
+      {/* Devil skin cute pointy arrow tail-tip! */}
+      {skinId === 'devil' && (
+        <polygon
+          points="146,118 158,113 155,127 142,126"
+          fill="#DC2626"
+          stroke="#292524"
+          strokeWidth="2.4"
+          strokeLinejoin="round"
+        />
+      )}
 
       {/* Delicate thin bushtit legs gripping the twig */}
       <path
@@ -239,6 +343,17 @@ export function BushtitAvatar({
           strokeWidth="3"
           strokeLinecap="round"
         />
+      ) : skinId === 'corrupted' ? (
+        <g>
+          <circle cx="52" cy="54" r="6" fill="#0F172A" stroke="#22D3EE" strokeWidth="2" />
+          <circle cx="52" cy="54" r="2.8" fill="#22D3EE" />
+          <circle cx="51" cy="52.5" r="1.1" fill="#FFFFFF" />
+        </g>
+      ) : skinId === 'zombie' ? (
+        <g>
+          <circle cx="52" cy="54" r="6.4" fill="#FEF08A" stroke="#292524" strokeWidth="2.2" />
+          <circle cx="51" cy="55" r="2.2" fill="#292524" />
+        </g>
       ) : (
         <g>
           <circle cx="52" cy="54" r="5.3" fill="#292524" />
@@ -250,6 +365,134 @@ export function BushtitAvatar({
 
       {/* Soft blush cheek */}
       <ellipse cx="56" cy="63" rx="4.5" ry="2.8" fill={p.cheek} opacity="0.65" />
+
+      {/* === SPECIAL SKIN FLAIR ACCESSORIES === */}
+      {/* Angel: Glowing Golden Halo */}
+      {skinId === 'angel' && (
+        <g>
+          <ellipse
+            cx="65"
+            cy="22"
+            rx="19"
+            ry="6"
+            fill="none"
+            stroke="#FACC15"
+            strokeWidth="5"
+          />
+          <ellipse
+            cx="65"
+            cy="22"
+            rx="19"
+            ry="6"
+            fill="none"
+            stroke="#292524"
+            strokeWidth="1.8"
+          />
+        </g>
+      )}
+
+      {/* Devil: Cute Little Crimson Horns */}
+      {skinId === 'devil' && (
+        <g>
+          <path
+            d="M52 38 Q46 24 56 26 Q56 32 60 36 Z"
+            fill="#7F1D1D"
+            stroke="#292524"
+            strokeWidth="2.2"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M74 37 Q82 23 86 29 Q81 35 79 40 Z"
+            fill="#7F1D1D"
+            stroke="#292524"
+            strokeWidth="2.2"
+            strokeLinejoin="round"
+          />
+        </g>
+      )}
+
+      {/* Royal: Tiny Jeweled Golden Crown */}
+      {skinId === 'royal' && (
+        <g transform="translate(65, 31) rotate(5)">
+          <polygon
+            points="-15,4 -13,-10 -5,-2 0,-13 5,-2 13,-10 15,4"
+            fill="#FACC15"
+            stroke="#292524"
+            strokeWidth="2.4"
+            strokeLinejoin="round"
+          />
+          <circle cx="0" cy="-2" r="2.6" fill="#EF4444" stroke="#292524" strokeWidth="1.2" />
+          <circle cx="-9" cy="0" r="1.8" fill="#38BDF8" />
+          <circle cx="9" cy="0" r="1.8" fill="#38BDF8" />
+        </g>
+      )}
+
+      {/* Forest: Sprouting Twin Oak Leaves on Head */}
+      {skinId === 'forest' && (
+        <g transform="translate(65, 34)">
+          <path d="M0 0 Q-12 -14 -20 -6 Q-10 4 0 0 Z" fill="#4ADE80" stroke="#292524" strokeWidth="2.2" />
+          <path d="M0 0 Q10 -16 19 -8 Q10 2 0 0 Z" fill="#22C55E" stroke="#292524" strokeWidth="2.2" />
+        </g>
+      )}
+
+      {/* Zombie: Cozy Cute Band-Aid Patch & Goofy Belly Stitch */}
+      {skinId === 'zombie' && (
+        <g>
+          <rect
+            x="72"
+            y="69"
+            width="16"
+            height="7"
+            rx="2.5"
+            transform="rotate(-18 80 72)"
+            fill="#FEF3C7"
+            stroke="#292524"
+            strokeWidth="1.8"
+          />
+          <path
+            d="M49 82 Q57 86 64 81 M53 80 L52 86 M59 81 L60 86"
+            fill="none"
+            stroke="#292524"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+          />
+        </g>
+      )}
+
+      {/* Enchanted: Floating Starlight Sparkles */}
+      {skinId === 'enchanted' && (
+        <g>
+          <path
+            d="M36 32 L38 26 L40 32 L46 34 L40 36 L38 42 L36 36 L30 34 Z"
+            fill="#FEF08A"
+            stroke="#292524"
+            strokeWidth="1.3"
+          />
+          <path
+            d="M104 42 L106 37 L108 42 L113 44 L108 46 L106 51 L104 46 L99 44 Z"
+            fill="#5EEAD4"
+            stroke="#292524"
+            strokeWidth="1.3"
+          />
+          <circle cx="96" cy="28" r="3" fill="#F0ABFC" stroke="#292524" strokeWidth="1.2" />
+        </g>
+      )}
+
+      {/* Corrupted: Floating Neon Void Shards & Wing Lightning */}
+      {skinId === 'corrupted' && (
+        <g>
+          <polygon points="34,34 40,24 44,35 38,42" fill="#F43F5E" stroke="#292524" strokeWidth="1.8" />
+          <polygon points="106,46 112,35 116,48 110,54" fill="#22D3EE" stroke="#292524" strokeWidth="1.8" />
+          <path
+            d="M74 70 L82 76 L77 81 L88 86"
+            fill="none"
+            stroke="#22D3EE"
+            strokeWidth="2.2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </g>
+      )}
 
       {/* Unlocked Maker Gear 1: Firefly Miner Headlamp */}
       {gearId === 'headlamp' && (
@@ -436,12 +679,12 @@ export default function BushtitCreator({
             </div>
           </div>
 
-          {/* 2. Feathers */}
+          {/* 2. Bushtit Skins */}
           <div>
             <p className="text-base font-extrabold text-stone-800 mb-2">
-              2. Feathers
+              2. Bushtit Skin ({PLUMAGE_OPTIONS.length} Styles!)
             </p>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 max-h-56 overflow-y-auto pr-1">
               {PLUMAGE_OPTIONS.map((option) => {
                 const isSelected = plumage === option.id;
                 return (
@@ -452,21 +695,21 @@ export default function BushtitCreator({
                       setPlumage(option.id);
                       soundEngine.playChirp();
                     }}
-                    className={`rounded-xl border-2 border-stone-800 p-3.5 transition-all flex items-center justify-between gap-2 cursor-pointer ${
+                    className={`rounded-xl border-2 border-stone-800 p-2.5 transition-all flex items-center justify-between gap-2 cursor-pointer ${
                       isSelected
                         ? 'bg-amber-200 shadow-[3px_3px_0px_#292524] -translate-y-0.5'
                         : 'bg-white hover:bg-amber-50 shadow-[2px_2px_0px_#292524]'
                     }`}
                   >
-                    <div className="flex items-center gap-2.5">
+                    <div className="flex items-center gap-2 min-w-0">
                       <span
-                        className={`w-6 h-6 rounded-full border-2 border-stone-800 shrink-0 ${option.swatchBg}`}
+                        className={`w-5 h-5 rounded-full border-2 border-stone-800 shrink-0 ${option.swatchBg}`}
                       />
-                      <span className="font-display font-bold text-base text-stone-900 text-left">
+                      <span className="font-display font-bold text-sm text-stone-900 text-left truncate">
                         {option.name}
                       </span>
                     </div>
-                    {isSelected && <Check className="w-5 h-5 text-stone-900 shrink-0" />}
+                    {isSelected && <Check className="w-4 h-4 text-stone-900 shrink-0" />}
                   </button>
                 );
               })}
