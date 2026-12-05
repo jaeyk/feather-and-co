@@ -197,10 +197,13 @@ export default function PaintJar({
                       1/5 = 2/10 = 0.2
                     </span>
                     <span className="bg-white border-2 border-stone-800 rounded-lg px-3 py-1">
-                      3/10 = 0.3
+                      2/5 = 4/10 = 0.4
                     </span>
                     <span className="bg-white border-2 border-stone-800 rounded-lg px-3 py-1">
                       1/2 = 5/10 = 0.5
+                    </span>
+                    <span className="bg-white border-2 border-stone-800 rounded-lg px-3 py-1">
+                      3/5 = 6/10 = 0.6
                     </span>
                   </>
                 ) : (
@@ -297,14 +300,18 @@ export default function PaintJar({
               const tickNum = beakerTicks - idx;
               const isLandmark =
                 (beakerTicks === 8 && (tickNum === 2 || tickNum === 4 || tickNum === 6)) ||
-                (beakerTicks === 10 && (tickNum === 2 || tickNum === 5));
+                (beakerTicks === 10 && (tickNum === 2 || tickNum === 4 || tickNum === 5 || tickNum === 6));
               const landmarkText =
                 beakerTicks === 10
                   ? tickNum === 5
                     ? '1/2'
                     : tickNum === 2
                       ? '1/5'
-                      : ''
+                      : tickNum === 4
+                        ? '2/5'
+                        : tickNum === 6
+                          ? '3/5'
+                          : ''
                   : tickNum === 4
                     ? '1/2'
                     : tickNum === 2
