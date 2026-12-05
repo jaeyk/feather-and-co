@@ -218,109 +218,103 @@ export function BushtitAvatar({
             opacity={formTier === 3 ? '0.26' : '0.16'}
           />
 
-          {/* Powerful Spread Wings customized per skin! */}
+          {/* Powerful Spread Wings customized per skin (sleek & well-proportioned!) */}
           {skinId === 'corrupted' || skinId === 'devil' ? (
-            /* Jagged Powerful Void / Dragon Bat-Wings */
+            /* Sleek Void / Dragon Bat-Wings */
             <g>
-              {/* Left sweeping jagged wing */}
               <path
                 d={
                   formTier === 3
-                    ? 'M52 68 L6 22 L20 50 L2 60 L26 72 L16 88 L48 82 Z'
-                    : 'M52 68 L14 34 L25 56 L14 68 L46 80 Z'
+                    ? 'M52 68 L18 34 L28 54 L16 64 L32 72 L24 84 L48 80 Z'
+                    : 'M52 68 L24 44 L32 58 L24 68 L48 78 Z'
                 }
                 fill={skinId === 'corrupted' ? '#4C1D95' : '#7F1D1D'}
                 stroke="#292524"
-                strokeWidth="2.8"
+                strokeWidth="2.6"
                 strokeLinejoin="round"
               />
-              {/* Right sweeping jagged wing */}
               <path
                 d={
                   formTier === 3
-                    ? 'M94 64 L148 18 L134 48 L154 58 L128 72 L138 88 L98 80 Z'
-                    : 'M94 64 L138 30 L126 54 L138 66 L98 78 Z'
+                    ? 'M94 66 L132 32 L122 52 L136 62 L118 72 L126 84 L98 78 Z'
+                    : 'M94 66 L126 42 L118 58 L126 68 L98 76 Z'
                 }
                 fill={skinId === 'corrupted' ? '#BE123C' : '#DC2626'}
                 stroke="#292524"
-                strokeWidth="2.8"
+                strokeWidth="2.6"
                 strokeLinejoin="round"
               />
-              {/* Glowing neon/fire wing veins */}
               <path
-                d="M46 70 L20 46 M98 66 L130 42"
+                d="M46 70 L28 52 M98 66 L120 48"
                 stroke={skinId === 'corrupted' ? '#22D3EE' : '#FACC15'}
-                strokeWidth={formTier === 3 ? '3.2' : '2.2'}
+                strokeWidth={formTier === 3 ? '2.6' : '2'}
                 strokeLinecap="round"
               />
             </g>
           ) : skinId === 'enchanted' ? (
-            /* Shimmering Magic Fairy Wings */
+            /* Neat Magic Fairy Wings */
             <g>
               <path
                 d={
                   formTier === 3
-                    ? 'M52 68 C10 20 2 58 26 76 C12 88 26 102 48 84 Z'
-                    : 'M52 68 C18 32 14 62 32 76 C22 86 32 94 48 82 Z'
+                    ? 'M52 68 C22 34 14 60 32 74 C22 84 32 94 48 82 Z'
+                    : 'M52 68 C26 42 22 64 36 74 C28 82 36 90 48 80 Z'
                 }
                 fill="#2DD4BF"
                 stroke="#292524"
-                strokeWidth="2.6"
+                strokeWidth="2.5"
               />
               <path
                 d={
                   formTier === 3
-                    ? 'M94 66 C140 16 150 56 122 76 C138 88 122 102 98 82 Z'
-                    : 'M94 66 C130 28 136 60 116 74 C126 84 116 94 98 80 Z'
+                    ? 'M94 66 C126 30 136 58 116 74 C128 84 116 94 98 80 Z'
+                    : 'M94 66 C120 40 126 62 112 74 C120 82 112 90 98 78 Z'
                 }
                 fill="#F0ABFC"
                 stroke="#292524"
-                strokeWidth="2.6"
+                strokeWidth="2.5"
               />
-              <circle cx="28" cy="54" r="4" fill="#FEF08A" />
-              <circle cx="122" cy="52" r="4" fill="#FEF08A" />
+              <circle cx="32" cy="58" r="3.5" fill="#FEF08A" />
+              <circle cx="116" cy="56" r="3.5" fill="#FEF08A" />
             </g>
           ) : (
-            /* Majestic Feathered Spread Wings (Angel, Royal, Sunflower, Forest, Zombie, Classic!) */
+            /* Balanced Feathered Spread Wings */
             <g>
-              {/* Left Feather Wing */}
               <path
                 d={
                   formTier === 3
-                    ? 'M52 68 C22 24 4 38 14 58 C4 64 12 76 26 76 C18 86 32 92 48 82 Z'
-                    : 'M52 68 C26 36 14 48 22 64 C16 72 26 82 48 80 Z'
+                    ? 'M52 68 C28 34 16 46 24 62 C18 68 24 76 34 76 C28 84 36 88 48 80 Z'
+                    : 'M52 68 C32 44 22 52 28 66 C24 72 32 80 48 78 Z'
                 }
                 fill={skinId === 'angel' ? '#FFFFFF' : skinId === 'royal' ? '#FACC15' : p.wing}
                 stroke="#292524"
-                strokeWidth="2.8"
+                strokeWidth="2.6"
                 strokeLinejoin="round"
               />
-              {/* Right Feather Wing */}
               <path
                 d={
                   formTier === 3
-                    ? 'M94 66 C124 20 146 36 134 58 C146 64 136 76 122 76 C130 86 116 92 98 82 Z'
-                    : 'M94 66 C120 34 134 46 124 62 C132 72 120 82 98 80 Z'
+                    ? 'M94 66 C120 32 134 44 124 62 C132 68 124 76 114 76 C120 84 112 88 98 80 Z'
+                    : 'M94 66 C116 42 126 50 118 64 C124 72 116 80 98 78 Z'
                 }
                 fill={skinId === 'angel' ? '#FEF9C3' : skinId === 'sunflower' ? '#FACC15' : p.wing}
                 stroke="#292524"
-                strokeWidth="2.8"
+                strokeWidth="2.6"
                 strokeLinejoin="round"
               />
-              {/* Extra Form 3 Upper Seraphim / Radiant Wing Plumes */}
               {formTier === 3 && (
                 <>
                   <path
-                    d="M54 56 C30 12 16 20 30 44"
+                    d="M54 56 C36 24 26 30 36 48"
                     fill={skinId === 'angel' ? '#BAE6FD' : '#FEF08A'}
                     stroke="#292524"
-                    strokeWidth="2.2"
+                    strokeWidth="2"
                   />
                   <path
-                    d="M90 54 C116 10 132 18 116 44"
+                    d="M90 54 C110 22 122 28 110 48"
                     fill={skinId === 'angel' ? '#BAE6FD' : '#FEF08A'}
                     stroke="#292524"
-                    strokeWidth="2.2"
+                    strokeWidth="2"
                   />
                 </>
               )}
